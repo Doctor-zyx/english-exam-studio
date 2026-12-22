@@ -1,0 +1,1338 @@
+/* ExamSprint — Targeted PhD English Final Exam Workspace (Parts I–V, 100 pts).
+ * All state persists in S.drafts / S.results / S.tasks / S.mistakes using StudyCloud-compatible schemas. */
+(() => {
+  'use strict';
+
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TODAY = () => new Date().toLocaleDateString('sv-SE');
+  const wordCount = t => (String(t || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
+  const normSpace = s => String(s || '').replace(/\s+/g, ' ').trim();
+
+  function daysUntil(dateStr) {
+    const target = new Date(dateStr + 'T09:00:00');
+    const now = new Date();
+    const diff = Math.ceil((target.setHours(0, 0, 0, 0) - now.setHours(0, 0, 0, 0)) / 86400000);
+    return diff;
+  }
+
+  function readDraftJSON(state, key, fallback) {
+    try {
+      const raw = state.drafts[key];
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeDraftJSON(state, key, value) {
+    state.drafts[key] = JSON.stringify(value);
+  }
+
+  // Diagnostic checks for Part V Summary (150–200 words + citation + own words + objective tone)
+  function diagnoseSummary(text, task) {
+    const trimmed = String(text || '').trim();
+    const wc = wordCount(trimmed);
+    const [minW, maxW] = task.wordRange || [150, 200];
+
+    // 1. Word count
+    let wordState = 'err', wordMsg = `当前 ${wc} 词（要求 ${minW}–${maxW} 词）`;
+    if (wc >= minW && wc <= maxW) {
+      wordState = 'ok';
+      wordMsg = `${wc} 词 ✓（符合 ${minW}–${maxW} 词要求）`;
+    } else if (wc > 0 && wc < minW) {
+      wordState = 'warn';
+      wordMsg = `${wc} 词 · 还差 ${minW - wc} 词达到下限`;
+    } else if (wc > maxW) {
+      wordState = 'warn';
+      wordMsg = `${wc} 词 · 超出上限 ${wc - maxW} 词，建议删去次要细节`;
+    }
+
+    // 2. End-of-summary in-text citation check
+    let citState = 'warn', citMsg = task.citationHint;
+    if (trimmed) {
+      const tailMatch = trimmed.match(/\(([^()]{2,80})\)\s*([.!?])?\s*$/);
+      const insidePeriod = /\([^()]*[.!?]\)\s*$/.test(trimmed);
+      if (insidePeriod) {
+        citState = 'warn';
+        citMsg = '检测到括号内带了句号。学术文内引用句号应放在右括号外面，如 ("Why We Struggle").';
+      } else if (!tailMatch) {
+        if (/\([^()]+\)/.test(trimmed)) {
+          citState = 'warn';
+          citMsg = '检测到文中括号，但题干明确要求 add an in-text citation at the end of the summary（放在摘要最末尾句号前）。';
+        } else {
+          citState = 'err';
+          citMsg = '尚未检测到文末括号引用！' + task.citationHint;
+        }
+      } else {
+        const inner = tailMatch[1].trim();
+        const endPunct = tailMatch[2];
+        const normInner = inner.replace(/[“”']/g, '"').toLowerCase();
+        const expected = (task.expectedCitations || []).map(x => x.replace(/[()“”']/g, m => (m === '(' || m === ')' ? '' : '"')).toLowerCase());
+        const hasQuotes = /^["“].+["”]$/.test(inner);
+        if (!endPunct) {
+          citState = 'warn';
+          citMsg = `已检测到 (${inner})，别忘了在右括号外面补上句末句号 "."！`;
+        } else if (task.citationType === 'no-author' && !hasQuotes) {
+          citState = 'warn';
+          citMsg = `本文未给作者姓名，括号内缩短标题需加英文双引号，例如 ${task.expectedCitations?.[0] || '("Title")'}.`;
+        } else if (expected.length && !expected.some(e => normInner.includes(e.replace(/"/g, '')))) {
+          citState = 'warn';
+          citMsg = `引用内容 (${inner}) 与本文标题/作者可能不匹配，建议用 (${task.expectedCitations?.[0]?.replace(/^[()]+|[()]+$/g, '')}).`;
+        } else {
+          citState = 'ok';
+          citMsg = `文末引用格式规范：(${inner})${endPunct} ✓`;
+        }
+      }
+    }
+
+    // 3. Verbatim copying (5+ consecutive words matching original passage)
+    const cleanTokens = s => (String(s || '').toLowerCase().match(/[a-z]+(?:'[a-z]+)*/g) || []);
+    const srcTokens = cleanTokens(task.passage);
+    const srcNgrams = new Set();
+    for (let i = 0; i <= srcTokens.length - 5; i++) {
+      srcNgrams.add(srcTokens.slice(i, i + 5).join(' '));
+    }
+    const sumTokens = cleanTokens(trimmed);
+    const copied = [];
+    for (let i = 0; i <= sumTokens.length - 5; i++) {
+      const gram = sumTokens.slice(i, i + 5).join(' ');
+      if (srcNgrams.has(gram) && !copied.includes(gram)) copied.push(gram);
+    }
+    let ownState = 'ok', ownMsg = '未发现连续照抄原文 5 词以上的片段 ✓';
+    if (!trimmed) {
+      ownState = 'warn';
+      ownMsg = '动笔后将自动检测是否连续照搬原句词串';
+    } else if (copied.length) {
+      ownState = 'warn';
+      ownMsg = `发现 ${copied.length} 处与原文连续 5 词相同（如 “${copied[0]}…”），建议换词或调整句式`;
+    }
+
+    // 4. Objective tone check
+    const subjective = trimmed.match(/\b(?:I think|I believe|I agree|I disagree|in my opinion|from my perspective|we must|we should)\b/i);
+    let toneState = 'ok', toneMsg = '客观第三人称转述 ✓';
+    if (!trimmed) {
+      toneState = 'warn';
+      toneMsg = '摘要须保持中立转述，不加个人观点';
+    } else if (subjective) {
+      toneState = 'warn';
+      toneMsg = `检测到 “${subjective[0]}”：纯 Summary 应客观转述文章观点（如 The article argues that...），避免第一人称主张`;
+    }
+
+    return {
+      wc,
+      words: { state: wordState, msg: wordMsg },
+      citation: { state: citState, msg: citMsg },
+      ownWords: { state: ownState, msg: ownMsg },
+      tone: { state: toneState, msg: toneMsg }
+    };
+  }
+
+  function summaryStats(state, sprint) {
+    if (!sprint?.parts?.length) return { done: 0, total: 0, days: daysUntil('2027-01-03') };
+    const [p1, p2, p3, p4, p5] = sprint.parts;
+    const p1Done = p1.items.filter(it => state.results['sprint:p1:' + it.id]?.score === 1).length;
+    const p2Done = p2.items.filter(it => state.results['sprint:p2:' + it.id]?.score === 1).length;
+    const p3Done = p3.passages.filter(p => {
+      const r = state.results['sprint:p3:' + p.id];
+      return r && r.total > 0 && r.score === r.total;
+    }).length;
+    const p4Done = p4.paragraphs.filter(p => state.results['sprint:p4:' + p.id]?.score === 1).length;
+    const p5aItems = p5.paraphraseSets.flatMap(s => s.questions);
+    const p5aDone = p5aItems.filter(q => state.results['sprint:p5a:' + q.id]?.score === 1).length;
+    const p5bDone = p5.summaryTasks.filter(t => state.results['sprint:p5b:' + t.id]?.score === 1).length;
+
+    const done = p1Done + p2Done + p3Done + p4Done + p5aDone + p5bDone;
+    const total = p1.items.length + p2.items.length + p3.passages.length + p4.paragraphs.length + p5aItems.length + p5.summaryTasks.length;
+    return {
+      done,
+      total,
+      days: daysUntil(sprint.examDate || '2027-01-03'),
+      parts: {
+        part1: { done: p1Done, total: p1.items.length },
+        part2: { done: p2Done, total: p2.items.length },
+        part3: { done: p3Done, total: p3.passages.length },
+        part4: { done: p4Done, total: p4.paragraphs.length },
+        part5a: { done: p5aDone, total: p5aItems.length },
+        part5b: { done: p5bDone, total: p5.summaryTasks.length }
+      }
+    };
+  }
+
+  function render(host, ctx) {
+    const { state: S, sprint, save, reward, toast } = ctx;
+    if (!sprint?.parts?.length) {
+      host.innerHTML = `<div class="panel"><h2>期末冲刺题库尚未就绪</h2><p class="hint">请刷新页面后重试。</p></div>`;
+      return;
+    }
+
+    const [P1, P2, P3, P4, P5] = sprint.parts;
+    const navState = readDraftJSON(S, 'sprint:ui', { view: 'hub', i1: 0, i2: 0, i3: 0, i4: 0, i5a: 0, i5b: 0, onlyTodo: false });
+    let activeBlank = 1, lastEditedBlank = 1;
+    let mockTimer = null;
+
+    function saveUI(patch = {}, persistNow = false) {
+      Object.assign(navState, patch);
+      writeDraftJSON(S, 'sprint:ui', navState);
+      if (persistNow) save(false);
+    }
+
+    function clearMockTimer() {
+      if (mockTimer) {
+        clearInterval(mockTimer);
+        mockTimer = null;
+      }
+    }
+
+    function recordMistake(id, prompt, answer, yourAnswer, explanation, isCorrect) {
+      const key = 'sprint:' + id;
+      if (!isCorrect) {
+        S.mistakes[key] = {
+          id: key,
+          type: 'sprint',
+          prompt,
+          answer,
+          yourAnswer: String(yourAnswer || '未填写'),
+          explanation,
+          date: TODAY()
+        };
+      } else if (S.mistakes[key]) {
+        delete S.mistakes[key];
+      }
+    }
+
+    function drawHub() {
+      clearMockTimer();
+      const st = summaryStats(S, sprint);
+      const dayBadge = st.days > 0 ? `距 1月3日 闭卷考试还有 ${st.days} 天` : st.days === 0 ? '今天考试 · 沉着应考' : '1月3日博士期末考纲题库';
+      const rows = [
+        { view: 'part1', code: 'Part I', pts: '15 分', title: '识别主题句 · Recognizing Topic Sentences', desc: '填 BT / TG / TS / IC · 含2026样卷原题 + 教材正文例句 + Practice 1A 全集', prog: st.parts.part1, unit: '句' },
+        { view: 'part2', code: 'Part II', pts: '15 分', title: '具体支撑细节 · Specific Supporting Details', desc: '填 O / F-NP / SSD · 含2026样卷原题 + 教材 p.39–41 全部 36 句原题', prog: st.parts.part2, unit: '句' },
+        { view: 'part3', code: 'Part III', pts: '10 分', title: '过渡词方框选词 · Transition Words & Phrases', desc: '5选5方框填空（严格检查句首大写）· 含样卷基因工程段等 8 篇教材原段', prog: st.parts.part3, unit: '篇' },
+        { view: 'part4', code: 'Part IV', pts: '20 分', title: '引言段逻辑排序 · Introductory Paragraphs', desc: '每题 5 分重头戏 · 覆盖教材 Four Introductions 4段范例 + Practice 1 等全部 10 段引言', prog: st.parts.part4, unit: '段' },
+        { view: 'part5a', code: 'Part V-1', pts: '10 分', title: '改写类型判别 · Choosing the Best Paraphrase', desc: '选 A / B / C / D（字母可重复）· 教材 Practice 1 全部12题 + 2025真题5题仿真', prog: st.parts.part5a, unit: '题' },
+        { view: 'part5b', code: 'Part V-2', pts: '30 分', title: '150–200词科普摘要 · Summary Workbench', desc: '2025博士真题 Sustainability + 3篇教材文章 · 实时检测词数、文末引用与原句照搬', prog: st.parts.part5b, unit: '篇' }
+      ];
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <section class="sp-hero">
+            <div>
+              <div class="sp-countdown-row">
+                <span class="sp-pill accent">⚑ ${esc(dayBadge)}</span>
+                <span class="sp-pill">闭卷 · 100 分全覆盖</span>
+                <span class="sp-pill good">已过滤听力/词汇/自由作文等 70% 不考内容</span>
+              </div>
+              <h1>博士英语期末考纲冲刺专练</h1>
+              <p>${esc(sprint.scopeSummary)}</p>
+              <div class="button-row" style="margin-top:0">
+                <button class="primary" id="sp-open-mock">全真 100 分抽题模拟 →</button>
+                <button class="secondary" id="sp-start-first">按题号顺序开刷</button>
+              </div>
+            </div>
+            <div class="sp-hero-stat">
+              <span>考纲题池总掌握度</span>
+              <strong>${st.done}<small> / ${st.total}</small></strong>
+              <progress max="${Math.max(1, st.total)}" value="${st.done}" aria-label="考纲题池总掌握度"></progress>
+              <p>全部进度随账号自动保存与跨端同步</p>
+            </div>
+          </section>
+
+          <section class="sp-part-list" aria-label="五大考纲题型专练">
+            ${rows.map(r => `
+              <article class="sp-part-row">
+                <div class="sp-part-weight">
+                  <span>${esc(r.code)}</span>
+                  <strong>${esc(r.pts)}</strong>
+                </div>
+                <div class="sp-part-info">
+                  <h3>${esc(r.title)}</h3>
+                  <p>${esc(r.desc)}</p>
+                </div>
+                <div class="sp-part-prog">
+                  <span>已掌握 ${r.prog.done} / ${r.prog.total} ${r.unit}</span>
+                  <progress max="${Math.max(1, r.prog.total)}" value="${r.prog.done}" aria-label="${esc(r.title)}进度"></progress>
+                </div>
+                <button class="secondary small" data-sp-open="${r.view}">进入专练 →</button>
+              </article>
+            `).join('')}
+          </section>
+
+          <div class="sp-exclude-note">
+            <strong>复习减负提示：</strong>根据《2026博士期末考试题型》，试卷五大题分值合计刚好 <strong>15 + 15 + 10 + 20 + 40 = 100 分</strong>。本站原有的听力 8 单元、645 词卡、Sentence skills 单句改错、因果/议论自由大作文在考前无需再花时间刷；把上面 6 个靶向题池刷熟即可稳拿高分。
+          </div>
+        </div>
+      `;
+
+      host.querySelectorAll('[data-sp-open]').forEach(b => {
+        b.onclick = () => {
+          saveUI({ view: b.dataset.spOpen }, true);
+          draw();
+          window.scrollTo(0, 0);
+        };
+      });
+      host.querySelector('#sp-start-first').onclick = () => {
+        saveUI({ view: 'part1' }, true);
+        draw();
+      };
+      host.querySelector('#sp-open-mock').onclick = () => {
+        saveUI({ view: 'mock' }, true);
+        draw();
+        window.scrollTo(0, 0);
+      };
+    }
+
+    // Shared single-choice drill for Part I (BT/TG/TS/IC) & Part II (O/F-NP/SSD)
+    function drawCodeDrill(part, prefix, idxKey) {
+      clearMockTimer();
+      const allItems = part.items;
+      const list = navState.onlyTodo
+        ? allItems.filter(it => S.results[`sprint:${prefix}:${it.id}`]?.score !== 1)
+        : allItems;
+
+      if (!list.length) {
+        host.innerHTML = `
+          <div class="sp-wrap">
+            <div class="sp-topbar">
+              <button class="sp-back" id="sp-back-hub">← 返回考纲冲刺总览</button>
+            </div>
+            <div class="sp-card" style="text-align:center">
+              <h2>本部分 ${allItems.length} 道教材原句已全部掌握！</h2>
+              <p class="hint">可以切回“显示全部原句”二刷巩固，或进入下一大题。</p>
+              <div class="button-row" style="justify-content:center">
+                <button class="primary" id="sp-show-all">查看全部 ${allItems.length} 题</button>
+                <button class="secondary" id="sp-go-hub">返回冲刺总览</button>
+              </div>
+            </div>
+          </div>`;
+        host.querySelector('#sp-back-hub').onclick = host.querySelector('#sp-go-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+        host.querySelector('#sp-show-all').onclick = () => { saveUI({ onlyTodo: false, [idxKey]: 0 }, true); draw(); };
+        return;
+      }
+
+      const idx = Math.max(0, Math.min(list.length - 1, Number(navState[idxKey]) || 0));
+      navState[idxKey] = idx;
+      const item = list[idx];
+      const resKey = `sprint:${prefix}:${item.id}`;
+      const draftKey = `sprint:${prefix}:ans:${item.id}`;
+      const res = S.results[resKey];
+      const picked = S.drafts[draftKey] || '';
+      const masteredCount = allItems.filter(it => S.results[`sprint:${prefix}:${it.id}`]?.score === 1).length;
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <span class="sp-pill accent">${esc(part.code)} · ${esc(part.weight)}</span>
+              <span class="sp-pill">已掌握 ${masteredCount} / ${allItems.length}</span>
+              <button class="secondary small" id="sp-toggle-todo">${navState.onlyTodo ? '显示全部原句' : '只看未掌握'}</button>
+            </div>
+          </div>
+
+          <div class="sp-card">
+            <div class="sp-nav-steps" aria-label="题号导航">
+              ${list.map((it, i) => {
+                const r = S.results[`sprint:${prefix}:${it.id}`];
+                const cls = i === idx ? 'active' : r ? (r.score === 1 ? 'done' : 'missed') : '';
+                return `<button class="sp-step-dot ${cls}" data-sp-jump="${i}" aria-label="第 ${i + 1} 题">${i + 1}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="sp-directions"><strong>Directions (${esc(part.examSpec)}):</strong> ${esc(part.directions)}</div>
+            <details class="sp-tips">
+              <summary>展开考场秒判口诀</summary>
+              <ul>${part.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            </details>
+
+            <div class="row-between">
+              <span class="sp-pill">${esc(item.tag)}</span>
+              <span class="subtle">第 ${idx + 1} / ${list.length} 题</span>
+            </div>
+
+            <p class="sp-sentence" id="sp-question-text">${esc(item.prompt)}</p>
+
+            <div class="sp-code-grid" role="group" aria-label="选择代码答案">
+              ${part.options.map(opt => {
+                let cls = picked === opt.value ? 'selected' : '';
+                if (res) {
+                  if (opt.value === item.answer) cls = 'correct';
+                  else if (picked === opt.value) cls = 'wrong';
+                }
+                const labelText = opt.label.split('—')[1]?.trim() || opt.label;
+                return `<button type="button" class="sp-code-btn ${cls}" data-sp-choice="${esc(opt.value)}">
+                  <span class="sp-code-tag">${esc(opt.value)}</span>
+                  <span>${esc(labelText)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
+                <strong>${res.score === 1 ? `✓ 回答正确（${item.answer}）` : `✕ 本题标准答案：${item.answer}（你选了 ${picked || '未选'}）`}</strong>
+                <p>${esc(item.explanation)}</p>
+              </div>
+            ` : ''}
+
+            <div class="button-row" style="justify-content:space-between">
+              <button class="secondary" id="sp-prev" ${idx === 0 ? 'disabled' : ''}>← 上一题</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                ${res ? `<button class="quiet" id="sp-redo">重做本题</button>` : ''}
+                <button class="primary" id="sp-next">${idx < list.length - 1 ? '下一题 →' : '返回总览 ✓'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      host.querySelector('#sp-toggle-todo').onclick = () => { saveUI({ onlyTodo: !navState.onlyTodo, [idxKey]: 0 }, true); draw(); };
+      host.querySelectorAll('[data-sp-jump]').forEach(b => {
+        b.onclick = () => { saveUI({ [idxKey]: Number(b.dataset.spJump) }, true); draw(); };
+      });
+      host.querySelectorAll('[data-sp-choice]').forEach(b => {
+        b.onclick = () => {
+          const val = b.dataset.spChoice;
+          S.drafts[draftKey] = val;
+          const ok = val === item.answer;
+          S.results[resKey] = { score: ok ? 1 : 0, total: 1, date: TODAY() };
+          if (ok && !S.tasks[resKey]) {
+            S.tasks[resKey] = true;
+            reward?.();
+          }
+          recordMistake(`${prefix}:${item.id}`, `[${part.code}] ${item.prompt}`, item.answer, val, item.explanation, ok);
+          save(true);
+          draw();
+        };
+      });
+      if (host.querySelector('#sp-redo')) {
+        host.querySelector('#sp-redo').onclick = () => {
+          delete S.results[resKey];
+          S.drafts[draftKey] = '';
+          save(false);
+          draw();
+        };
+      }
+      host.querySelector('#sp-prev').onclick = () => { saveUI({ [idxKey]: idx - 1 }, true); draw(); };
+      host.querySelector('#sp-next').onclick = () => {
+        if (idx < list.length - 1) saveUI({ [idxKey]: idx + 1 }, true);
+        else saveUI({ view: 'hub' }, true);
+        draw();
+      };
+    }
+
+    // Part III: Banked Cloze Transition Words (strict capitalization feedback)
+    function drawPart3() {
+      clearMockTimer();
+      const passages = P3.passages;
+      const idx = Math.max(0, Math.min(passages.length - 1, Number(navState.i3) || 0));
+      navState.i3 = idx;
+      const p = passages[idx];
+      const blanks = p.segments.filter(s => typeof s === 'object');
+      const draftKey = 'sprint:p3:ans:' + p.id;
+      const resKey = 'sprint:p3:' + p.id;
+      const answers = readDraftJSON(S, draftKey, {});
+      const res = S.results[resKey];
+      if (activeBlank > blanks.length) activeBlank = 1;
+
+      const usedLower = new Set(Object.values(answers).map(v => normSpace(v).toLowerCase()).filter(Boolean));
+      const donePassages = passages.filter(x => {
+        const r = S.results['sprint:p3:' + x.id];
+        return r && r.total > 0 && r.score === r.total;
+      }).length;
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <span class="sp-pill accent">Part III · 10%（每空 1 分）</span>
+              <span class="sp-pill">已满分 ${donePassages} / ${passages.length} 篇</span>
+            </div>
+          </div>
+
+          <div class="sp-card">
+            <div class="sp-nav-steps" aria-label="段落切换">
+              ${passages.map((x, i) => {
+                const r = S.results['sprint:p3:' + x.id];
+                const cls = i === idx ? 'active' : r ? (r.score === r.total ? 'done' : 'missed') : '';
+                return `<button class="sp-step-dot ${cls}" data-p3-jump="${i}">Passage ${i + 1}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="sp-directions"><strong>Directions:</strong> ${esc(P3.directions)}</div>
+            <details class="sp-tips">
+              <summary>展开标点与大小写防扣分技巧</summary>
+              <ul>${P3.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            </details>
+
+            <div class="row-between">
+              <h3>${esc(p.title)}</h3>
+              <span class="sp-pill">${esc(p.tag)}</span>
+            </div>
+
+            <div class="sp-word-box" aria-label="备选过渡词方框">
+              ${p.box.map(w => `
+                <button type="button" class="sp-word-chip ${usedLower.has(w.toLowerCase()) ? 'used' : ''}" data-p3-word="${esc(w)}">${esc(w)}</button>
+              `).join('')}
+              <button type="button" class="secondary small" id="p3-cap-toggle" style="margin-left:auto" title="切换当前空格首字母大小写">Aa 首字母大写切换</button>
+            </div>
+            <p class="hint" style="margin-top:-10px;margin-bottom:14px">点击上方方框词汇可填入当前光标空格（当前选中第 <strong id="p3-active-num">${activeBlank}</strong> 空），也可直接打字输入。句首词请切换为首字母大写！</p>
+
+            <div class="sp-cloze-passage">
+              ${p.segments.map(seg => {
+                if (typeof seg === 'string') return esc(seg);
+                const val = answers[seg.blank] || '';
+                let cls = seg.blank === activeBlank ? 'focused' : '';
+                if (res) {
+                  const exact = normSpace(val) === seg.answer;
+                  const caseOnly = !exact && normSpace(val).toLowerCase() === seg.answer.toLowerCase();
+                  cls = exact ? 'good' : caseOnly ? 'case-warn' : 'bad';
+                }
+                return `<span class="sp-blank-slot"><span class="sp-blank-num">(${seg.blank})</span><input type="text" class="sp-blank-input ${cls}" data-p3-blank="${seg.blank}" aria-label="第 ${seg.blank} 空" autocomplete="off" spellcheck="false" value="${esc(val)}"></span>`;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="sp-feedback ${res.score === res.total ? 'good' : 'warn'}" role="status">
+                <strong>核对得分：${res.score} / ${res.total} 分 ${res.score === res.total ? '✓ 全部准确（含大小写）' : '· 请核对下方逐空解析'}</strong>
+                <ul style="margin:10px 0 0;padding-left:18px">
+                  ${blanks.map(b => {
+                    const v = normSpace(answers[b.blank] || '');
+                    const exact = v === b.answer;
+                    const caseOnly = !exact && v.toLowerCase() === b.answer.toLowerCase();
+                    return `<li><strong>(${b.blank}) ${esc(b.answer)}</strong> — ${exact ? '✓ 正确' : caseOnly ? `⚠ 选词对但大小写有误（你填了 “${esc(v)}”）` : `✕ 你填了 “${esc(v || '未填')}”`} · ${esc(b.note)}</li>`;
+                  }).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            <div class="button-row" style="justify-content:space-between">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="primary" id="p3-submit">提交核对（含大小写检查）</button>
+                <button class="secondary" id="p3-clear">清空本篇重填</button>
+              </div>
+              <div style="display:flex;gap:10px">
+                <button class="secondary" id="p3-prev" ${idx === 0 ? 'disabled' : ''}>← 上一篇</button>
+                <button class="secondary" id="p3-next">${idx < passages.length - 1 ? '下一篇 →' : '返回总览'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      host.querySelectorAll('[data-p3-jump]').forEach(b => {
+        b.onclick = () => { activeBlank = 1; saveUI({ i3: Number(b.dataset.p3Jump) }, true); draw(); };
+      });
+
+      const inputs = [...host.querySelectorAll('[data-p3-blank]')];
+      inputs.forEach(inp => {
+        inp.onfocus = () => {
+          activeBlank = Number(inp.dataset.p3Blank);
+          inputs.forEach(x => x.classList.toggle('focused', x === inp));
+          const badge = host.querySelector('#p3-active-num');
+          if (badge) badge.textContent = String(activeBlank);
+        };
+        inp.oninput = () => {
+          answers[inp.dataset.p3Blank] = inp.value;
+          writeDraftJSON(S, draftKey, answers);
+          if (S.results[resKey]) delete S.results[resKey];
+          save(false);
+        };
+      });
+
+      host.querySelectorAll('[data-p3-word]').forEach(chip => {
+        chip.onclick = () => {
+          const word = chip.dataset.p3Word;
+          answers[activeBlank] = word;
+          lastEditedBlank = activeBlank;
+          writeDraftJSON(S, draftKey, answers);
+          if (S.results[resKey]) delete S.results[resKey];
+          const nextEmpty = blanks.find(b => b.blank > activeBlank && !normSpace(answers[b.blank])) || blanks.find(b => !normSpace(answers[b.blank]));
+          if (nextEmpty) activeBlank = nextEmpty.blank;
+          save(false);
+          draw();
+        };
+      });
+
+      host.querySelector('#p3-cap-toggle').onclick = () => {
+        const targetBlank = normSpace(answers[activeBlank] || '') ? activeBlank : lastEditedBlank;
+        const cur = normSpace(answers[targetBlank] || '');
+        if (!cur) { toast?.('请先为当前空格选词或输入'); return; }
+        const toggled = cur[0] === cur[0].toUpperCase()
+          ? cur[0].toLowerCase() + cur.slice(1)
+          : cur[0].toUpperCase() + cur.slice(1);
+        answers[targetBlank] = toggled;
+        writeDraftJSON(S, draftKey, answers);
+        if (S.results[resKey]) delete S.results[resKey];
+        save(false);
+        draw();
+      };
+
+      host.querySelector('#p3-submit').onclick = () => {
+        if (!blanks.some(b => normSpace(answers[b.blank]))) {
+          toast?.('请至少填写一个空后再提交核对');
+          return;
+        }
+        let score = 0;
+        blanks.forEach(b => {
+          const v = normSpace(answers[b.blank] || '');
+          const ok = v === b.answer;
+          if (ok) score++;
+          recordMistake(`p3:${p.id}:${b.blank}`, `[Part III · ${p.title}] 第 (${b.blank}) 空`, b.answer, v, b.note, ok);
+        });
+        S.results[resKey] = { score, total: blanks.length, date: TODAY() };
+        if (score === blanks.length && !S.tasks[resKey]) {
+          S.tasks[resKey] = true;
+          reward?.();
+        }
+        save(true);
+        draw();
+      };
+
+      host.querySelector('#p3-clear').onclick = () => {
+        writeDraftJSON(S, draftKey, {});
+        delete S.results[resKey];
+        activeBlank = 1;
+        save(false);
+        draw();
+      };
+      host.querySelector('#p3-prev').onclick = () => { activeBlank = 1; saveUI({ i3: idx - 1 }, true); draw(); };
+      host.querySelector('#p3-next').onclick = () => {
+        activeBlank = 1;
+        if (idx < passages.length - 1) saveUI({ i3: idx + 1 }, true);
+        else saveUI({ view: 'hub' }, true);
+        draw();
+      };
+    }
+
+    // Part IV: Introductory Paragraph Ordering (tap-to-order + shuffle numbers)
+    function drawPart4() {
+      clearMockTimer();
+      const paras = P4.paragraphs;
+      const idx = Math.max(0, Math.min(paras.length - 1, Number(navState.i4) || 0));
+      navState.i4 = idx;
+      const para = paras[idx];
+      const permKey = 'sprint:p4:perm:' + para.id;
+      const ansKey = 'sprint:p4:ans:' + para.id;
+      const resKey = 'sprint:p4:' + para.id;
+
+      // perm maps displayed number (1..N) -> original sentence num
+      const defaultPerm = para.sentences.map(s => s.num);
+      let perm = readDraftJSON(S, permKey, defaultPerm);
+      if (!Array.isArray(perm) || perm.length !== para.sentences.length) perm = defaultPerm;
+
+      const byOrigNum = Object.fromEntries(para.sentences.map(s => [s.num, s.text]));
+      const displaySentences = perm.map((origNum, i) => ({ dispNum: i + 1, origNum, text: byOrigNum[origNum] }));
+      // Expected answer in terms of current displayed numbers
+      const expectedOrder = para.answerOrder.map(origNum => perm.indexOf(origNum) + 1);
+
+      let chosen = readDraftJSON(S, ansKey, []);
+      if (!Array.isArray(chosen)) chosen = [];
+      const res = S.results[resKey];
+      const doneCount = paras.filter(x => S.results['sprint:p4:' + x.id]?.score === 1).length;
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <span class="sp-pill accent">Part IV · 20%（每段 5 分）</span>
+              <span class="sp-pill">已掌握 ${doneCount} / ${paras.length} 段</span>
+            </div>
+          </div>
+
+          <div class="sp-card">
+            <div class="sp-nav-steps" aria-label="引言段落切换">
+              ${paras.map((x, i) => {
+                const r = S.results['sprint:p4:' + x.id];
+                const cls = i === idx ? 'active' : r ? (r.score === 1 ? 'done' : 'missed') : '';
+                return `<button class="sp-step-dot ${cls}" data-p4-jump="${i}">${i < 7 ? '核心' : '扩展'} ${i + 1}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="sp-directions"><strong>Directions (${esc(P4.examSpec)}):</strong> ${esc(P4.directions)}</div>
+            <details class="sp-tips">
+              <summary>展开引言段排序三大铁律</summary>
+              <ul>${P4.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            </details>
+
+            <div class="row-between" style="flex-wrap:wrap">
+              <h3>${esc(para.title)}</h3>
+              <span class="sp-pill ${para.priority === 'core' ? 'accent' : ''}">${esc(para.tag)}</span>
+            </div>
+
+            <div class="sp-order-bar" aria-label="当前排序结果">
+              <span class="sp-order-label">Order:</span>
+              ${chosen.length ? chosen.map((num, pos) => {
+                let cls = '';
+                if (res) cls = expectedOrder[pos] === num ? 'good' : 'bad';
+                return `<button type="button" class="sp-order-token ${cls}" data-p4-remove="${pos}" title="点击移除此句">${num}</button>${pos < chosen.length - 1 ? '<span class="subtle">→</span>' : ''}`;
+              }).join('') : '<span class="subtle">按逻辑顺序依次点击下方句子卡片（末句放 Thesis Statement）…</span>'}
+            </div>
+
+            <div class="sp-sent-list">
+              ${displaySentences.map(s => {
+                const pos = chosen.indexOf(s.dispNum);
+                return `
+                  <button type="button" class="sp-sent-card ${pos >= 0 ? 'picked' : ''}" data-p4-pick="${s.dispNum}">
+                    <span class="sp-sent-num">${s.dispNum}</span>
+                    <span>${esc(s.text)}</span>
+                    ${pos >= 0 ? `<span class="sp-sent-pos">${pos === displaySentences.length - 1 ? `第 ${pos + 1} 句 (Thesis)` : `第 ${pos + 1} 句`}</span>` : '<span></span>'}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
+                <strong>${res.score === 1 ? `✓ 排序完全正确（${expectedOrder.join(' → ')}）！稳拿 5 分` : `✕ 标准顺序：${expectedOrder.join(' → ')}（你排的是：${chosen.join(' → ')}）`}</strong>
+                <p><strong>引言类型：</strong>${esc(para.introType)}</p>
+                <p><strong>衔接链解析：</strong>${esc(para.explanation)}</p>
+                <details style="margin-top:10px">
+                  <summary style="cursor:pointer;color:var(--accent);font-weight:550">查看排好序的完整引言原文（末句粗体为 Thesis Statement）</summary>
+                  <p style="margin-top:10px;line-height:1.9">${para.answerOrder.map((origNum, i) => i === para.answerOrder.length - 1 ? `<strong>${esc(byOrigNum[origNum])}</strong>` : esc(byOrigNum[origNum])).join(' ')}</p>
+                </details>
+              </div>
+            ` : ''}
+
+            <div class="button-row" style="justify-content:space-between">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="primary" id="p4-submit" ${chosen.length !== displaySentences.length ? 'disabled' : ''}>提交核对顺序（${chosen.length}/${displaySentences.length}）</button>
+                <button class="secondary" id="p4-undo" ${!chosen.length ? 'disabled' : ''}>撤销上一句</button>
+                <button class="secondary" id="p4-clear" ${!chosen.length ? 'disabled' : ''}>清空重排</button>
+                <button class="quiet" id="p4-shuffle">重新随机打乱题号（防背数字）</button>
+              </div>
+              <div style="display:flex;gap:10px">
+                <button class="secondary" id="p4-prev" ${idx === 0 ? 'disabled' : ''}>← 上一段</button>
+                <button class="secondary" id="p4-next">${idx < paras.length - 1 ? '下一段 →' : '返回总览'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      host.querySelectorAll('[data-p4-jump]').forEach(b => {
+        b.onclick = () => { saveUI({ i4: Number(b.dataset.p4Jump) }, true); draw(); };
+      });
+      host.querySelectorAll('[data-p4-pick]').forEach(card => {
+        card.onclick = () => {
+          const n = Number(card.dataset.p4Pick);
+          const pos = chosen.indexOf(n);
+          if (pos >= 0) chosen.splice(pos, 1);
+          else chosen.push(n);
+          writeDraftJSON(S, ansKey, chosen);
+          if (S.results[resKey]) delete S.results[resKey];
+          save(false);
+          draw();
+        };
+      });
+      host.querySelectorAll('[data-p4-remove]').forEach(tok => {
+        tok.onclick = () => {
+          chosen.splice(Number(tok.dataset.p4Remove), 1);
+          writeDraftJSON(S, ansKey, chosen);
+          if (S.results[resKey]) delete S.results[resKey];
+          save(false);
+          draw();
+        };
+      });
+      host.querySelector('#p4-undo').onclick = () => {
+        chosen.pop();
+        writeDraftJSON(S, ansKey, chosen);
+        if (S.results[resKey]) delete S.results[resKey];
+        save(false);
+        draw();
+      };
+      host.querySelector('#p4-clear').onclick = () => {
+        writeDraftJSON(S, ansKey, []);
+        delete S.results[resKey];
+        save(false);
+        draw();
+      };
+      host.querySelector('#p4-shuffle').onclick = () => {
+        const shuffled = [...defaultPerm];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        writeDraftJSON(S, permKey, shuffled);
+        writeDraftJSON(S, ansKey, []);
+        delete S.results[resKey];
+        save(false);
+        toast?.('已重新随机打乱句子编号，请根据逻辑重新排序');
+        draw();
+      };
+      host.querySelector('#p4-submit').onclick = () => {
+        const ok = chosen.length === expectedOrder.length && chosen.every((v, i) => v === expectedOrder[i]);
+        S.results[resKey] = { score: ok ? 1 : 0, total: 1, date: TODAY() };
+        if (ok && !S.tasks[resKey]) {
+          S.tasks[resKey] = true;
+          reward?.();
+        }
+        recordMistake(`p4:${para.id}`, `[Part IV] ${para.title}`, expectedOrder.join(', '), chosen.join(', '), para.explanation, ok);
+        save(true);
+        draw();
+      };
+      host.querySelector('#p4-prev').onclick = () => { saveUI({ i4: idx - 1 }, true); draw(); };
+      host.querySelector('#p4-next').onclick = () => {
+        if (idx < paras.length - 1) saveUI({ i4: idx + 1 }, true);
+        else saveUI({ view: 'hub' }, true);
+        draw();
+      };
+    }
+
+    // Part V-1: Paraphrase A/B/C/D Classification
+    function drawPart5A() {
+      clearMockTimer();
+      const flat = P5.paraphraseSets.flatMap(set => set.questions.map(q => ({ set, q })));
+      const idx = Math.max(0, Math.min(flat.length - 1, Number(navState.i5a) || 0));
+      navState.i5a = idx;
+      const { set, q } = flat[idx];
+      const resKey = 'sprint:p5a:' + q.id;
+      const draftKey = 'sprint:p5a:ans:' + q.id;
+      const picked = S.drafts[draftKey] || '';
+      const res = S.results[resKey];
+      const doneCount = flat.filter(x => S.results['sprint:p5a:' + x.q.id]?.score === 1).length;
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <span class="sp-pill accent">Part V · 第 1 小题（改写判别 A–D）</span>
+              <span class="sp-pill">已掌握 ${doneCount} / ${flat.length} 题</span>
+            </div>
+          </div>
+
+          <div class="sp-card">
+            <div class="sp-nav-steps" aria-label="改写题导航">
+              ${flat.map((x, i) => {
+                const r = S.results['sprint:p5a:' + x.q.id];
+                const cls = i === idx ? 'active' : r ? (r.score === 1 ? 'done' : 'missed') : '';
+                return `<button class="sp-step-dot ${cls}" data-p5a-jump="${i}">${esc(x.q.number)}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="sp-directions"><strong>Directions:</strong> ${esc(P5.directions1)}</div>
+            <details class="sp-tips">
+              <summary>展开三步排除秒杀法</summary>
+              <ul><li>${esc(P5.tips[0])}</li></ul>
+            </details>
+
+            <div class="row-between" style="flex-wrap:wrap">
+              <strong>${esc(set.title)}</strong>
+              <span class="sp-pill accent">${esc(set.badge)}</span>
+            </div>
+
+            <div class="sp-reading-box" style="max-height:230px">${esc(q.originalSentence ? `Original Sentence (${q.number}):\n${q.originalSentence}` : set.original)}</div>
+
+            <span class="sp-pill">Candidate Paraphrase ${esc(q.number)}</span>
+            <p class="sp-sentence" style="font-size:18px;margin-top:10px">${esc(q.paraphrase)}</p>
+
+            <div class="sp-code-grid">
+              ${P5.options.map(opt => {
+                let cls = picked === opt.value ? 'selected' : '';
+                if (res) {
+                  if (opt.value === q.answer) cls = 'correct';
+                  else if (picked === opt.value) cls = 'wrong';
+                }
+                return `<button type="button" class="sp-code-btn ${cls}" data-p5a-choice="${esc(opt.value)}">
+                  <span class="sp-code-tag">${esc(opt.value)}</span>
+                  <span>${esc(opt.label.slice(3))}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${res ? `
+              <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
+                <strong>${res.score === 1 ? `✓ 判断正确（${q.answer}）` : `✕ 标准答案：${q.answer}（你选了 ${picked}）`}</strong>
+                <p>${esc(q.explanation)}</p>
+              </div>
+            ` : ''}
+
+            <div class="button-row" style="justify-content:space-between">
+              <button class="secondary" id="p5a-prev" ${idx === 0 ? 'disabled' : ''}>← 上一题</button>
+              <button class="primary" id="p5a-next">${idx < flat.length - 1 ? '下一题 →' : '进入 150–200 词摘要工作台 →'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      host.querySelectorAll('[data-p5a-jump]').forEach(b => {
+        b.onclick = () => { saveUI({ i5a: Number(b.dataset.p5aJump) }, true); draw(); };
+      });
+      host.querySelectorAll('[data-p5a-choice]').forEach(b => {
+        b.onclick = () => {
+          const val = b.dataset.p5aChoice;
+          S.drafts[draftKey] = val;
+          const ok = val === q.answer;
+          S.results[resKey] = { score: ok ? 1 : 0, total: 1, date: TODAY() };
+          if (ok && !S.tasks[resKey]) {
+            S.tasks[resKey] = true;
+            reward?.();
+          }
+          recordMistake(`p5a:${q.id}`, `[Part V-1 · ${set.title}] ${q.paraphrase.slice(0, 90)}…`, q.answer, val, q.explanation, ok);
+          save(true);
+          draw();
+        };
+      });
+      host.querySelector('#p5a-prev').onclick = () => { saveUI({ i5a: idx - 1 }, true); draw(); };
+      host.querySelector('#p5a-next').onclick = () => {
+        if (idx < flat.length - 1) saveUI({ i5a: idx + 1 }, true);
+        else saveUI({ view: 'part5b' }, true);
+        draw();
+      };
+    }
+
+    // Part V-2: 150-200 Word Summary Workbench
+    function drawPart5B() {
+      clearMockTimer();
+      const tasks = P5.summaryTasks;
+      const idx = Math.max(0, Math.min(tasks.length - 1, Number(navState.i5b) || 0));
+      navState.i5b = idx;
+      const task = tasks[idx];
+      const draftKey = 'sprint:p5b:draft:' + task.id;
+      const checkKey = 'sprint:p5b:checks:' + task.id;
+      const resKey = 'sprint:p5b:' + task.id;
+      const text = S.drafts[draftKey] || '';
+      const checks = readDraftJSON(S, checkKey, {});
+      const res = S.results[resKey];
+      const diag = diagnoseSummary(text, task);
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <span class="sp-pill accent">Part V · 第 2 小题（30 分大题 · Summary 写作）</span>
+            </div>
+          </div>
+
+          <div class="sp-card" style="max-width:920px">
+            <div class="sp-nav-steps" aria-label="摘要文章切换">
+              ${tasks.map((t, i) => {
+                const r = S.results['sprint:p5b:' + t.id];
+                const cls = i === idx ? 'active' : r ? (r.score === 1 ? 'done' : 'missed') : '';
+                return `<button class="sp-step-dot ${cls}" data-p5b-jump="${i}">${i === 0 ? '★ 2025真题' : `篇目 ${i + 1}`}</button>`;
+              }).join('')}
+            </div>
+
+            <div class="sp-directions"><strong>Directions (30 pts):</strong> ${esc(P5.directions2)}</div>
+            <details class="sp-tips">
+              <summary>展开 30 分 Summary 写作模板与无作者引用规范</summary>
+              <ul>
+                <li>${esc(P5.tips[1])}</li>
+                <li>${esc(P5.tips[2])}</li>
+              </ul>
+            </details>
+
+            <div class="row-between" style="flex-wrap:wrap">
+              <h3>${esc(task.title)}</h3>
+              <span class="sp-pill accent">${esc(task.badge)}</span>
+            </div>
+
+            <div class="sp-reading-box">${esc(task.passage)}</div>
+
+            <label for="p5b-editor" style="display:block;font-weight:600;margin-bottom:8px">你的 Summary 作答（自动保存草稿，目标 ${task.wordRange[0]}–${task.wordRange[1]} words）</label>
+            <textarea id="p5b-editor" rows="9" spellcheck="true" placeholder="Write a single-paragraph summary in your own words, and end with an in-text citation before the final period…">${esc(text)}</textarea>
+
+            <div class="sp-meters" id="p5b-meters" aria-live="polite">
+              ${renderMetersHTML(diag)}
+            </div>
+
+            <div class="button-row">
+              <button class="primary" id="p5b-submit">提交自查并展开满分参考范文</button>
+              <button class="secondary" id="p5b-copy">复制我的摘要</button>
+            </div>
+
+            ${res ? `
+              <div class="sp-feedback ${res.score === 1 ? 'good' : 'warn'}" style="margin-top:24px">
+                <strong>对照下列 ${task.keyPoints.length} 个核心段落要点与参考范文完成自评：</strong>
+                <div class="checklist" style="margin:12px 0">
+                  ${task.keyPoints.map((kp, i) => `
+                    <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0">
+                      <input type="checkbox" data-p5b-kp="${i}" ${checks[i] ? 'checked' : ''}>
+                      <span>${esc(kp)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div style="background:#fff;border:1px solid #dce4f2;border-radius:11px;padding:16px 18px;margin-top:14px">
+                  <span class="sp-pill accent">参考满分范文（${wordCount(task.modelSummary)} words · 含规范文末引用）</span>
+                  <p style="margin-top:10px;line-height:1.9;color:#22252e">${esc(task.modelSummary)}</p>
+                </div>
+                <div class="button-row">
+                  <button class="primary" data-p5b-grade="1">已达标（150–200词 + 覆盖主旨 + 引用正确）✓</button>
+                  <button class="secondary" data-p5b-grade="0">还需重写巩固</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      host.querySelectorAll('[data-p5b-jump]').forEach(b => {
+        b.onclick = () => { saveUI({ i5b: Number(b.dataset.p5bJump) }, true); draw(); };
+      });
+      const editor = host.querySelector('#p5b-editor');
+      editor.oninput = () => {
+        S.drafts[draftKey] = editor.value;
+        const d = diagnoseSummary(editor.value, task);
+        host.querySelector('#p5b-meters').innerHTML = renderMetersHTML(d);
+        save(false);
+      };
+      host.querySelector('#p5b-submit').onclick = () => {
+        if (wordCount(S.drafts[draftKey]) < 30) {
+          toast?.('请先独立写出至少 30 词摘要草稿，再对照参考范文');
+          return;
+        }
+        S.results[resKey] = S.results[resKey] || { score: 0, total: 1, submitted: true, date: TODAY() };
+        save(true);
+        draw();
+      };
+      host.querySelector('#p5b-copy').onclick = async () => {
+        const content = `${task.title}\n(${wordCount(S.drafts[draftKey])} words)\n\n${S.drafts[draftKey] || ''}`;
+        try {
+          await navigator.clipboard.writeText(content);
+          toast?.('已复制摘要文本');
+        } catch {
+          toast?.('当前环境不支持剪贴板复制，请手动全选复制');
+        }
+      };
+      host.querySelectorAll('[data-p5b-kp]').forEach(cb => {
+        cb.onchange = () => {
+          checks[cb.dataset.p5bKp] = cb.checked;
+          writeDraftJSON(S, checkKey, checks);
+          save(false);
+        };
+      });
+      host.querySelectorAll('[data-p5b-grade]').forEach(b => {
+        b.onclick = () => {
+          const ok = b.dataset.p5bGrade === '1';
+          S.results[resKey] = { score: ok ? 1 : 0, total: 1, submitted: true, date: TODAY() };
+          if (ok && !S.tasks[resKey]) {
+            S.tasks[resKey] = true;
+            reward?.();
+          }
+          save(true);
+          toast?.(ok ? '已标记掌握本篇 Summary' : '已加入待复习');
+          draw();
+        };
+      });
+    }
+
+    function renderMetersHTML(diag) {
+      return `
+        <div class="sp-meter ${diag.words.state}">
+          <strong>① 字数硬指标</strong>
+          <span>${esc(diag.words.msg)}</span>
+        </div>
+        <div class="sp-meter ${diag.citation.state}">
+          <strong>② 文末文内引用（In-text Citation）</strong>
+          <span>${esc(diag.citation.msg)}</span>
+        </div>
+        <div class="sp-meter ${diag.ownWords.state}">
+          <strong>③ 自己的话（防原句照抄）</strong>
+          <span>${esc(diag.ownWords.msg)}</span>
+        </div>
+        <div class="sp-meter ${diag.tone.state}">
+          <strong>④ 客观学术语气</strong>
+          <span>${esc(diag.tone.msg)}</span>
+        </div>
+      `;
+    }
+
+    // 100-Point Full Closed-Book Exam Simulator
+    function buildMockPaper() {
+      const pick = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
+      const fiveBlankPassages = P3.passages.filter(p => p.segments.filter(s => typeof s === 'object').length === 5);
+      const p3Chosen = pick(fiveBlankPassages.length >= 2 ? fiveBlankPassages : P3.passages, 2);
+      const p4Core = P4.paragraphs.filter(p => p.priority === 'core');
+      const p4Chosen = pick(p4Core.length >= 4 ? p4Core : P4.paragraphs, 4);
+      const p5AllQ = P5.paraphraseSets.flatMap(set => set.questions.map(q => ({ setId: set.id, qId: q.id })));
+      // Prefer the 5-question 2025 Sustainability set or 5 random textbook items
+      const useSus = Math.random() < 0.5;
+      const susSet = P5.paraphraseSets.find(s => s.id === 'sustainability-2025-paraphrase');
+      const p5Chosen = useSus && susSet
+        ? susSet.questions.map(q => ({ setId: susSet.id, qId: q.id }))
+        : pick(p5AllQ, 5);
+      const sumTask = pick(P5.summaryTasks.slice(0, 2), 1)[0];
+
+      return {
+        createdAt: Date.now(),
+        startedAt: null,
+        submitted: false,
+        selfSummaryPts: 25,
+        p1Ids: pick(P1.items, 10).map(x => x.id),
+        p2Ids: pick(P2.items, 10).map(x => x.id),
+        p3Ids: p3Chosen.map(x => x.id),
+        p4Ids: p4Chosen.map(x => x.id),
+        p5aRefs: p5Chosen,
+        p5bId: sumTask.id,
+        answers: {}
+      };
+    }
+
+    function drawMock() {
+      clearMockTimer();
+      let paper = readDraftJSON(S, 'sprint:mock:paper', null);
+      if (!paper || !Array.isArray(paper.p1Ids)) {
+        paper = buildMockPaper();
+        writeDraftJSON(S, 'sprint:mock:paper', paper);
+        save(false);
+      }
+      const p1List = paper.p1Ids.map(id => P1.items.find(x => x.id === id)).filter(Boolean);
+      const p2List = paper.p2Ids.map(id => P2.items.find(x => x.id === id)).filter(Boolean);
+      const p3List = paper.p3Ids.map(id => P3.passages.find(x => x.id === id)).filter(Boolean);
+      const p4List = paper.p4Ids.map(id => P4.paragraphs.find(x => x.id === id)).filter(Boolean);
+      const p5aList = paper.p5aRefs.map(ref => {
+        const set = P5.paraphraseSets.find(s => s.id === ref.setId);
+        const q = set?.questions.find(x => x.id === ref.qId);
+        return set && q ? { set, q } : null;
+      }).filter(Boolean);
+      const sumTask = P5.summaryTasks.find(t => t.id === paper.p5bId) || P5.summaryTasks[0];
+
+      // Compute objective score (out of 70) when submitted
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0, s5a = 0;
+      if (paper.submitted) {
+        p1List.forEach(it => { if (paper.answers['p1:' + it.id] === it.answer) s1 += 1.5; });
+        p2List.forEach(it => { if (paper.answers['p2:' + it.id] === it.answer) s2 += 1.5; });
+        p3List.forEach(p => {
+          p.segments.filter(s => typeof s === 'object').forEach(b => {
+            if (normSpace(paper.answers[`p3:${p.id}:${b.blank}`]) === b.answer) s3 += 1;
+          });
+        });
+        p4List.forEach(para => {
+          const userNums = (String(paper.answers['p4:' + para.id] || '').match(/\d+/g) || []).map(Number);
+          if (userNums.length === para.answerOrder.length && userNums.every((v, i) => v === para.answerOrder[i])) s4 += 5;
+        });
+        p5aList.forEach(({ q }) => { if (paper.answers['p5a:' + q.id] === q.answer) s5a += 2; });
+      }
+      const objScore = s1 + s2 + s3 + s4 + s5a;
+      const totalScore = objScore + (Number(paper.selfSummaryPts) || 0);
+      const diag = diagnoseSummary(paper.answers['p5b:' + sumTask.id] || '', sumTask);
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 返回考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <button class="secondary small" id="sp-mock-regenerate">重新随机抽一套 100 分新卷</button>
+            </div>
+          </div>
+
+          <div class="sp-mock-header">
+            <div>
+              <strong>暨南大学博士《第一外语》闭卷仿真卷（100 分）</strong>
+              <span class="subtle" id="sp-mock-timer" style="margin-left:12px">${paper.submitted ? '已交卷核对' : paper.startedAt ? '计时中…' : '建议限时 90 分钟'}</span>
+            </div>
+            <div style="display:flex;gap:10px">
+              ${!paper.startedAt && !paper.submitted ? `<button class="secondary small" id="sp-mock-start">开始 90 分钟倒计时</button>` : ''}
+              <button class="primary small" id="sp-mock-submit">${paper.submitted ? '隐藏答案继续修改' : '交卷并自动批改 70 分客观题'}</button>
+            </div>
+          </div>
+
+          ${paper.submitted ? `
+            <div class="sp-feedback good" style="margin-bottom:22px">
+              <strong style="font-size:17px">本卷总评：${totalScore.toFixed(1)} / 100 分（客观题精确得分 ${objScore.toFixed(1)} / 70 分 + Summary 自评 ${Number(paper.selfSummaryPts) || 0} / 30 分）</strong>
+              <p>分项得分：Part I 主题句 <strong>${s1.toFixed(1)}/15</strong> · Part II 支撑细节 <strong>${s2.toFixed(1)}/15</strong> · Part III 过渡词 <strong>${s3}/10</strong> · Part IV 引言排序 <strong>${s4}/20</strong> · Part V-1 改写判别 <strong>${s5a}/10</strong></p>
+            </div>
+          ` : ''}
+
+          <section class="sp-mock-section">
+            <h2>Part I Recognizing Topic Sentences (15% · 10 × 1.5 分)</h2>
+            <p class="hint">Write BT (best topic sentence), TG (too general), TS (too specific), or IC (incomplete sentence).</p>
+            ${p1List.map((it, i) => {
+              const cur = paper.answers['p1:' + it.id] || '';
+              return `<div class="sp-mock-item">
+                <div><strong>${i + 1}.</strong> ${esc(it.prompt)}</div>
+                <div class="sp-inline-choices">
+                  ${['BT', 'TG', 'TS', 'IC'].map(code => {
+                    let cls = cur === code ? 'primary' : 'secondary';
+                    return `<button type="button" class="${cls} small" data-mk-ans="p1:${esc(it.id)}" data-mk-val="${code}" ${paper.submitted ? 'disabled' : ''}>${code}</button>`;
+                  }).join('')}
+                </div>
+                ${paper.submitted ? `<p class="hint" style="color:${cur === it.answer ? '#176849' : '#a33124'};margin:8px 0 0">${cur === it.answer ? '✓ 正确' : `✕ 正确答案：${it.answer}`} · ${esc(it.explanation)}</p>` : ''}
+              </div>`;
+            }).join('')}
+          </section>
+
+          <section class="sp-mock-section">
+            <h2>Part II Specific Supporting Details (15% · 10 × 1.5 分)</h2>
+            <p class="hint">Decide whether each statement is O (opinion), F-NP (fact that needs proof), or SSD (specific supporting detail).</p>
+            ${p2List.map((it, i) => {
+              const cur = paper.answers['p2:' + it.id] || '';
+              return `<div class="sp-mock-item">
+                <div><strong>${i + 1}.</strong> ${esc(it.prompt)}</div>
+                <div class="sp-inline-choices">
+                  ${['O', 'F-NP', 'SSD'].map(code => {
+                    let cls = cur === code ? 'primary' : 'secondary';
+                    return `<button type="button" class="${cls} small" data-mk-ans="p2:${esc(it.id)}" data-mk-val="${code}" ${paper.submitted ? 'disabled' : ''}>${code}</button>`;
+                  }).join('')}
+                </div>
+                ${paper.submitted ? `<p class="hint" style="color:${cur === it.answer ? '#176849' : '#a33124'};margin:8px 0 0">${cur === it.answer ? '✓ 正确' : `✕ 正确答案：${it.answer}`} · ${esc(it.explanation)}</p>` : ''}
+              </div>`;
+            }).join('')}
+          </section>
+
+          <section class="sp-mock-section">
+            <h2>Part III Transition Words and Phrases (10% · 2 篇共 10 分)</h2>
+            <p class="hint">Fill in each blank from the box. Use each once. Capitalize the initial letter if necessary!</p>
+            ${p3List.map((p, pi) => `
+              <div class="sp-mock-item">
+                <h3>Passage ${pi + 1}</h3>
+                <div class="sp-word-box">${p.box.map(w => `<span class="sp-pill">${esc(w)}</span>`).join('')}</div>
+                <div class="sp-cloze-passage">
+                  ${p.segments.map(seg => {
+                    if (typeof seg === 'string') return esc(seg);
+                    const k = `p3:${p.id}:${seg.blank}`;
+                    const val = paper.answers[k] || '';
+                    const ok = normSpace(val) === seg.answer;
+                    return `<span class="sp-blank-slot"><span class="sp-blank-num">(${seg.blank})</span><input type="text" class="sp-blank-input ${paper.submitted ? (ok ? 'good' : 'bad') : ''}" data-mk-input="${esc(k)}" value="${esc(val)}" ${paper.submitted ? 'readonly' : ''} autocomplete="off" spellcheck="false" aria-label="Passage ${pi + 1} 第 ${seg.blank} 空"></span>`;
+                  }).join('')}
+                </div>
+                ${paper.submitted ? `<p class="hint" style="margin-top:8px">标准答案：${p.segments.filter(s => typeof s === 'object').map(b => `(${b.blank}) ${b.answer}`).join(' · ')}</p>` : ''}
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="sp-mock-section">
+            <h2>Part IV Introductory Paragraphs (20% · 4 × 5 分)</h2>
+            <p class="hint">Put each set of sentences in logical order (e.g. 3, 6, 1, 4, 7, 2, 5).</p>
+            ${p4List.map((para, pi) => {
+              const k = 'p4:' + para.id;
+              const cur = paper.answers[k] || '';
+              const userNums = (cur.match(/\d+/g) || []).map(Number);
+              const ok = userNums.length === para.answerOrder.length && userNums.every((v, i) => v === para.answerOrder[i]);
+              return `<div class="sp-mock-item">
+                <h3>Paragraph ${pi + 1}</h3>
+                <ol style="padding-left:20px;line-height:1.85">
+                  ${para.sentences.map(s => `<li value="${s.num}">${esc(s.text)}</li>`).join('')}
+                </ol>
+                <label class="hint" for="mk-p4-${pi}">Order（用逗号或空格分隔题号，共 ${para.sentences.length} 个数字）：</label>
+                <input id="mk-p4-${pi}" type="text" style="width:280px;margin-left:8px" data-mk-input="${esc(k)}" value="${esc(cur)}" ${paper.submitted ? 'readonly' : ''} placeholder="如：3, 6, 1, 4, 7, 2, 5">
+                ${paper.submitted ? `<p class="hint" style="color:${ok ? '#176849' : '#a33124'};margin-top:8px">${ok ? '✓ 5 分到手' : `✕ 标准顺序：${para.answerOrder.join(', ')}`} · ${esc(para.explanation)}</p>` : ''}
+              </div>`;
+            }).join('')}
+          </section>
+
+          <section class="sp-mock-section">
+            <h2>Part V Paraphrasing (10 分) &amp; Summarizing (30 分)</h2>
+            <p class="hint">1. Decide which type (A: Too similar · B: Inaccurate/incomplete · C: No in-text citation · D: Best paraphrase) best describes each paraphrase.</p>
+            ${p5aList.map(({ set, q }, i) => {
+              const k = 'p5a:' + q.id;
+              const cur = paper.answers[k] || '';
+              return `<div class="sp-mock-item">
+                <div class="subtle" style="margin-bottom:6px">${esc(q.originalSentence || set.original.slice(0, 260) + '…')}</div>
+                <div><strong>${i + 1}.</strong> ${esc(q.paraphrase)}</div>
+                <div class="sp-inline-choices">
+                  ${['A', 'B', 'C', 'D'].map(code => `<button type="button" class="${cur === code ? 'primary' : 'secondary'} small" data-mk-ans="${esc(k)}" data-mk-val="${code}" ${paper.submitted ? 'disabled' : ''}>${code}</button>`).join('')}
+                </div>
+                ${paper.submitted ? `<p class="hint" style="color:${cur === q.answer ? '#176849' : '#a33124'};margin-top:8px">${cur === q.answer ? '✓ 正确' : `✕ 标准答案：${q.answer}`} · ${esc(q.explanation)}</p>` : ''}
+              </div>`;
+            }).join('')}
+
+            <hr>
+            <h3>2. Summary Writing (150–200 words + end in-text citation · 30 分)</h3>
+            <div class="sp-reading-box">${esc(sumTask.passage)}</div>
+            <textarea id="mk-sum-editor" data-mk-input="p5b:${esc(sumTask.id)}" rows="8" ${paper.submitted ? 'readonly' : ''} placeholder="Write your 150–200 word summary here, ending with an in-text citation…">${esc(paper.answers['p5b:' + sumTask.id] || '')}</textarea>
+            <div class="sp-meters" id="mk-sum-meters">${renderMetersHTML(diag)}</div>
+            ${paper.submitted ? `
+              <div class="sp-feedback warn" style="margin-top:16px">
+                <strong>对照参考范文为你的 Summary 估分（0–30 分）：</strong>
+                <input type="number" id="mk-self-pts" min="0" max="30" value="${Number(paper.selfSummaryPts) || 25}" style="width:90px;margin-left:10px"> 分
+                <p style="margin-top:10px"><strong>参考范文（${wordCount(sumTask.modelSummary)} words）：</strong>${esc(sumTask.modelSummary)}</p>
+              </div>
+            ` : ''}
+          </section>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { clearMockTimer(); saveUI({ view: 'hub' }, true); draw(); };
+      host.querySelector('#sp-mock-regenerate').onclick = () => {
+        if (!window.confirm('重新抽卷将清空当前模拟卷作答，确定换一套新卷吗？')) return;
+        writeDraftJSON(S, 'sprint:mock:paper', buildMockPaper());
+        save(true);
+        draw();
+        window.scrollTo(0, 0);
+      };
+      if (host.querySelector('#sp-mock-start')) {
+        host.querySelector('#sp-mock-start').onclick = () => {
+          paper.startedAt = Date.now();
+          writeDraftJSON(S, 'sprint:mock:paper', paper);
+          save(false);
+          draw();
+        };
+      }
+      if (paper.startedAt && !paper.submitted) {
+        const tick = () => {
+          const el = host.querySelector('#sp-mock-timer');
+          if (!el) { clearMockTimer(); return; }
+          const rem = Math.max(0, 90 * 60 - Math.floor((Date.now() - paper.startedAt) / 1000));
+          el.textContent = `剩余时间 ${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+        };
+        tick();
+        mockTimer = setInterval(tick, 1000);
+      }
+      host.querySelector('#sp-mock-submit').onclick = () => {
+        paper.submitted = !paper.submitted;
+        writeDraftJSON(S, 'sprint:mock:paper', paper);
+        if (paper.submitted) {
+          S.results['sprint:mock:latest'] = { score: Math.round(totalScore), total: 100, date: TODAY() };
+          reward?.();
+        }
+        save(true);
+        draw();
+        if (paper.submitted) window.scrollTo(0, 0);
+      };
+      host.querySelectorAll('[data-mk-ans]').forEach(b => {
+        b.onclick = () => {
+          paper.answers[b.dataset.mkAns] = b.dataset.mkVal;
+          writeDraftJSON(S, 'sprint:mock:paper', paper);
+          save(false);
+          draw();
+        };
+      });
+      host.querySelectorAll('[data-mk-input]').forEach(inp => {
+        inp.oninput = () => {
+          paper.answers[inp.dataset.mkInput] = inp.value;
+          writeDraftJSON(S, 'sprint:mock:paper', paper);
+          if (inp.id === 'mk-sum-editor') {
+            const m = host.querySelector('#mk-sum-meters');
+            if (m) m.innerHTML = renderMetersHTML(diagnoseSummary(inp.value, sumTask));
+          }
+          save(false);
+        };
+      });
+      const selfPts = host.querySelector('#mk-self-pts');
+      if (selfPts) {
+        selfPts.onchange = () => {
+          paper.selfSummaryPts = Math.max(0, Math.min(30, Number(selfPts.value) || 0));
+          writeDraftJSON(S, 'sprint:mock:paper', paper);
+          S.results['sprint:mock:latest'] = { score: Math.round(objScore + paper.selfSummaryPts), total: 100, date: TODAY() };
+          save(true);
+          draw();
+        };
+      }
+    }
+
+    function draw() {
+      switch (navState.view) {
+        case 'part1': return drawCodeDrill(P1, 'p1', 'i1');
+        case 'part2': return drawCodeDrill(P2, 'p2', 'i2');
+        case 'part3': return drawPart3();
+        case 'part4': return drawPart4();
+        case 'part5a': return drawPart5A();
+        case 'part5b': return drawPart5B();
+        case 'mock': return drawMock();
+        default: return drawHub();
+      }
+    }
+
+    draw();
+  }
+
+  window.ExamSprint = { render, summaryStats, diagnoseSummary };
+})();

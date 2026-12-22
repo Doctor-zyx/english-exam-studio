@@ -24,7 +24,7 @@ async function app(){
   w.fetch=async url=>{const f=path.resolve(dist,String(url).replace(/^\.\//,''));assert.ok(f.startsWith(dist+path.sep));const buffer=fs.readFileSync(f);return{ok:true,json:async()=>JSON.parse(buffer.toString('utf8')),text:async()=>buffer.toString('utf8')}};
   // Deterministic compatibility fixture: production settings and keys are not test inputs.
   w.STUDY_CLOUD_CONFIG={};
-  for(const file of ['cloud.js','auth-ui.js','journey.js','listening-flow.js','chapter.js','app.js'])vm.runInContext(fs.readFileSync(path.join(dist,file),'utf8'),dom.getInternalVMContext(),{filename:file});
+  for(const file of ['cloud.js','auth-ui.js','journey.js','listening-flow.js','chapter.js','exam-sprint.js','app.js'])vm.runInContext(fs.readFileSync(path.join(dist,file),'utf8'),dom.getInternalVMContext(),{filename:file});
   for(let i=0;i<30&&!w.document.querySelector('.hero');i++)await pause();
   assert.ok(w.document.querySelector('.hero'),'dashboard booted');
   const q=s=>w.document.querySelector(s);
@@ -324,3 +324,56 @@ test('unconfirmed email login points to the registration code instead of a nonex
     assert.match(a.q('#auth-message').textContent,/输入注册验证码/);assert.doesNotMatch(a.q('#auth-message').textContent,/验证链接/);assert.ok(a.q('#auth-have-code'));assert.deepEqual(a.failures,[]);
   }finally{a.close()}
 });
+
+test('exam sprint covers Parts I-V drills, capitalization & citation checks, mock exam, and cloud-safe state',async()=>{
+  const a=await app();try{
+    assert.ok(a.q('.sprint-banner'),'home shows sprint spotlight banner');
+    a.q('.sprint-banner [data-go="sprint"]').click();await pause();
+    assert.equal(a.w.location.hash,'#sprint');
+    assert.equal(a.w.document.querySelectorAll('.sp-part-row').length,6);
+
+    // Part I drill
+    a.q('[data-sp-open="part1"]').click();
+    assert.match(a.q('#sp-question-text').textContent,/Registering for college classes/);
+    a.q('[data-sp-choice="BT"]').click();
+    assert.match(a.q('.sp-feedback').textContent,/回答正确/);
+
+    // Part III banked cloze capitalization check
+    a.q('#sp-back-hub').click();
+    a.q('[data-sp-open="part3"]').click();
+    a.input('[data-p3-blank="1"]','also');
+    a.input('[data-p3-blank="2"]','because');
+    a.input('[data-p3-blank="3"]','as a result'); // lowercase on purpose to trigger case warning
+    a.input('[data-p3-blank="4"]','Furthermore');
+    a.input('[data-p3-blank="5"]','however');
+    a.q('#p3-submit').click();
+    assert.match(a.q('.sp-feedback').textContent,/4 \/ 5/);
+    assert.match(a.q('.sp-feedback').textContent,/大小写有误/);
+
+    // Part IV sentence ordering (Culture shock: 3, 6, 1, 4, 7, 2, 5)
+    a.q('#sp-back-hub').click();
+    a.q('[data-sp-open="part4"]').click();
+    for(const n of [3,6,1,4,7,2,5])a.q(`[data-p4-pick="${n}"]`).click();
+    a.q('#p4-submit').click();
+    assert.match(a.q('.sp-feedback').textContent,/排序完全正确/);
+
+    // Part V-2 Summary 4-meter diagnostics on 2025 Sustainability paper
+    a.q('#sp-back-hub').click();
+    a.q('[data-sp-open="part5b"]').click();
+    const model=a.w.D?.sprint?.parts?.[4]?.summaryTasks?.[0]?.modelSummary||
+      'Humanity continues to fall short of global sustainability goals stabilizing population and reducing consumption not merely from insufficient technology or political will, but because planetary survival conflicts with evolved human biology. Throughout nearly all of human history, severe resource scarcity meant that natural selection favored individuals who consumed energy and resources immediately. Living in modern industrial abundance with brains adapted for scarcity makes voluntary restraint clash with millions of years of evolutionary programming. Specifically, humans prioritize immediate, emotional competition for social status and visible wealth over abstract, long-term sacrifices whose environmental benefits lie decades away. Consequently, conventional environmental approaches relying on scientific education, moral pressure, or guilt prove ineffective, since people experience reduced consumption as a punishment and a loss of social standing. Rather than suppressing innate desires for consumption and prestige, effective solutions must redirect them by designing sustainable products that confer high social status, thereby working with human nature instead of against it ("Why We Struggle").';
+    a.input('#p5b-editor',model);
+    assert.match(a.q('#p5b-meters').textContent,/符合 150–200 词要求/);
+    assert.match(a.q('#p5b-meters').textContent,/文末引用格式规范/);
+
+    // 100-pt mock generator
+    a.q('#sp-back-hub').click();
+    a.q('#sp-open-mock').click();
+    assert.equal(a.w.document.querySelectorAll('.sp-mock-section').length,5);
+    a.q('#sp-mock-submit').click();
+    assert.match(a.q('.sp-feedback').textContent,/100 分/);
+
+    assert.deepEqual(a.failures,[]);
+  }finally{a.close()}
+});
+
