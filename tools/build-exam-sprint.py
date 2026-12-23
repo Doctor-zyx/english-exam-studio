@@ -201,7 +201,11 @@ def build_part2(missions):
 
     m = missions["support-practice-1"]
     practice_items = []
-    for idx, it in enumerate(m["items"], start=1):
+    idx = 0
+    for it in m["items"]:
+        if it.get("answer") not in ("O", "F-NP", "SSD"):
+            continue
+        idx += 1
         practice_items.append({
             "id": f"p2-prac-{idx}",
             "tag": f"Practice 1 · 第 {idx} 题（p.40–41）",
@@ -866,6 +870,25 @@ def build_part5(missions):
     }
 
 
+def apply_translations(sprint):
+    zh_path = ROOT / "tools" / "exam-sprint-zh.json"
+    zh = json.loads(zh_path.read_text(encoding="utf-8"))
+    for it in sprint["parts"][0]["items"]:
+        it["translation"] = zh["part1"][it["id"]]
+    for it in sprint["parts"][1]["items"]:
+        it["translation"] = zh["part2"][it["id"]]
+    for p in sprint["parts"][2]["passages"]:
+        p["translation"] = zh["part3"][p["id"]]
+    for para in sprint["parts"][3]["paragraphs"]:
+        para["translation"] = zh["part4"][para["id"]]
+    for s in sprint["parts"][4]["paraphraseSets"]:
+        s["originalZh"] = zh["part5a_originals"][s["id"]]
+        for q in s["questions"]:
+            q["translation"] = zh["part5a"][q["id"]]
+    for t in sprint["parts"][4]["summaryTasks"]:
+        t["modelSummaryZh"] = zh["part5b_model_zh"][t["id"]]
+
+
 def main():
     _, missions = load_core()
     sprint = {
@@ -881,6 +904,7 @@ def main():
             build_part5(missions)
         ]
     }
+    apply_translations(sprint)
     OUT_PATH.write_text(json.dumps(sprint, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     counts = {
         "part1_items": len(sprint["parts"][0]["items"]),

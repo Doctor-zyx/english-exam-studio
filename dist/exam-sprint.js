@@ -206,7 +206,7 @@
       const dayBadge = st.days > 0 ? `距 1月3日 闭卷考试还有 ${st.days} 天` : st.days === 0 ? '今天考试 · 沉着应考' : '1月3日博士期末考纲题库';
       const rows = [
         { view: 'part1', code: 'Part I', pts: '15 分', title: '识别主题句 · Recognizing Topic Sentences', desc: '填 BT / TG / TS / IC · 含2026样卷原题 + 教材正文例句 + Practice 1A 全集', prog: st.parts.part1, unit: '句' },
-        { view: 'part2', code: 'Part II', pts: '15 分', title: '具体支撑细节 · Specific Supporting Details', desc: '填 O / F-NP / SSD · 含2026样卷原题 + 教材 p.39–41 全部 36 句原题', prog: st.parts.part2, unit: '句' },
+        { view: 'part2', code: 'Part II', pts: '15 分', title: '具体支撑细节 · Specific Supporting Details', desc: '填 O / F-NP / SSD · 含2026样卷原题 + 教材 p.39–41 全部 25 句原题', prog: st.parts.part2, unit: '句' },
         { view: 'part3', code: 'Part III', pts: '10 分', title: '过渡词方框选词 · Transition Words & Phrases', desc: '5选5方框填空（严格检查句首大写）· 含样卷基因工程段等 8 篇教材原段', prog: st.parts.part3, unit: '篇' },
         { view: 'part4', code: 'Part IV', pts: '20 分', title: '引言段逻辑排序 · Introductory Paragraphs', desc: '每题 5 分重头戏 · 覆盖教材 Four Introductions 4段范例 + Practice 1 等全部 10 段引言', prog: st.parts.part4, unit: '段' },
         { view: 'part5a', code: 'Part V-1', pts: '10 分', title: '改写类型判别 · Choosing the Best Paraphrase', desc: '选 A / B / C / D（字母可重复）· 教材 Practice 1 全部12题 + 2025真题5题仿真', prog: st.parts.part5a, unit: '题' },
@@ -369,7 +369,8 @@
             ${res ? `
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 回答正确（${item.answer}）` : `✕ 本题标准答案：${item.answer}（你选了 ${picked || '未选'}）`}</strong>
-                <p>${esc(item.explanation)}</p>
+                ${item.translation ? `<div class="sp-zh-box"><span>中文译文</span><p>${esc(item.translation)}</p></div>` : ''}
+                <p><strong>解析：</strong>${esc(item.explanation)}</p>
               </div>
             ` : ''}
 
@@ -399,7 +400,7 @@
             S.tasks[resKey] = true;
             reward?.();
           }
-          recordMistake(`${prefix}:${item.id}`, `[${part.code}] ${item.prompt}`, item.answer, val, item.explanation, ok);
+          recordMistake(`${prefix}:${item.id}`, `[${part.code}] ${item.prompt}`, item.answer, val, (item.translation ? `译文：${item.translation}\n解析：` : '') + item.explanation, ok);
           save(true);
           draw();
         };
@@ -503,6 +504,7 @@
                     return `<li><strong>(${b.blank}) ${esc(b.answer)}</strong> — ${exact ? '✓ 正确' : caseOnly ? `⚠ 选词对但大小写有误（你填了 “${esc(v)}”）` : `✕ 你填了 “${esc(v || '未填')}”`} · ${esc(b.note)}</li>`;
                   }).join('')}
                 </ul>
+                ${p.translation ? `<div class="sp-zh-box"><span>整段中文译文</span><p>${esc(p.translation)}</p></div>` : ''}
               </div>
             ` : ''}
 
@@ -689,6 +691,7 @@
                 <strong>${res.score === 1 ? `✓ 排序完全正确（${expectedOrder.join(' → ')}）！稳拿 5 分` : `✕ 标准顺序：${expectedOrder.join(' → ')}（你排的是：${chosen.join(' → ')}）`}</strong>
                 <p><strong>引言类型：</strong>${esc(para.introType)}</p>
                 <p><strong>衔接链解析：</strong>${esc(para.explanation)}</p>
+                ${para.translation ? `<div class="sp-zh-box"><span>排好序的中文译文</span><p>${esc(para.translation)}</p></div>` : ''}
                 <details style="margin-top:10px">
                   <summary style="cursor:pointer;color:var(--accent);font-weight:550">查看排好序的完整引言原文（末句粗体为 Thesis Statement）</summary>
                   <p style="margin-top:10px;line-height:1.9">${para.answerOrder.map((origNum, i) => i === para.answerOrder.length - 1 ? `<strong>${esc(byOrigNum[origNum])}</strong>` : esc(byOrigNum[origNum])).join(' ')}</p>
@@ -847,7 +850,8 @@
             ${res ? `
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 判断正确（${q.answer}）` : `✕ 标准答案：${q.answer}（你选了 ${picked}）`}</strong>
-                <p>${esc(q.explanation)}</p>
+                ${q.translation ? `<div class="sp-zh-box"><span>改写句译文</span><p>${esc(q.translation)}</p>${set.originalZh ? `<p class="subtle" style="margin-top:6px">${esc(set.originalZh)}</p>` : ''}</div>` : ''}
+                <p><strong>解析：</strong>${esc(q.explanation)}</p>
               </div>
             ` : ''}
 
@@ -873,7 +877,7 @@
             S.tasks[resKey] = true;
             reward?.();
           }
-          recordMistake(`p5a:${q.id}`, `[Part V-1 · ${set.title}] ${q.paraphrase.slice(0, 90)}…`, q.answer, val, q.explanation, ok);
+          recordMistake(`p5a:${q.id}`, `[Part V-1 · ${set.title}] ${q.paraphrase.slice(0, 90)}…`, q.answer, val, (q.translation ? `译文：${q.translation}\n解析：` : '') + q.explanation, ok);
           save(true);
           draw();
         };
@@ -961,6 +965,7 @@
                 <div style="background:#fff;border:1px solid #dce4f2;border-radius:11px;padding:16px 18px;margin-top:14px">
                   <span class="sp-pill accent">参考满分范文（${wordCount(task.modelSummary)} words · 含规范文末引用）</span>
                   <p style="margin-top:10px;line-height:1.9;color:#22252e">${esc(task.modelSummary)}</p>
+                  ${task.modelSummaryZh ? `<p class="hint" style="margin-top:10px;padding-top:10px;border-top:1px dashed #dce4f2">${esc(task.modelSummaryZh)}</p>` : ''}
                 </div>
                 <div class="button-row">
                   <button class="primary" data-p5b-grade="1">已达标（150–200词 + 覆盖主旨 + 引用正确）✓</button>
@@ -1154,7 +1159,7 @@
                     return `<button type="button" class="${cls} small" data-mk-ans="p1:${esc(it.id)}" data-mk-val="${code}" ${paper.submitted ? 'disabled' : ''}>${code}</button>`;
                   }).join('')}
                 </div>
-                ${paper.submitted ? `<p class="hint" style="color:${cur === it.answer ? '#176849' : '#a33124'};margin:8px 0 0">${cur === it.answer ? '✓ 正确' : `✕ 正确答案：${it.answer}`} · ${esc(it.explanation)}</p>` : ''}
+                ${paper.submitted ? `<p class="hint" style="color:${cur === it.answer ? '#176849' : '#a33124'};margin:8px 0 0">${cur === it.answer ? '✓ 正确' : `✕ 正确答案：${it.answer}`}${it.translation ? ` · 译文：${esc(it.translation)}` : ''} · ${esc(it.explanation)}</p>` : ''}
               </div>`;
             }).join('')}
           </section>
@@ -1172,7 +1177,7 @@
                     return `<button type="button" class="${cls} small" data-mk-ans="p2:${esc(it.id)}" data-mk-val="${code}" ${paper.submitted ? 'disabled' : ''}>${code}</button>`;
                   }).join('')}
                 </div>
-                ${paper.submitted ? `<p class="hint" style="color:${cur === it.answer ? '#176849' : '#a33124'};margin:8px 0 0">${cur === it.answer ? '✓ 正确' : `✕ 正确答案：${it.answer}`} · ${esc(it.explanation)}</p>` : ''}
+                ${paper.submitted ? `<p class="hint" style="color:${cur === it.answer ? '#176849' : '#a33124'};margin:8px 0 0">${cur === it.answer ? '✓ 正确' : `✕ 正确答案：${it.answer}`}${it.translation ? ` · 译文：${esc(it.translation)}` : ''} · ${esc(it.explanation)}</p>` : ''}
               </div>`;
             }).join('')}
           </section>
@@ -1193,7 +1198,7 @@
                     return `<span class="sp-blank-slot"><span class="sp-blank-num">(${seg.blank})</span><input type="text" class="sp-blank-input ${paper.submitted ? (ok ? 'good' : 'bad') : ''}" data-mk-input="${esc(k)}" value="${esc(val)}" ${paper.submitted ? 'readonly' : ''} autocomplete="off" spellcheck="false" aria-label="Passage ${pi + 1} 第 ${seg.blank} 空"></span>`;
                   }).join('')}
                 </div>
-                ${paper.submitted ? `<p class="hint" style="margin-top:8px">标准答案：${p.segments.filter(s => typeof s === 'object').map(b => `(${b.blank}) ${b.answer}`).join(' · ')}</p>` : ''}
+                ${paper.submitted ? `<p class="hint" style="margin-top:8px">标准答案：${p.segments.filter(s => typeof s === 'object').map(b => `(${b.blank}) ${b.answer}`).join(' · ')}</p>${p.translation ? `<p class="hint" style="margin-top:6px">译文：${esc(p.translation)}</p>` : ''}` : ''}
               </div>
             `).join('')}
           </section>
@@ -1213,7 +1218,7 @@
                 </ol>
                 <label class="hint" for="mk-p4-${pi}">Order（用逗号或空格分隔题号，共 ${para.sentences.length} 个数字）：</label>
                 <input id="mk-p4-${pi}" type="text" style="width:280px;margin-left:8px" data-mk-input="${esc(k)}" value="${esc(cur)}" ${paper.submitted ? 'readonly' : ''} placeholder="如：3, 6, 1, 4, 7, 2, 5">
-                ${paper.submitted ? `<p class="hint" style="color:${ok ? '#176849' : '#a33124'};margin-top:8px">${ok ? '✓ 5 分到手' : `✕ 标准顺序：${para.answerOrder.join(', ')}`} · ${esc(para.explanation)}</p>` : ''}
+                ${paper.submitted ? `<p class="hint" style="color:${ok ? '#176849' : '#a33124'};margin-top:8px">${ok ? '✓ 5 分到手' : `✕ 标准顺序：${para.answerOrder.join(', ')}`} · ${esc(para.explanation)}</p>${para.translation ? `<p class="hint" style="margin-top:4px">译文：${esc(para.translation)}</p>` : ''}` : ''}
               </div>`;
             }).join('')}
           </section>
@@ -1230,7 +1235,7 @@
                 <div class="sp-inline-choices">
                   ${['A', 'B', 'C', 'D'].map(code => `<button type="button" class="${cur === code ? 'primary' : 'secondary'} small" data-mk-ans="${esc(k)}" data-mk-val="${code}" ${paper.submitted ? 'disabled' : ''}>${code}</button>`).join('')}
                 </div>
-                ${paper.submitted ? `<p class="hint" style="color:${cur === q.answer ? '#176849' : '#a33124'};margin-top:8px">${cur === q.answer ? '✓ 正确' : `✕ 标准答案：${q.answer}`} · ${esc(q.explanation)}</p>` : ''}
+                ${paper.submitted ? `<p class="hint" style="color:${cur === q.answer ? '#176849' : '#a33124'};margin-top:8px">${cur === q.answer ? '✓ 正确' : `✕ 标准答案：${q.answer}`}${q.translation ? ` · 译文：${esc(q.translation)}` : ''} · ${esc(q.explanation)}</p>` : ''}
               </div>`;
             }).join('')}
 
@@ -1244,6 +1249,7 @@
                 <strong>对照参考范文为你的 Summary 估分（0–30 分）：</strong>
                 <input type="number" id="mk-self-pts" min="0" max="30" value="${Number(paper.selfSummaryPts) || 25}" style="width:90px;margin-left:10px"> 分
                 <p style="margin-top:10px"><strong>参考范文（${wordCount(sumTask.modelSummary)} words）：</strong>${esc(sumTask.modelSummary)}</p>
+                ${sumTask.modelSummaryZh ? `<p class="hint" style="margin-top:8px">${esc(sumTask.modelSummaryZh)}</p>` : ''}
               </div>
             ` : ''}
           </section>

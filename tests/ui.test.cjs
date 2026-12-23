@@ -337,6 +337,7 @@ test('exam sprint covers Parts I-V drills, capitalization & citation checks, moc
     assert.match(a.q('#sp-question-text').textContent,/Registering for college classes/);
     a.q('[data-sp-choice="BT"]').click();
     assert.match(a.q('.sp-feedback').textContent,/回答正确/);
+    assert.match(a.q('.sp-zh-box').textContent,/大学选课/);
 
     // Part III banked cloze capitalization check
     a.q('#sp-back-hub').click();
