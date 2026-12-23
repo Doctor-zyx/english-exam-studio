@@ -269,8 +269,8 @@
               "id": "support-practice-1-12",
               "sourceNumber": "Step 1.12",
               "prompt": "For example, thieves steal credit card statements from mailboxes, and then send a change-of-address card to the postal service to have future statements sent to a different address.",
-              "answer": "F-NP",
-              "explanation": "答案册判F-NP。For example只是引例信号；本句仍概述一种手法，没有给实际个案、数量或可核实来源，不能仅凭该词就判SSD。",
+              "answer": "SSD",
+              "explanation": "【老师订正答案：SSD】原书配套答案册误标为 F-NP，授课教师已更正为 SSD（具体支撑细节）。本句以 For example 开头，具体说明了窃贼如何从信箱盗取信用卡账单并向邮局提交改址卡的操作过程，直接作为第 11 句观点的具体例证支撑。",
               "sourceLabel": "Supporting Details 书页 40—41；配套答案 PDF 第 1 页。题文中的年代、统计和族群名称保留教材语境。",
               "autoGrade": true,
               "options": [
