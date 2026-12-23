@@ -873,20 +873,35 @@ def build_part5(missions):
 def apply_translations(sprint):
     zh_path = ROOT / "tools" / "exam-sprint-zh.json"
     zh = json.loads(zh_path.read_text(encoding="utf-8"))
+    detail_path = ROOT / "tools" / "exam-sprint-detail.json"
+    det = json.loads(detail_path.read_text(encoding="utf-8"))
+
     for it in sprint["parts"][0]["items"]:
         it["translation"] = zh["part1"][it["id"]]
+        d = det["part1"][it["id"]]
+        it["explanation"] = d["detail"]
+        it["vocab"] = d["vocab"]
     for it in sprint["parts"][1]["items"]:
         it["translation"] = zh["part2"][it["id"]]
+        d = det["part2"][it["id"]]
+        it["explanation"] = d["detail"]
+        it["vocab"] = d["vocab"]
     for p in sprint["parts"][2]["passages"]:
         p["translation"] = zh["part3"][p["id"]]
+        p["vocab"] = det["part3"][p["id"]]["vocab"]
     for para in sprint["parts"][3]["paragraphs"]:
         para["translation"] = zh["part4"][para["id"]]
+        para["vocab"] = det["part4"][para["id"]]["vocab"]
     for s in sprint["parts"][4]["paraphraseSets"]:
         s["originalZh"] = zh["part5a_originals"][s["id"]]
         for q in s["questions"]:
             q["translation"] = zh["part5a"][q["id"]]
+            d = det["part5a"][q["id"]]
+            q["explanation"] = d["detail"]
+            q["vocab"] = d["vocab"]
     for t in sprint["parts"][4]["summaryTasks"]:
         t["modelSummaryZh"] = zh["part5b_model_zh"][t["id"]]
+        t["vocab"] = det["part5b_vocab"][t["id"]]
 
 
 def main():

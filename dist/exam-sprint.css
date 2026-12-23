@@ -407,6 +407,54 @@
   line-height: 1.8;
   color: #262933;
 }
+.sp-wrong-why {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #fff0ee;
+  border: 1px solid #f0cac5;
+  color: #8f2219;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.sp-vocab-hint {
+  margin: 0 0 16px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #f6f8fc;
+  border: 1px solid #e1e7f2;
+  font-size: 12.5px;
+}
+.sp-vocab-hint summary {
+  cursor: pointer;
+  color: #2c5585;
+  font-weight: 560;
+}
+.sp-vocab-hint[open] summary {
+  margin-bottom: 10px;
+}
+.sp-vocab-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sp-vocab-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f2f6fd;
+  border: 1px solid #d7e3f5;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #2d3340;
+}
+.sp-vocab-chip strong {
+  color: #0e4a8a;
+  font-weight: 620;
+}
 
 .sp-nav-steps {
   display: flex;

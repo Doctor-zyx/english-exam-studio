@@ -1,0 +1,410 @@
+{
+  "part1": {
+    "p1-exam-sample": {
+      "detail": "【为什么选 BT】① 语法完整：主语是 Registering for college classes（大学选课），谓语是 can be（可能是），不缺成分，所以不是 IC。② 范围刚刚好：主题是“大学选课”，控制思想是“对新生来说既让人沮丧又让人兴奋”，下文刚好可以分别写为什么沮丧、为什么兴奋，既不空泛（不是 TG）也不是单一细节（不是 TS）。",
+      "vocab": ["register for — 注册/选修（课程）", "frustrating — 令人沮丧的、让人抓狂的", "exciting — 令人兴奋的"]
+    },
+    "p1-prose-1": {
+      "detail": "【错在哪 → 选 IC】这句话只有“在高速公路上开车”一个动名词短语，后面根本没有谓语动词（没说它“怎么样”），连一个完整的句子都不是，直接判 IC（不完整句）。",
+      "vocab": ["freeway — 高速公路"]
+    },
+    "p1-prose-2": {
+      "detail": "【错在哪 → 选 IC】“如何选大学课程”只是个名词性短语（常见作文章标题），没有主语和谓语动词，不能单独当句子，直接判 IC。",
+      "vocab": ["register for — 注册/选修"]
+    },
+    "p1-prose-3": {
+      "detail": "【错在哪 → 选 IC】“独立电影的兴起”只是一个名词短语，后面缺了谓语动词（比如 is due to...），句子没说完，属于残缺句 IC。",
+      "vocab": ["rise — 兴起", "indie films — 独立电影（非好莱坞大厂制作）"]
+    },
+    "p1-prose-4": {
+      "detail": "【为什么选 BT】主语 Driving on freeways + 谓语 requires 语法完整；主题是“高速驾驶”，控制思想是“需要技巧和警觉性”，下文正好可以围绕这两点展开写一整段，是非常标准的主题句。",
+      "vocab": ["freeway — 高速公路", "alertness — 警觉性、高度专注"]
+    },
+    "p1-prose-5": {
+      "detail": "【为什么选 BT】主语 The rise of indie films + 谓语 is 语法完整；控制思想是 due to several factors（归因于若干因素），清楚告诉读者这一段要列举独立电影兴起的几个原因，范围适中。",
+      "vocab": ["indie films — 独立电影", "be due to — 归因于、由于", "factor — 因素"]
+    },
+    "p1-prose-6": {
+      "detail": "【为什么选 BT】主谓齐全（origin ... is not always obvious）。主题是“许多英语词的阿拉伯语起源”，控制思想是“并不总是显而易见的”，下文刚好可以举几个意想不到的例子来展开说明。",
+      "vocab": ["Arabic — 阿拉伯语的", "origin — 起源、词源", "obvious — 显而易见的"]
+    },
+    "p1-prose-7": {
+      "detail": "【错在哪 → 选 TS】它太具体了！只讲了 so long 这一个词来源于阿拉伯语 salaam，已经是一个具体的支撑例子，写完这一句后面就没话可展开了，适合放段中当例子，不能当统领整段的主题句。",
+      "vocab": ["slang expression — 俚语表达", "corruption — （词形/发音的）音变、讹变"]
+    },
+    "p1-prose-8": {
+      "detail": "【错在哪 → 选 TG】它太宽泛了！“英语受过其他语言影响”范围大到可以写一本书（法语、拉丁语、希腊语、中文、阿拉伯语……），没有限定到哪一种语言或哪一方面，一个自然段根本写不完。",
+      "vocab": ["be influenced by — 受……影响"]
+    },
+    "p1-a1a": {
+      "detail": "【错在哪 → 选 TS】太具体了！只提到“月食是灾难预兆”这一条迷信内容，已经是一个具体例子，无法统领一整段去讲关于月亮的各种迷信，所以是 TS（过窄）。",
+      "vocab": ["lunar eclipse — 月食", "omen — 预兆、征兆", "disaster — 灾难"]
+    },
+    "p1-a1b": {
+      "detail": "【错在哪 → 选 TG】太宽泛了！只说“迷信自古就有”，既没限定是哪种迷信（没提月亮），也没限定要写什么方面，范围大到无从下笔，所以是 TG（过宽）。",
+      "vocab": ["superstition — 迷信（观念）"]
+    },
+    "p1-a1c": {
+      "detail": "【为什么选 BT】语法完整；把主题收窄到了“关于月亮的迷信”，控制思想是“人们抱有许多迷信观念（many superstitious beliefs）”，下文刚好可以一条一条举例（比如月食预兆、满月发疯等）。",
+      "vocab": ["superstitious — 迷信的", "belief — 观念、信念"]
+    },
+    "p1-a1d": {
+      "detail": "【错在哪 → 选 IC】开头直接就是动词 Is made of...，连主语（“什么”是绿奶酪做的？）都丢了，明显是语法残缺句，秒选 IC。",
+      "vocab": ["be made of — 由……制成", "green cheese — 绿奶酪（西方古老传说调侃月亮像奶酪）"]
+    },
+    "p1-a2a": {
+      "detail": "【错在哪 → 选 TG】“天文学的历史很有趣”是大而空的废话，范围太广（从古至今全球天文学史），而且 interesting 太空泛，根本看不出这一段具体要写什么，选 TG。",
+      "vocab": ["astronomy — 天文学"]
+    },
+    "p1-a2b": {
+      "detail": "【错在哪 → 选 TS】只讲了“冰河时代人类在兽骨上刻痕记录新月”这一个孤立的历史细节，已经是具体例证了，不能拿来当整段的主题句，选 TS。",
+      "vocab": ["Ice Age — 冰河时代", "appearance — 出现", "scratch — 刻痕、划痕"]
+    },
+    "p1-a2c": {
+      "detail": "【错在哪 → 选 IC】容易看花眼的坑题！整句虽然很长，但核心只是 Stonehenge in Britain（英国巨石阵），后面的 built 3500 years ago to track... 只是过去分词短语做定语修饰它，整句话根本没有主句谓语动词（没说巨石阵“怎么样了”），所以是 IC！",
+      "vocab": ["Stonehenge — 巨石阵", "track — 追踪、记录轨迹"]
+    },
+    "p1-a2d": {
+      "detail": "【为什么选 BT】主语 Ancient people + 谓语 observed and recorded 语法完整；主题是“古人观测记录日月天象”，控制思想是“以不同方式（in different ways）”，下文正好可以列举兽骨刻痕、巨石阵等不同方法。",
+      "vocab": ["observe — 观测", "lunar and solar events — 月亮和太阳的天象（日月食/盈亏等）"]
+    },
+    "p1-a3a": {
+      "detail": "【为什么选 BT】语法完整（It is hard to know...）；聚焦于“如今很难分辨哪些食物安全”，下文正好可以逐一列举海鱼含汞、生肉含大肠杆菌、疯牛病等例子来说明为什么难分辨。",
+      "vocab": ["nowadays — 如今、现今"]
+    },
+    "p1-a3b": {
+      "detail": "【错在哪 → 选 TS】只给出了“大型海鱼含高浓度汞”这一条具体食品安全隐患，属于具体支撑细节而不是段落总起句，选 TS。",
+      "vocab": ["ocean fish — 海鱼", "mercury — 汞、水银"]
+    },
+    "p1-a3c": {
+      "detail": "【错在哪 → 选 TS】只提到“未煮熟的鸡肉和汉堡肉可能带大肠杆菌”这一个具体例子，范围太窄，不能统领整段，选 TS。",
+      "vocab": ["undercooked — 未煮熟的", "E. coli bacteria — 大肠杆菌"]
+    },
+    "p1-a3d": {
+      "detail": "【错在哪 → 选 IC】Not to mention...（更不用说……）只是口语化的附带短语，既没有主语也没有谓语动词，不是完整句子，直接选 IC。",
+      "vocab": ["not to mention — 更不用说", "mad cow disease — 疯牛病"]
+    },
+    "p1-a3e": {
+      "detail": "【错在哪 → 选 TG】“食品安全是一个重要问题”太大太空了（生产、监管、运输、中毒、添加剂都能写），没有明确这一段到底要切入哪个角度，选 TG。",
+      "vocab": ["food safety — 食品安全", "issue — 议题、问题"]
+    },
+    "p1-a4a": {
+      "detail": "【错在哪 → 选 IC】高频陷阱题！读起来意思好像通，但仔细看：主语 Hybrid automobiles 后面直接跟了形容词比较级 more economical，漏掉了系动词 are！没有谓语动词就是残缺句 IC。",
+      "vocab": ["hybrid automobiles — 混合动力汽车", "economical — 省钱的、经济的", "gasoline-powered — 汽油驱动的"]
+    },
+    "p1-a4b": {
+      "detail": "【错在哪 → 选 TG】只说“新款混动车很受欢迎”，没交代为什么受欢迎或要讨论它的哪一方面（外观？环保？省油？价格？），缺少具体的控制思想，偏宽泛，选 TG。",
+      "vocab": ["hybrid automobiles — 混合动力汽车"]
+    },
+    "p1-a4c": {
+      "detail": "【错在哪 → 选 TS】直接钻进了“引擎盖下的电脑怎么在电机和汽油机之间切换”的技术细节里，这是用来解释为什么省油的支撑句，太细了，选 TS。",
+      "vocab": ["fuel economy — 燃油经济性（省油性能）", "under the hood — 在引擎盖下", "electric motor — 电动机"]
+    },
+    "p1-a4d": {
+      "detail": "【为什么选 BT】主谓齐全（automobiles are popular）；既交代了主题“新款混动车”，又用 because of their fuel economy（因为省油）精准锁定了控制思想，下文就可以专门展开讲它怎么省油。",
+      "vocab": ["fuel economy — 燃油经济性、省油性能"]
+    },
+    "p1-a5a": {
+      "detail": "【错在哪 → 选 TS】只举了北美卡托巴和特林吉特两个印第安部落把彩虹看作天地桥梁的具体例子，属于支撑句细节，选 TS。",
+      "vocab": ["interpret / see ... as — 把……看作", "heaven and earth — 天地之间"]
+    },
+    "p1-a5b": {
+      "detail": "【错在哪 → 选 TG】按原书答案，这句单独陈述了一个孤立的光学常识（从飞机上看彩虹是完整的圆），既不包含可围绕“彩虹文化意义”展开的控制思想，也没有限定讨论角度（原书归为 TG / 不恰当主题句）。记住这句原题答案是 TG 即可！",
+      "vocab": ["complete circle — 完整的圆形"]
+    },
+    "p1-a5c": {
+      "detail": "【为什么选 BT】主谓完整；主题是“彩虹”，控制思想是“许多文化都以积极方式诠释它（interpret ... in positive ways）”，下文正好可以列举不同民族/文化里的美好寓意。",
+      "vocab": ["interpret — 诠释、解读", "positive — 积极的、正面的"]
+    },
+    "p1-a5d": {
+      "detail": "【错在哪 → 选 TG】“彩虹很美丽”太笼统、太宽泛，没有任何可深入展开的限定角度，选 TG。",
+      "vocab": []
+    },
+    "p1-a5e": {
+      "detail": "【错在哪 → 选 IC】高频陷阱题！虽然句子里有 that you can find... 看起来像有动词，但那只是修饰 The belief 的同位语从句！整句的主干只有名词 The belief（“……的信念”），后面根本没有主句谓语动词，所以是残缺句 IC。",
+      "vocab": ["a pot of gold — 一罐金子（爱尔兰传说：彩虹尽头藏着金子）"]
+    }
+  },
+  "part2": {
+    "p2-exam-sample": {
+      "detail": "【为什么选 O（主观观点）】抓住评价词 wrong message（错误的信息）！“什么算正确、什么算错误”因人而异，带有明显的个人态度和价值判断，无法像测量体重一样客观测定，所以是 Opinion（O）。",
+      "vocab": ["ultra-thin — 极瘦的、骨感的", "send the wrong message — 传递错误信息"]
+    },
+    "p2-prose-1": {
+      "detail": "【为什么选 F-NP（需证明的事实）】它不是单纯的审美偏好，而是在陈述一个客观现象（模特确实比常人瘦得多），但因为没给具体体重数据，读者会反问“瘦多少才算不自然？”，所以是 Fact that needs proof（F-NP）。",
+      "vocab": ["unnaturally — 不自然地、反常地"]
+    },
+    "p2-prose-2": {
+      "detail": "【为什么选 SSD（具体支撑细节）】出现了硬核量化数据：25 percent less（轻 25%）和 same height（同身高对比），直接能拿来证明上一句“模特瘦得不自然”，所以是 SSD。",
+      "vocab": ["weigh — 重达……", "percent — 百分比"]
+    },
+    "p2-prose-3": {
+      "detail": "【为什么选 O】better（更好）是典型的主观评价词，没有客观统一标准，属于个人看法或刻板印象，选 O。",
+      "vocab": []
+    },
+    "p2-prose-4": {
+      "detail": "【为什么选 O】bad（坏的）是价值判断词。虽然多数人认同，但在学术写作分类里，带 good/bad/wrong/right 这类好坏定性的句子都归为观点 O。",
+      "vocab": ["habit — 习惯"]
+    },
+    "p2-prose-5": {
+      "detail": "【为什么选 O】easy（容易的）完全取决于个人感受，有人觉得容易有人觉得难，属于主观判断，选 O。",
+      "vocab": []
+    },
+    "p2-prose-6": {
+      "detail": "【为什么选 F-NP】“女性比男性长寿”是可以用人口寿命数据验证的客观事实，但这句话本身没有给出具体数字（比如多活几年、哪国统计），所以还需要证据支撑，选 F-NP。",
+      "vocab": []
+    },
+    "p2-prose-7": {
+      "detail": "【为什么选 F-NP】“香烟会让人上瘾”是医学客观事实，但句中没有给出尼古丁机制或成瘾率等具体证据来证明它，所以教材明确归为 F-NP。",
+      "vocab": ["addictive — 使人上瘾的、具成瘾性的"]
+    },
+    "p2-prac-1": {
+      "detail": "【为什么选 F-NP】陈述了一个客观情况（身份盗窃在受害者察觉前就会造成很大损失），不含“好坏/应该”之类的主观评价（所以不是 O），但又没给具体损失金额或真实案例（所以不是 SSD），因此选 F-NP。",
+      "vocab": ["steal identities — 盗用身份", "victim — 受害者", "become aware of — 察觉、意识到"]
+    },
+    "p2-prac-2": {
+      "detail": "【为什么选 O】抓住主观判断词 not severe enough（不够严厉）！“严厉到什么程度才够”是个人立场和价值判断，没有客观数字标准，直接选 O。",
+      "vocab": ["punishment — 惩罚", "thief (复数 thieves) — 窃贼", "severe — 严厉的"]
+    },
+    "p2-prac-3": {
+      "detail": "【为什么选 SSD】给出了明确的时间（Last year）和具体金额数据（more than $7 billion 超过 70 亿美元），属于硬核统计证据，直接选 SSD。",
+      "vocab": ["total — 总计达到", "billion — 十亿"]
+    },
+    "p2-prac-4": {
+      "detail": "【为什么选 O】抓住比较级主观定性 more serious than any other（比任何其他盗窃都更严重）！哪种犯罪“更严重”属于主观价值评价，选 O。",
+      "vocab": ["theft — 盗窃行为"]
+    },
+    "p2-prac-5": {
+      "detail": "【为什么选 F-NP】“身份盗窃正快速增长”是一个可查证的客观趋势，但没说从多少涨到多少、哪一年涨的（缺具体数字），所以是 F-NP，不是 SSD。",
+      "vocab": ["at a rapid pace — 以很快的速度"]
+    },
+    "p2-prac-6": {
+      "detail": "【为什么选 SSD】既有具体年份（2000、2003），又有精确报案数字（31,000 → 210,000），还标明了权威统计机构（Federal Trade Commission, FTC），标准满分 SSD！",
+      "vocab": ["Federal Trade Commission (FTC) — 美国联邦贸易委员会"]
+    },
+    "p2-prac-7": {
+      "detail": "【为什么选 F-NP】“大多数人不报案”是客观行为统计陈述（不是观点 O），但只说了模糊的 Most people，没有给出具体百分比或来源机构（不是 SSD），所以选 F-NP。",
+      "vocab": ["report ... to the police — 向警方报案"]
+    },
+    "p2-prac-8": {
+      "detail": "【为什么选 SSD】把上一句模糊的 Most people 变成了精确数据：2003 年、60 percent、来源机构 FTC，属于典型具体支撑细节 SSD。",
+      "vocab": ["notify — 通知、报告（警方）"]
+    },
+    "p2-prac-9": {
+      "detail": "【为什么选 F-NP】“普通人也会遇害而不只是富人”是可查证的客观事实，但句中没有举出普通人受害的具体案例或比例数据，所以需要证据证明，选 F-NP。",
+      "vocab": ["ordinary — 普通的", "the wealthy — 富人"]
+    },
+    "p2-prac-10": {
+      "detail": "【为什么选 SSD】既有具名普通人（杂货店店员 Sue Jamison），又有直接引语和一连串具体被盗细节（手机套餐、VISA 卡、车管所 PIN 码），是教科书级的具体案例支撑 SSD。",
+      "vocab": ["grocery clerk — 杂货店店员", "PIN — 个人识别码/密码", "Department of Motor Vehicles — 机动车辆管理局（车管所）"]
+    },
+    "p2-prac-11": {
+      "detail": "【为什么选 O】抓住主观形容词 easy（容易的）！判断某种作案手法“容不容易”属于主观评价，就像前面“英语容易学”一样，选 O。",
+      "vocab": ["U.S. Postal Service — 美国邮政服务"]
+    },
+    "p2-prac-12": {
+      "detail": "【为什么选 F-NP（高频易错题！）】很多人看到开头 For example 就错选 SSD！注意：这句只是笼统描述了“窃贼通常怎么偷账单、改地址”的一般手法，既没有具体时间地点，也没有具名真实案例或统计数字，所以教材答案明确是 F-NP！",
+      "vocab": ["credit card statement — 信用卡账单", "mailbox — 信箱", "change-of-address card — 更改地址通知卡"]
+    },
+    "p2-prac-13": {
+      "detail": "【为什么选 F-NP】“多数受害者是年轻成年人”是客观人口特征陈述，但没给出具体年龄段和统计机构数据，需要下一句来证明，所以选 F-NP。",
+      "vocab": ["young adults — 年轻成年人"]
+    },
+    "p2-prac-14": {
+      "detail": "【为什么选 SSD】给出了权威来源（FTC reports）和精确年龄区间（age group 18–29），直接证明了上一句，属于 SSD。",
+      "vocab": ["age group — 年龄段"]
+    },
+    "p2-prac-15": {
+      "detail": "【为什么选 O】看到情态动词 should（应该）几乎秒选 O！“警方应该做得更多”是典型的个人主张和建议，属于主观观点。",
+      "vocab": ["citizen — 公民"]
+    },
+    "p2-prac-16": {
+      "detail": "【为什么选 SSD】直接引用了权威官方出版物（FTC 小册子《Facts for Consumers》）的原话（带引号），在教材分类中“权威引语（Quotation）”直接属于 SSD！",
+      "vocab": ["prevent — 预防、阻止", "minimize — 使……最小化", "booklet — 小册子"]
+    },
+    "p2-prac-17": {
+      "detail": "【为什么选 F-NP】“多数盗贼是有组织大团伙作案”是一个客观事实断言（不是主观好坏评价），但没有给出警方数据或具体团伙案例来证实，所以选 F-NP。",
+      "vocab": ["operate — 运作、活动", "organized gang — 有组织的犯罪团伙"]
+    }
+  },
+  "part3": {
+    "p3-gene-concerns": {
+      "vocab": ["gene-splicing — 基因剪接", "consequence — 后果", "insect pest — 害虫", "annihilate — 彻底消灭、灭绝", "monarch butterfly — 帝王蝶", "consumption — 食用、消耗", "toxic — 有毒的", "cross-pollinate — 异花授粉/交叉授粉", "ban imports — 禁止进口", "embryo — 胚胎"]
+    },
+    "p3-gene-benefits": {
+      "vocab": ["gene splicing — 基因剪接", "humankind — 人类", "beneficial — 有益的", "nutritious — 有营养的", "alleviate — 缓解、减轻", "deficiency — 缺乏症", "permanent blindness — 永久失明", "frost-resistant — 抗霜冻的"]
+    },
+    "p3-ocean-salinity": {
+      "vocab": ["salinity / saline — 盐度 / 含盐的", "climate zone — 气候带", "Baltic Sea — 波罗的海", "evaporate — 蒸发", "concentration — 浓度", "dilute — 稀释", "runoff — （融雪/雨水）径流"]
+    },
+    "p3-time-obsessed": {
+      "vocab": ["stereotype — 刻板印象", "be obsessed with — 对……痴迷/执着", "regard ... as — 把……视作", "fanaticism — 狂热", "habitually — 习惯性地", "frowning disapproval — 皱眉不满"]
+    },
+    "p3-bluray": {
+      "vocab": ["revolutionize — 彻底革新", "enormous — 庞大的", "storage capacity — 存储容量", "high-definition — 高清的（HD）", "transfer rate — 传输速率", "comparable — 相当的、差不多的"]
+    },
+    "p3-machine-translation": {
+      "vocab": ["grammatical structure — 语法结构", "modifier — 修饰语", "awkward jumble — 杂乱生硬的一堆词", "intelligible — 清晰易懂的", "syntax — 句法", "bilingual — 双语的", "polish — 润色"]
+    },
+    "p3-managers": {
+      "vocab": ["decidedly — 明显地、截然地", "rambling — 冗长散漫的", "closure — （会议的）定论、收尾", "documentation — 文档记录", "adore — 极度喜爱、热衷于", "procedure manual — 操作手册", "intolerant of — 容忍不了……"]
+    },
+    "p3-gold": {
+      "vocab": ["precious metal — 贵金属", "be prized for — 因……而备受珍视", "lustrous — 有光泽的", "resistant to corrosion — 耐腐蚀的", "ornamental — 装饰性的", "polish — 抛光", "untarnished — 未失去光泽的、光洁如新的", "utility — 实用性、用途"]
+    }
+  },
+  "part4": {
+    "p4-culture-shock": {
+      "vocab": ["exhilarating — 令人振奋的", "stimulate — 刺激、激发", "sensory bombardment — 感官轰炸", "sensory overload — 感官过载", "discomfort — 不适", "phenomenon — 现象", "jet lag — 时差反应", "homesickness — 思乡病", "diplomat — 外交官"]
+    },
+    "p4-surtsey": {
+      "vocab": ["horizon — 地平线/海平线", "investigate — 调查、查看", "undersea volcano — 海底火山", "erupt — 喷发", "ash / cinders / pumice — 火山灰 / 煤渣 / 浮石", "witness — 目睹", "sterile landmass — 贫瘠/无生命的陆地", "take hold — 扎根、站稳脚跟"]
+    },
+    "p4-dark-chocolate": {
+      "vocab": ["truffle — 松露巧克力", "bon-bon — 夹心糖果", "prestigious — 享有盛誉的、权威的", "flavenoids — 类黄酮（抗氧化物质）", "cholesterol-fighting — 降胆固醇的", "conflicting — 相互矛盾的"]
+    },
+    "p4-immigrants": {
+      "vocab": ["Pilgrims — （乘五月花号赴美的）清教徒先民", "plantation — 种植园", "contract laborer — 契约劳工", "refugee — 难民", "adjust to — 适应", "adopted land — 新家园/移居地"]
+    },
+    "p4-handshake": {
+      "vocab": ["vary from ... to ... — 因……而异", "bow — 鞠躬", "custom — 习俗", "convey — 传递、传达", "ingredient — 要素、成分", "pumps — （握手时）上下摇动的次数"]
+    },
+    "p4-mrx-mexico": {
+      "vocab": ["pasteurization plant — 巴氏杀菌工厂", "punctuality — 守时", "impressive — 令人印象深刻的", "install — 安装", "drape ... with garlands — 挂满花环", "supervisor — 主管", "buena gente — （西语）好人、值得信赖的人"]
+    },
+    "p4-earthquakes": {
+      "vocab": ["massive quake — 强震", "property damage — 财产损失", "so far — 迄今为止", "under study — 正在研究中", "the next Big One — 下一次大地震"]
+    },
+    "p4-native-american": {
+      "vocab": ["encounter — 遇到、邂逅", "manners and customs — 礼仪习俗", "adopt — 采纳、吸收", "valuable contribution — 宝贵贡献"]
+    },
+    "p4-controlling-stress": {
+      "vocab": ["executive — 企业高管", "homemaker — 家庭主妇/主夫", "physical disorder — 躯体疾病", "stomach ulcer — 胃溃疡", "alcoholism — 酗酒"]
+    },
+    "p4-icebergs": {
+      "vocab": ["sparse — 稀少的", "desalination plant — 海水淡化厂", "tow — 拖运、牵引", "Antarctica — 南极洲", "tugboat — 拖船", "potential — 潜力"]
+    }
+  },
+  "part5a": {
+    "p5-mars-1-1": {
+      "detail": "【为什么选 D（Best）】① 有规范文内引用 (Clinton 16)；② 句式彻底重组（把 Living aboard a space station... 改成了名词短语 lengthy space station duty may lead to...）；③ 保留了原句的“可能（may）”语气和“身心两方面”信息，没有多加也没有漏掉。",
+      "vocab": ["lengthy — 漫长的", "duty — 执勤、驻守任务", "lead to — 导致"]
+    },
+    "p5-mars-1-2": {
+      "detail": "【错在哪 → 选 C（No cit.）】改写本身没问题，但句末没有任何括号引用！虽然开头提了 Space Science magazine，但没写出作者姓氏和页码 (Clinton 16)，按考试规则漏引用直接选 C。",
+      "vocab": ["aboard — 在（船/飞行器/空间站）上", "as well as — 以及"]
+    },
+    "p5-mars-1-3": {
+      "detail": "【错在哪 → 选 A（Too sim.）】虽然有引用 (Clinton 16)，但把原句和改写句上下对齐看：原句是 Living aboard a space station in orbit around Earth for months at a time poses problems for astronauts’ bodies as well as for their minds，改写句照搬了几乎一模一样的词序和结构（living in a space station orbiting Earth for a long time can cause difficulties for astronauts’ bodies and minds），只换了几个同义词，属于“过于相似”抄袭！",
+      "vocab": ["orbit — 绕……轨道运行", "pose problems — 带来问题"]
+    },
+    "p5-mars-1-4": {
+      "detail": "【错在哪 → 选 B（Inaccurate）】两处把原意改歪了：① 原文说“长期驻守（months at a time）”，改写说成“只要去访问（visit）”；② 原文语气谨慎，改写变成绝对的 will become physically sick（一定会生病），夸大失真，选 B。",
+      "vocab": ["physically sick — 身体生病"]
+    },
+    "p5-mars-2-1": {
+      "detail": "【错在哪 → 选 C（No cit.）】句首虽提到了作者 Patrick Clinton，但整段结尾缺了具体页码括号 (16)（原书要求注明页码），属于引用不完整/缺文内引用，选 C。",
+      "vocab": ["appendicitis — 阑尾炎", "ulcer — 溃疡", "fatal — 致命的"]
+    },
+    "p5-mars-2-2": {
+      "detail": "【为什么选 D（Best）】① 句首点明作者 + 句末标注页码 (16)，引用完整；② 句式压缩重组得很漂亮（用 If the crew does not include a doctor, the delay... could mean death 替代原句冗长分句）；③ 保留了 could（可能）的严谨语气。",
+      "vocab": ["crew — 机组人员", "delay — 延误", "ordinary illness — 常见病"]
+    },
+    "p5-mars-2-3": {
+      "detail": "【错在哪 → 选 B（Inaccurate）】踩中典型“语气绝对化”陷阱！原文说 common illnesses could be fatal（可能致命），改写擅自改成了 will die（一定会死），而且漏掉了 ulcers（溃疡）等常见病信息，选 B。",
+      "vocab": ["huge problem — 巨大问题"]
+    },
+    "p5-mars-2-4": {
+      "detail": "【错在哪 → 选 A（Too sim.）】虽然有引用 (16)，但几乎是逐句照着原文的顺序和句型翻译/换词（one big problem is keeping... / take days or weeks... / Ordinary illnesses such as appendicitis and ulcers could be deadly because...），结构没重组，选 A。",
+      "vocab": ["deadly — 致命的"]
+    },
+    "p5-mars-3-1": {
+      "detail": "【错在哪 → 选 A（Too sim.）】三句话的顺序、句式几乎与原文一模一样（Another problem is... / In weightless space... / Astronauts have to exercise...），属于结构照搬；同时原文是“流失钙质”而不是“身体少产钙”，原书答案归为 A（Too sim.）。",
+      "vocab": ["bone loss — 骨质流失", "weightless — 失重的", "calcium — 钙", "a minimum of — 至少"]
+    },
+    "p5-mars-3-2": {
+      "detail": "【错在哪 → 选 B（Inaccurate）】离谱误解！把原文的 weightlessness（失重环境）错看成了 weight（体重），还无中生有编出了“额外补钙（take extra calcium）”和“防止发胖（keep from gaining weight）”，完全曲解原意，选 B。",
+      "vocab": ["gain weight — 发胖、增重", "bone damage — 骨骼损伤"]
+    },
+    "p5-mars-3-3": {
+      "detail": "【错在哪 → 选 C（No cit.）】改写流畅准确，但句末忘了加页码括号 (17)！做题第一步先扫句末有没有括号引用，一眼就能锁定 C。",
+      "vocab": ["weightless — 失重的", "strength — 力量、强度"]
+    },
+    "p5-mars-3-4": {
+      "detail": "【为什么选 D（Best）】① 有作者名 + 句末页码 (17)；② 用 Because weightlessness causes... 把原句两三句流畅合成为因果句，结构重组自然；③ 准确保留了“可能骨质流失、失重丢钙、每天锻炼至少三小时”全部核心信息。",
+      "vocab": ["weightlessness — 失重状态", "face possible bone loss — 面临可能的骨质流失"]
+    },
+    "p5-sus-1": {
+      "detail": "【错在哪 → 选 C（No cit.）】改写质量很高，但句末光秃秃的，没有任何文内引用！记住 25 年真题没有作者名，必须在句号前加上缩短标题 (\"Why We Struggle\").，缺引用直接秒选 C。",
+      "vocab": ["stem from — 源于", "limitation — 局限", "innate — 天生的、固有的"]
+    },
+    "p5-sus-2": {
+      "detail": "【错在哪 → 选 A（Too sim.）】虽然加了正确引用，但把原句和改写句一比对：Consequently → Therefore；inherited a brain designed for a world of hunger → received a mind built for an environment of starvation；yet we now live in a world of industrial abundance → but today we reside in an era of industrial plenty。词序和语法骨架 100% 照搬，只是机械换同义词，选 A！",
+      "vocab": ["starvation — 饥饿", "reside in — 居住/生活在", "plenty — 丰裕、充足"]
+    },
+    "p5-sus-3": {
+      "detail": "【错在哪 → 选 B（Inaccurate）】把原文的 almost always wins（几乎总是赢）改成了绝对化的 never choose（永远不会选择），把“大概率”篡改成了“100% 绝对”，考试最爱考这种程度词陷阱，选 B。",
+      "vocab": ["prestige — 威望、社会地位", "priority / over — 胜过、优先于"]
+    },
+    "p5-sus-4": {
+      "detail": "【为什么选 D（Best）】① 用 Conventional advocates ... frequently assume that ... is sufficient to alter... 完全重构了句式；② 精准保留了 often/frequently 的语气以及教育、道德两要素；③ 句末带规范无作者引用 (\"Why We Struggle\").，满分改写！",
+      "vocab": ["conventional — 传统的", "advocate — 倡导者", "ethical persuasion — 道德劝说", "alter — 改变"]
+    },
+    "p5-sus-5": {
+      "detail": "【错在哪 → 选 B（Inaccurate）】意思完全说反了！原文明确说“不能压制本能（not to suppress），而要引导转化（redirect）”，改写却说成“必须克服并消除（eliminate）地位欲望”，属于严重曲解原意，选 B。",
+      "vocab": ["suppress — 压制", "redirect — 引导、转向", "eliminate — 消除"]
+    }
+  },
+  "part5b_vocab": {
+    "sum-2025-sustainability": [
+      "sustainability — 可持续性",
+      "stabilize — 稳定（人口等）",
+      "biological instinct — 生物本能",
+      "evolutionary — 进化的",
+      "scarce / scarcity — 稀缺、匮乏",
+      "industrial abundance — 工业丰裕",
+      "voluntarily — 自愿地",
+      "Primacy Game — 地位争夺博弈",
+      "abstract — 抽象的",
+      "wired — 天生设定的、刻在基因里的",
+      "moral pressure — 道德施压",
+      "flawed — 有缺陷的",
+      "guilt — 内疚感",
+      "resistance — 抵触、反抗",
+      "suppress — 压制",
+      "redirect — 引导转向",
+      "prestige — 威望、高地位象征"
+    ],
+    "sum-600w-movies": [
+      "aisle — 过道",
+      "speak volumes about — 充分说明……",
+      "commission — 委托（开展研究）",
+      "zenith — 顶峰、高潮",
+      "gravitate toward — 倾向于、自然被吸引向",
+      "decisive — 果断的",
+      "thrill-seeker — 寻求刺激者",
+      "immerse — 沉浸于",
+      "cautious / reserved — 谨慎的 / 内敛的",
+      "detached — 疏离的、保持距离的"
+    ],
+    "sum-textbook-empire": [
+      "paradox — 悖论",
+      "dominance — 主导地位",
+      "diplomacy — 外交",
+      "projection — 预测、推算",
+      "irregular — 不规则的",
+      "inconsistent — 不一致的",
+      "regional variety — 地区变体（方言/变种）",
+      "subtle — 微妙的",
+      "lingua franca — 通用语"
+    ],
+    "sum-textbook-schmid": [
+      "multilingual — 多语种的",
+      "monopolize — 垄断",
+      "demographic — 人口结构的",
+      "resistance — 抵触",
+      "exclusive — 排他的、独占的",
+      "Mandarin — 普通话"
+    ]
+  }
+}

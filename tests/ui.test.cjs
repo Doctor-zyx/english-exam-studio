@@ -332,9 +332,13 @@ test('exam sprint covers Parts I-V drills, capitalization & citation checks, moc
     assert.equal(a.w.location.hash,'#sprint');
     assert.equal(a.w.document.querySelectorAll('.sp-part-row').length,6);
 
-    // Part I drill
+    // Part I drill (wrong choice shows targeted纠偏 + vocab chips, then right choice succeeds)
     a.q('[data-sp-open="part1"]').click();
     assert.match(a.q('#sp-question-text').textContent,/Registering for college classes/);
+    assert.ok(a.q('.sp-vocab-hint'),'vocab hint available before submit');
+    a.q('[data-sp-choice="IC"]').click();
+    assert.match(a.q('.sp-wrong-why').textContent,/为什么不是 IC/);
+    assert.match(a.q('.sp-vocab-box').textContent,/frustrating/);
     a.q('[data-sp-choice="BT"]').click();
     assert.match(a.q('.sp-feedback').textContent,/回答正确/);
     assert.match(a.q('.sp-zh-box').textContent,/大学选课/);

@@ -8,6 +8,49 @@
   const wordCount = t => (String(t || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
   const normSpace = s => String(s || '').replace(/\s+/g, ' ').trim();
 
+  function renderVocabList(vocab) {
+    if (!Array.isArray(vocab) || !vocab.length) return '';
+    return `<div class="sp-vocab-grid">${vocab.map(entry => {
+      const parts = String(entry).split('—');
+      const w = (parts[0] || '').trim();
+      const m = (parts.slice(1).join('—') || '').trim();
+      return `<span class="sp-vocab-chip"><strong>${esc(w)}</strong>${m ? `<span>${esc(m)}</span>` : ''}</span>`;
+    }).join('')}</div>`;
+  }
+
+  function renderVocabHint(vocab) {
+    if (!Array.isArray(vocab) || !vocab.length) return '';
+    return `<details class="sp-vocab-hint"><summary>生词卡（点此查难词，不剧透答案 · ${vocab.length} 词）</summary>${renderVocabList(vocab)}</details>`;
+  }
+
+  function renderVocabFeedback(vocab) {
+    if (!Array.isArray(vocab) || !vocab.length) return '';
+    return `<div class="sp-zh-box sp-vocab-box"><span>重点词汇 / 难词速查</span>${renderVocabList(vocab)}</div>`;
+  }
+
+  function wrongChoiceHint(partId, picked, answer) {
+    if (!picked || picked === answer) return '';
+    if (partId === 'part1') {
+      if (picked === 'IC') return '为什么不是 IC：这句话主语和谓语动词齐全，语法完整（IC 专指缺主语或缺谓语动词的残缺片段句）。';
+      if (picked === 'TG') return '为什么不是 TG：这句话已经把话题收窄到了具体方向，不是大而空的宽泛帽子。';
+      if (picked === 'TS') return '为什么不是 TS：这句话并没有局限于一条孤立的数据或小例子，不是过窄句。';
+      if (picked === 'BT') return '为什么不能选 BT：最佳主题句必须同时满足“主谓完整 + 范围适中 + 有可展开的控制思想”，这句刚好缺了一环。';
+    }
+    if (partId === 'part2') {
+      if (picked === 'O') return '为什么不是 O：这句话没有“好/坏/错/应该/容易”等主观价值判断词，是在陈述客观情况或数据。';
+      if (picked === 'SSD') return '为什么不是 SSD：SSD 必须包含具体硬核证据（精确数字、年份、金额、权威机构或具名案例/直接引语），这句里没有。';
+      if (picked === 'F-NP' && answer === 'O') return '为什么不是 F-NP：这句话带有明显个人立场或评价词，无法靠客观统计直接证真，属于主观观点 O。';
+      if (picked === 'F-NP' && answer === 'SSD') return '为什么不是 F-NP：这句话已经自带了具体数字/年份/机构或具名案例证据，不需要再额外证明，直接算 SSD。';
+    }
+    if (partId === 'part5a') {
+      if (picked === 'D') return '为什么不能选 D：最佳改写必须同时做到“句式重组 + 原意分毫不差 + 带规范引用”，这句踩了下面这个坑。';
+      if (picked === 'C') return '为什么不是 C：注意句末其实已经带了括号引用，问题出在改写内容或句式结构本身。';
+      if (picked === 'A' && answer === 'B') return '为什么不是 A：这句的核心毛病不是照抄句式，而是把原文的意思、程度词或范围改歪了。';
+      if (picked === 'B' && answer === 'A') return '为什么不是 B：这句大意基本没歪，主要毛病是原样照搬了原句的词序和语法骨架。';
+    }
+    return '';
+  }
+
   function daysUntil(dateStr) {
     const target = new Date(dateStr + 'T09:00:00');
     const now = new Date();
@@ -350,6 +393,7 @@
             </div>
 
             <p class="sp-sentence" id="sp-question-text">${esc(item.prompt)}</p>
+            ${!res ? renderVocabHint(item.vocab) : ''}
 
             <div class="sp-code-grid" role="group" aria-label="选择代码答案">
               ${part.options.map(opt => {
@@ -369,8 +413,10 @@
             ${res ? `
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 回答正确（${item.answer}）` : `✕ 本题标准答案：${item.answer}（你选了 ${picked || '未选'}）`}</strong>
+                ${res.score !== 1 && wrongChoiceHint(part.id, picked, item.answer) ? `<p class="sp-wrong-why"><strong>纠偏：</strong>${esc(wrongChoiceHint(part.id, picked, item.answer))}</p>` : ''}
                 ${item.translation ? `<div class="sp-zh-box"><span>中文译文</span><p>${esc(item.translation)}</p></div>` : ''}
-                <p><strong>解析：</strong>${esc(item.explanation)}</p>
+                <p><strong>详细解析：</strong>${esc(item.explanation)}</p>
+                ${renderVocabFeedback(item.vocab)}
               </div>
             ` : ''}
 
@@ -478,6 +524,7 @@
               <button type="button" class="secondary small" id="p3-cap-toggle" style="margin-left:auto" title="切换当前空格首字母大小写">Aa 首字母大写切换</button>
             </div>
             <p class="hint" style="margin-top:-10px;margin-bottom:14px">点击上方方框词汇可填入当前光标空格（当前选中第 <strong id="p3-active-num">${activeBlank}</strong> 空），也可直接打字输入。句首词请切换为首字母大写！</p>
+            ${!res ? renderVocabHint(p.vocab) : ''}
 
             <div class="sp-cloze-passage">
               ${p.segments.map(seg => {
@@ -505,6 +552,7 @@
                   }).join('')}
                 </ul>
                 ${p.translation ? `<div class="sp-zh-box"><span>整段中文译文</span><p>${esc(p.translation)}</p></div>` : ''}
+                ${renderVocabFeedback(p.vocab)}
               </div>
             ` : ''}
 
@@ -673,6 +721,7 @@
               }).join('') : '<span class="subtle">按逻辑顺序依次点击下方句子卡片（末句放 Thesis Statement）…</span>'}
             </div>
 
+            ${!res ? renderVocabHint(para.vocab) : ''}
             <div class="sp-sent-list">
               ${displaySentences.map(s => {
                 const pos = chosen.indexOf(s.dispNum);
@@ -692,6 +741,7 @@
                 <p><strong>引言类型：</strong>${esc(para.introType)}</p>
                 <p><strong>衔接链解析：</strong>${esc(para.explanation)}</p>
                 ${para.translation ? `<div class="sp-zh-box"><span>排好序的中文译文</span><p>${esc(para.translation)}</p></div>` : ''}
+                ${renderVocabFeedback(para.vocab)}
                 <details style="margin-top:10px">
                   <summary style="cursor:pointer;color:var(--accent);font-weight:550">查看排好序的完整引言原文（末句粗体为 Thesis Statement）</summary>
                   <p style="margin-top:10px;line-height:1.9">${para.answerOrder.map((origNum, i) => i === para.answerOrder.length - 1 ? `<strong>${esc(byOrigNum[origNum])}</strong>` : esc(byOrigNum[origNum])).join(' ')}</p>
@@ -832,6 +882,7 @@
 
             <span class="sp-pill">Candidate Paraphrase ${esc(q.number)}</span>
             <p class="sp-sentence" style="font-size:18px;margin-top:10px">${esc(q.paraphrase)}</p>
+            ${!res ? renderVocabHint(q.vocab) : ''}
 
             <div class="sp-code-grid">
               ${P5.options.map(opt => {
@@ -850,8 +901,10 @@
             ${res ? `
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 判断正确（${q.answer}）` : `✕ 标准答案：${q.answer}（你选了 ${picked}）`}</strong>
+                ${res.score !== 1 && wrongChoiceHint('part5a', picked, q.answer) ? `<p class="sp-wrong-why"><strong>纠偏：</strong>${esc(wrongChoiceHint('part5a', picked, q.answer))}</p>` : ''}
                 ${q.translation ? `<div class="sp-zh-box"><span>改写句译文</span><p>${esc(q.translation)}</p>${set.originalZh ? `<p class="subtle" style="margin-top:6px">${esc(set.originalZh)}</p>` : ''}</div>` : ''}
-                <p><strong>解析：</strong>${esc(q.explanation)}</p>
+                <p><strong>详细解析：</strong>${esc(q.explanation)}</p>
+                ${renderVocabFeedback(q.vocab)}
               </div>
             ` : ''}
 
@@ -938,6 +991,7 @@
             </div>
 
             <div class="sp-reading-box">${esc(task.passage)}</div>
+            ${renderVocabHint(task.vocab)}
 
             <label for="p5b-editor" style="display:block;font-weight:600;margin-bottom:8px">你的 Summary 作答（自动保存草稿，目标 ${task.wordRange[0]}–${task.wordRange[1]} words）</label>
             <textarea id="p5b-editor" rows="9" spellcheck="true" placeholder="Write a single-paragraph summary in your own words, and end with an in-text citation before the final period…">${esc(text)}</textarea>

@@ -42,8 +42,13 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "Registering for college classes can both be a frustrating and an exciting experience for new students.",
           "answer": "BT",
-          "explanation": "2026样卷第 1 题（改编自教材 p.4 原例句 Registering for college classes can be a frustrating experience for new students）。既有明确主题（Registering for college classes），又有可展开的控制思想（frustrating and exciting experience），语法完整，填 BT。",
-          "translation": "对新生而言，大学选课既可能是一次令人沮丧的经历，也可能是一次令人兴奋的体验。"
+          "explanation": "【为什么选 BT】① 语法完整：主语是 Registering for college classes（大学选课），谓语是 can be（可能是），不缺成分，所以不是 IC。② 范围刚刚好：主题是“大学选课”，控制思想是“对新生来说既让人沮丧又让人兴奋”，下文刚好可以分别写为什么沮丧、为什么兴奋，既不空泛（不是 TG）也不是单一细节（不是 TS）。",
+          "translation": "对新生而言，大学选课既可能是一次令人沮丧的经历，也可能是一次令人兴奋的体验。",
+          "vocab": [
+            "register for — 注册/选修（课程）",
+            "frustrating — 令人沮丧的、让人抓狂的",
+            "exciting — 令人兴奋的"
+          ]
         },
         {
           "id": "p1-prose-1",
@@ -51,8 +56,11 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "Driving on freeways.",
           "answer": "IC",
-          "explanation": "只有动名词短语，没有谓语动词，不是完整句子，填 IC（Incomplete sentence）。",
-          "translation": "在高速公路上开车。（残缺短语，无谓语）"
+          "explanation": "【错在哪 → 选 IC】这句话只有“在高速公路上开车”一个动名词短语，后面根本没有谓语动词（没说它“怎么样”），连一个完整的句子都不是，直接判 IC（不完整句）。",
+          "translation": "在高速公路上开车。（残缺短语，无谓语）",
+          "vocab": [
+            "freeway — 高速公路"
+          ]
         },
         {
           "id": "p1-prose-2",
@@ -60,8 +68,11 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "How to register for college classes.",
           "answer": "IC",
-          "explanation": "只有“疑问词 + 不定式”名词短语，缺少主句谓语动词，填 IC。",
-          "translation": "如何注册大学课程。（残缺短语，无谓语）"
+          "explanation": "【错在哪 → 选 IC】“如何选大学课程”只是个名词性短语（常见作文章标题），没有主语和谓语动词，不能单独当句子，直接判 IC。",
+          "translation": "如何注册大学课程。（残缺短语，无谓语）",
+          "vocab": [
+            "register for — 注册/选修"
+          ]
         },
         {
           "id": "p1-prose-3",
@@ -69,8 +80,12 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "The rise of indie films.",
           "answer": "IC",
-          "explanation": "只有名词短语，没有谓语动词，属于不完整句，填 IC。",
-          "translation": "独立电影的兴起。（残缺短语，无谓语）"
+          "explanation": "【错在哪 → 选 IC】“独立电影的兴起”只是一个名词短语，后面缺了谓语动词（比如 is due to...），句子没说完，属于残缺句 IC。",
+          "translation": "独立电影的兴起。（残缺短语，无谓语）",
+          "vocab": [
+            "rise — 兴起",
+            "indie films — 独立电影（非好莱坞大厂制作）"
+          ]
         },
         {
           "id": "p1-prose-4",
@@ -78,8 +93,12 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "Driving on freeways requires skill and alertness.",
           "answer": "BT",
-          "explanation": "Topic 为 Driving on freeways，Controlling idea 为 requires skill and alertness，范围适中且语法完整，填 BT。",
-          "translation": "在高速公路上驾驶需要技巧和警觉性。"
+          "explanation": "【为什么选 BT】主语 Driving on freeways + 谓语 requires 语法完整；主题是“高速驾驶”，控制思想是“需要技巧和警觉性”，下文正好可以围绕这两点展开写一整段，是非常标准的主题句。",
+          "translation": "在高速公路上驾驶需要技巧和警觉性。",
+          "vocab": [
+            "freeway — 高速公路",
+            "alertness — 警觉性、高度专注"
+          ]
         },
         {
           "id": "p1-prose-5",
@@ -87,8 +106,13 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "The rise of indie films is due to several factors.",
           "answer": "BT",
-          "explanation": "Topic 为 The rise of indie films，Controlling idea 为 is due to several factors（预示下文按原因展开），填 BT。",
-          "translation": "独立电影的兴起归因于若干因素。"
+          "explanation": "【为什么选 BT】主语 The rise of indie films + 谓语 is 语法完整；控制思想是 due to several factors（归因于若干因素），清楚告诉读者这一段要列举独立电影兴起的几个原因，范围适中。",
+          "translation": "独立电影的兴起归因于若干因素。",
+          "vocab": [
+            "indie films — 独立电影",
+            "be due to — 归因于、由于",
+            "factor — 因素"
+          ]
         },
         {
           "id": "p1-prose-6",
@@ -96,8 +120,13 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "The Arabic origin of many English words is not always obvious.",
           "answer": "BT",
-          "explanation": "教材 p.5 示范主题句：既有聚焦主题（Arabic origin of many English words），又有控制思想（not always obvious），填 BT。",
-          "translation": "许多英语词汇的阿拉伯语起源并不总是显而易见的。"
+          "explanation": "【为什么选 BT】主谓齐全（origin ... is not always obvious）。主题是“许多英语词的阿拉伯语起源”，控制思想是“并不总是显而易见的”，下文刚好可以举几个意想不到的例子来展开说明。",
+          "translation": "许多英语词汇的阿拉伯语起源并不总是显而易见的。",
+          "vocab": [
+            "Arabic — 阿拉伯语的",
+            "origin — 起源、词源",
+            "obvious — 显而易见的"
+          ]
         },
         {
           "id": "p1-prose-7",
@@ -105,8 +134,12 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "The slang expression so long (meaning “good-bye”) is probably a corruption of the Arabic salaam.",
           "answer": "TS",
-          "explanation": "教材 p.5 示范过窄句：只讲了 so long 这一个词的词源细节，适合做支撑句而不适合统领整段，填 TS（Too specific）。",
-          "translation": "俚语 so long（意为“再见”）很可能是阿拉伯语 salaam 的音变。"
+          "explanation": "【错在哪 → 选 TS】它太具体了！只讲了 so long 这一个词来源于阿拉伯语 salaam，已经是一个具体的支撑例子，写完这一句后面就没话可展开了，适合放段中当例子，不能当统领整段的主题句。",
+          "translation": "俚语 so long（意为“再见”）很可能是阿拉伯语 salaam 的音变。",
+          "vocab": [
+            "slang expression — 俚语表达",
+            "corruption — （词形/发音的）音变、讹变"
+          ]
         },
         {
           "id": "p1-prose-8",
@@ -114,8 +147,11 @@
           "group": "教材正文例句（Chapter 1 p.4–5）",
           "prompt": "English has been influenced by other languages.",
           "answer": "TG",
-          "explanation": "教材 p.5 示范过宽句：范围太大，一本书都写不完，无法在一个段落内讲清，填 TG（Too general）。",
-          "translation": "英语受到过其他语言的影响。"
+          "explanation": "【错在哪 → 选 TG】它太宽泛了！“英语受过其他语言影响”范围大到可以写一本书（法语、拉丁语、希腊语、中文、阿拉伯语……），没有限定到哪一种语言或哪一方面，一个自然段根本写不完。",
+          "translation": "英语受到过其他语言的影响。",
+          "vocab": [
+            "be influenced by — 受……影响"
+          ]
         },
         {
           "id": "p1-a1a",
@@ -123,8 +159,13 @@
           "group": "Practice 1A · Group 1",
           "prompt": "A lunar eclipse is an omen of a coming disaster.",
           "answer": "TS",
-          "explanation": "只给出关于月亮的一种具体迷信，可以作例子。",
-          "translation": "月食是灾难即将来临的预兆。"
+          "explanation": "【错在哪 → 选 TS】太具体了！只提到“月食是灾难预兆”这一条迷信内容，已经是一个具体例子，无法统领一整段去讲关于月亮的各种迷信，所以是 TS（过窄）。",
+          "translation": "月食是灾难即将来临的预兆。",
+          "vocab": [
+            "lunar eclipse — 月食",
+            "omen — 预兆、征兆",
+            "disaster — 灾难"
+          ]
         },
         {
           "id": "p1-a1b",
@@ -132,8 +173,11 @@
           "group": "Practice 1A · Group 1",
           "prompt": "Superstitions have been around forever.",
           "answer": "TG",
-          "explanation": "范围包含所有迷信，未限定月亮这一主题。",
-          "translation": "迷信自古以来就一直存在。"
+          "explanation": "【错在哪 → 选 TG】太宽泛了！只说“迷信自古就有”，既没限定是哪种迷信（没提月亮），也没限定要写什么方面，范围大到无从下笔，所以是 TG（过宽）。",
+          "translation": "迷信自古以来就一直存在。",
+          "vocab": [
+            "superstition — 迷信（观念）"
+          ]
         },
         {
           "id": "p1-a1c",
@@ -141,8 +185,12 @@
           "group": "Practice 1A · Group 1",
           "prompt": "People hold many superstitious beliefs about the moon.",
           "answer": "BT",
-          "explanation": "同时给出对象moon和展开角度many superstitious beliefs，能统领若干例子。",
-          "translation": "人们对月亮抱有许多迷信观念。"
+          "explanation": "【为什么选 BT】语法完整；把主题收窄到了“关于月亮的迷信”，控制思想是“人们抱有许多迷信观念（many superstitious beliefs）”，下文刚好可以一条一条举例（比如月食预兆、满月发疯等）。",
+          "translation": "人们对月亮抱有许多迷信观念。",
+          "vocab": [
+            "superstitious — 迷信的",
+            "belief — 观念、信念"
+          ]
         },
         {
           "id": "p1-a1d",
@@ -150,8 +198,12 @@
           "group": "Practice 1A · Group 1",
           "prompt": "Is made of green cheese.",
           "answer": "IC",
-          "explanation": "缺少主语；即便读者能猜到moon，也不是完整句。",
-          "translation": "是用绿奶酪做成的。（缺主语，残缺句）"
+          "explanation": "【错在哪 → 选 IC】开头直接就是动词 Is made of...，连主语（“什么”是绿奶酪做的？）都丢了，明显是语法残缺句，秒选 IC。",
+          "translation": "是用绿奶酪做成的。（缺主语，残缺句）",
+          "vocab": [
+            "be made of — 由……制成",
+            "green cheese — 绿奶酪（西方古老传说调侃月亮像奶酪）"
+          ]
         },
         {
           "id": "p1-a2a",
@@ -159,8 +211,11 @@
           "group": "Practice 1A · Group 2",
           "prompt": "The history of astronomy is interesting.",
           "answer": "TG",
-          "explanation": "整个天文学历史范围太宽，interesting没有限定本段具体内容。",
-          "translation": "天文学的历史很有趣。"
+          "explanation": "【错在哪 → 选 TG】“天文学的历史很有趣”是大而空的废话，范围太广（从古至今全球天文学史），而且 interesting 太空泛，根本看不出这一段具体要写什么，选 TG。",
+          "translation": "天文学的历史很有趣。",
+          "vocab": [
+            "astronomy — 天文学"
+          ]
         },
         {
           "id": "p1-a2b",
@@ -168,8 +223,13 @@
           "group": "Practice 1A · Group 2",
           "prompt": "Ice age people recorded the appearance of new moons by making scratches in animal bones.",
           "answer": "TS",
-          "explanation": "只描述一种古人的记录方法，适合支撑更概括的主题句。",
-          "translation": "冰河时代的人们通过在动物骨头上刻痕来记录新月的出现。"
+          "explanation": "【错在哪 → 选 TS】只讲了“冰河时代人类在兽骨上刻痕记录新月”这一个孤立的历史细节，已经是具体例证了，不能拿来当整段的主题句，选 TS。",
+          "translation": "冰河时代的人们通过在动物骨头上刻痕来记录新月的出现。",
+          "vocab": [
+            "Ice Age — 冰河时代",
+            "appearance — 出现",
+            "scratch — 刻痕、划痕"
+          ]
         },
         {
           "id": "p1-a2c",
@@ -177,8 +237,12 @@
           "group": "Practice 1A · Group 2",
           "prompt": "For example, Stonehenge in Britain, built 3500 years ago to track the movement of the sun.",
           "answer": "IC",
-          "explanation": "built在这里是修饰Stonehenge的过去分词，没有完整谓语。",
-          "translation": "例如，建于 3500 年前、用于追踪太阳运行的英国巨石阵。（缺主句谓语，残缺句）"
+          "explanation": "【错在哪 → 选 IC】容易看花眼的坑题！整句虽然很长，但核心只是 Stonehenge in Britain（英国巨石阵），后面的 built 3500 years ago to track... 只是过去分词短语做定语修饰它，整句话根本没有主句谓语动词（没说巨石阵“怎么样了”），所以是 IC！",
+          "translation": "例如，建于 3500 年前、用于追踪太阳运行的英国巨石阵。（缺主句谓语，残缺句）",
+          "vocab": [
+            "Stonehenge — 巨石阵",
+            "track — 追踪、记录轨迹"
+          ]
         },
         {
           "id": "p1-a2d",
@@ -186,8 +250,12 @@
           "group": "Practice 1A · Group 2",
           "prompt": "Ancient people observed and recorded lunar and solar events in different ways.",
           "answer": "BT",
-          "explanation": "古人、日月现象及不同观察记录方式构成适中的展开范围。",
-          "translation": "古代人类以不同的方式观测并记录了月亮和太阳的天象。"
+          "explanation": "【为什么选 BT】主语 Ancient people + 谓语 observed and recorded 语法完整；主题是“古人观测记录日月天象”，控制思想是“以不同方式（in different ways）”，下文正好可以列举兽骨刻痕、巨石阵等不同方法。",
+          "translation": "古代人类以不同的方式观测并记录了月亮和太阳的天象。",
+          "vocab": [
+            "observe — 观测",
+            "lunar and solar events — 月亮和太阳的天象（日月食/盈亏等）"
+          ]
         },
         {
           "id": "p1-a3a",
@@ -195,8 +263,11 @@
           "group": "Practice 1A · Group 3",
           "prompt": "It is hard to know which foods are safe to eat nowadays.",
           "answer": "BT",
-          "explanation": "可以用鱼、肉等不同食物的风险来支撑“难以判断安全”。",
-          "translation": "如今人们很难分辨哪些食物吃起来是安全的。"
+          "explanation": "【为什么选 BT】语法完整（It is hard to know...）；聚焦于“如今很难分辨哪些食物安全”，下文正好可以逐一列举海鱼含汞、生肉含大肠杆菌、疯牛病等例子来说明为什么难分辨。",
+          "translation": "如今人们很难分辨哪些食物吃起来是安全的。",
+          "vocab": [
+            "nowadays — 如今、现今"
+          ]
         },
         {
           "id": "p1-a3b",
@@ -204,8 +275,12 @@
           "group": "Practice 1A · Group 3",
           "prompt": "In some large ocean fish, there are high levels of mercury.",
           "answer": "TS",
-          "explanation": "只举鱼类污染的一种情况。",
-          "translation": "在一些大型海鱼体内含有高浓度的汞。"
+          "explanation": "【错在哪 → 选 TS】只给出了“大型海鱼含高浓度汞”这一条具体食品安全隐患，属于具体支撑细节而不是段落总起句，选 TS。",
+          "translation": "在一些大型海鱼体内含有高浓度的汞。",
+          "vocab": [
+            "ocean fish — 海鱼",
+            "mercury — 汞、水银"
+          ]
         },
         {
           "id": "p1-a3c",
@@ -213,8 +288,12 @@
           "group": "Practice 1A · Group 3",
           "prompt": "Undercooked chicken and hamburger may carry E. coli bacteria.",
           "answer": "TS",
-          "explanation": "只给出一种食物风险，不能覆盖全组。",
-          "translation": "未煮熟的鸡肉和汉堡肉可能携带大肠杆菌。"
+          "explanation": "【错在哪 → 选 TS】只提到“未煮熟的鸡肉和汉堡肉可能带大肠杆菌”这一个具体例子，范围太窄，不能统领整段，选 TS。",
+          "translation": "未煮熟的鸡肉和汉堡肉可能携带大肠杆菌。",
+          "vocab": [
+            "undercooked — 未煮熟的",
+            "E. coli bacteria — 大肠杆菌"
+          ]
         },
         {
           "id": "p1-a3d",
@@ -222,8 +301,12 @@
           "group": "Practice 1A · Group 3",
           "prompt": "Not to mention mad cow disease.",
           "answer": "IC",
-          "explanation": "Not to mention是附加短语，没有独立完整的陈述。",
-          "translation": "更不用说疯牛病了。（缺主谓，残缺句）"
+          "explanation": "【错在哪 → 选 IC】Not to mention...（更不用说……）只是口语化的附带短语，既没有主语也没有谓语动词，不是完整句子，直接选 IC。",
+          "translation": "更不用说疯牛病了。（缺主谓，残缺句）",
+          "vocab": [
+            "not to mention — 更不用说",
+            "mad cow disease — 疯牛病"
+          ]
         },
         {
           "id": "p1-a3e",
@@ -231,8 +314,12 @@
           "group": "Practice 1A · Group 3",
           "prompt": "Food safety is an important issue.",
           "answer": "TG",
-          "explanation": "只说重要，未限定这段要讨论的食品安全问题。",
-          "translation": "食品安全是一个重要问题。"
+          "explanation": "【错在哪 → 选 TG】“食品安全是一个重要问题”太大太空了（生产、监管、运输、中毒、添加剂都能写），没有明确这一段到底要切入哪个角度，选 TG。",
+          "translation": "食品安全是一个重要问题。",
+          "vocab": [
+            "food safety — 食品安全",
+            "issue — 议题、问题"
+          ]
         },
         {
           "id": "p1-a4a",
@@ -240,8 +327,13 @@
           "group": "Practice 1A · Group 4",
           "prompt": "Hybrid automobiles more economical to operate than gasoline-powered cars.",
           "answer": "IC",
-          "explanation": "缺少are等谓语动词；more economical本身是形容词短语。",
-          "translation": "混合动力汽车比汽油车运行起来更经济。（缺系动词 are，残缺句）"
+          "explanation": "【错在哪 → 选 IC】高频陷阱题！读起来意思好像通，但仔细看：主语 Hybrid automobiles 后面直接跟了形容词比较级 more economical，漏掉了系动词 are！没有谓语动词就是残缺句 IC。",
+          "translation": "混合动力汽车比汽油车运行起来更经济。（缺系动词 are，残缺句）",
+          "vocab": [
+            "hybrid automobiles — 混合动力汽车",
+            "economical — 省钱的、经济的",
+            "gasoline-powered — 汽油驱动的"
+          ]
         },
         {
           "id": "p1-a4b",
@@ -249,8 +341,11 @@
           "group": "Practice 1A · Group 4",
           "prompt": "The new hybrid automobiles are very popular.",
           "answer": "TG",
-          "explanation": "只说受欢迎，没有指出本段要展开的原因。",
-          "translation": "新型混合动力汽车非常受欢迎。"
+          "explanation": "【错在哪 → 选 TG】只说“新款混动车很受欢迎”，没交代为什么受欢迎或要讨论它的哪一方面（外观？环保？省油？价格？），缺少具体的控制思想，偏宽泛，选 TG。",
+          "translation": "新型混合动力汽车非常受欢迎。",
+          "vocab": [
+            "hybrid automobiles — 混合动力汽车"
+          ]
         },
         {
           "id": "p1-a4c",
@@ -258,8 +353,13 @@
           "group": "Practice 1A · Group 4",
           "prompt": "Hybrid cars have good fuel economy because a computer under the hood decides to run the electric motor, the small gasoline engine, or the two together.",
           "answer": "TS",
-          "explanation": "已经细到动力系统的运行机制，适合作支撑。",
-          "translation": "混合动力汽车燃油经济性好，因为引擎盖下的电脑会决定使用电动机、小型汽油发动机还是两者同时驱动。"
+          "explanation": "【错在哪 → 选 TS】直接钻进了“引擎盖下的电脑怎么在电机和汽油机之间切换”的技术细节里，这是用来解释为什么省油的支撑句，太细了，选 TS。",
+          "translation": "混合动力汽车燃油经济性好，因为引擎盖下的电脑会决定使用电动机、小型汽油发动机还是两者同时驱动。",
+          "vocab": [
+            "fuel economy — 燃油经济性（省油性能）",
+            "under the hood — 在引擎盖下",
+            "electric motor — 电动机"
+          ]
         },
         {
           "id": "p1-a4d",
@@ -267,8 +367,11 @@
           "group": "Practice 1A · Group 4",
           "prompt": "The new hybrid automobiles are popular because of their fuel economy.",
           "answer": "BT",
-          "explanation": "把受欢迎限定为燃油经济性，后面可以解释其机制。",
-          "translation": "新型混合动力汽车因其良好的燃油经济性而广受欢迎。"
+          "explanation": "【为什么选 BT】主谓齐全（automobiles are popular）；既交代了主题“新款混动车”，又用 because of their fuel economy（因为省油）精准锁定了控制思想，下文就可以专门展开讲它怎么省油。",
+          "translation": "新型混合动力汽车因其良好的燃油经济性而广受欢迎。",
+          "vocab": [
+            "fuel economy — 燃油经济性、省油性能"
+          ]
         },
         {
           "id": "p1-a5a",
@@ -276,8 +379,12 @@
           "group": "Practice 1A · Group 5",
           "prompt": "The North American Catawba Indians of the Southeast and the Tlingit of the Northwest both see the rainbow as a kind of bridge between heaven and earth.",
           "answer": "TS",
-          "explanation": "两个群体的具体解释适合作例子。",
-          "translation": "北美东南部的卡托巴印第安人和西北部的特林吉特人都将彩虹视为连接天地之间的桥梁。"
+          "explanation": "【错在哪 → 选 TS】只举了北美卡托巴和特林吉特两个印第安部落把彩虹看作天地桥梁的具体例子，属于支撑句细节，选 TS。",
+          "translation": "北美东南部的卡托巴印第安人和西北部的特林吉特人都将彩虹视为连接天地之间的桥梁。",
+          "vocab": [
+            "interpret / see ... as — 把……看作",
+            "heaven and earth — 天地之间"
+          ]
         },
         {
           "id": "p1-a5b",
@@ -285,8 +392,11 @@
           "group": "Practice 1A · Group 5",
           "prompt": "A rainbow seen from an airplane is a complete circle.",
           "answer": "TG",
-          "explanation": "答案册将此句标为too general。本组练习围绕文化对彩虹的解释，这句没有给出该展开方向；单看内容它是具体事实，故此分类记录为答案册原判而不推广成普遍规则。",
-          "translation": "从飞机上看到的彩虹是一个完整的圆形。"
+          "explanation": "【错在哪 → 选 TG】按原书答案，这句单独陈述了一个孤立的光学常识（从飞机上看彩虹是完整的圆），既不包含可围绕“彩虹文化意义”展开的控制思想，也没有限定讨论角度（原书归为 TG / 不恰当主题句）。记住这句原题答案是 TG 即可！",
+          "translation": "从飞机上看到的彩虹是一个完整的圆形。",
+          "vocab": [
+            "complete circle — 完整的圆形"
+          ]
         },
         {
           "id": "p1-a5c",
@@ -294,8 +404,12 @@
           "group": "Practice 1A · Group 5",
           "prompt": "Many cultures interpret rainbows in positive ways.",
           "answer": "BT",
-          "explanation": "以文化的积极解释为控制思想，能够容纳不同文化的例子。",
-          "translation": "许多文化都以积极正面的方式诠释彩虹。"
+          "explanation": "【为什么选 BT】主谓完整；主题是“彩虹”，控制思想是“许多文化都以积极方式诠释它（interpret ... in positive ways）”，下文正好可以列举不同民族/文化里的美好寓意。",
+          "translation": "许多文化都以积极正面的方式诠释彩虹。",
+          "vocab": [
+            "interpret — 诠释、解读",
+            "positive — 积极的、正面的"
+          ]
         },
         {
           "id": "p1-a5d",
@@ -303,8 +417,9 @@
           "group": "Practice 1A · Group 5",
           "prompt": "Rainbows are beautiful.",
           "answer": "TG",
-          "explanation": "beautiful太笼统，没有明确本组文化解释的角度。",
-          "translation": "彩虹很美丽。"
+          "explanation": "【错在哪 → 选 TG】“彩虹很美丽”太笼统、太宽泛，没有任何可深入展开的限定角度，选 TG。",
+          "translation": "彩虹很美丽。",
+          "vocab": []
         },
         {
           "id": "p1-a5e",
@@ -312,8 +427,11 @@
           "group": "Practice 1A · Group 5",
           "prompt": "The belief that you can find a pot of gold at a rainbow’s end.",
           "answer": "IC",
-          "explanation": "The belief是名词中心，that从句修饰它，整项没有主句谓语。",
-          "translation": "认为在彩虹尽头能找到一罐金子的信念。（只有名词短语，缺主句谓语）"
+          "explanation": "【错在哪 → 选 IC】高频陷阱题！虽然句子里有 that you can find... 看起来像有动词，但那只是修饰 The belief 的同位语从句！整句的主干只有名词 The belief（“……的信念”），后面根本没有主句谓语动词，所以是残缺句 IC。",
+          "translation": "认为在彩虹尽头能找到一罐金子的信念。（只有名词短语，缺主句谓语）",
+          "vocab": [
+            "a pot of gold — 一罐金子（爱尔兰传说：彩虹尽头藏着金子）"
+          ]
         }
       ]
     },
@@ -350,200 +468,284 @@
           "tag": "2026样卷示例 · 教材 p.40",
           "prompt": "Photographs of ultra-thin fashion models send the wrong message to girls and young women.",
           "answer": "O",
-          "explanation": "2026样卷第 1 题（教材 p.40 原例句）。含有主观价值判断 wrong message，属于个人观点，不能直接作为客观论据，填 O（Opinion）。",
-          "translation": "骨感纤瘦的时尚模特照片向女孩和年轻女性传递了错误的信息。"
+          "explanation": "【为什么选 O（主观观点）】抓住评价词 wrong message（错误的信息）！“什么算正确、什么算错误”因人而异，带有明显的个人态度和价值判断，无法像测量体重一样客观测定，所以是 Opinion（O）。",
+          "translation": "骨感纤瘦的时尚模特照片向女孩和年轻女性传递了错误的信息。",
+          "vocab": [
+            "ultra-thin — 极瘦的、骨感的",
+            "send the wrong message — 传递错误信息"
+          ]
         },
         {
           "id": "p2-prose-1",
           "tag": "教材正文 · p.40",
           "prompt": "Fashion models are unnaturally thin.",
           "answer": "F-NP",
-          "explanation": "教材 p.40 三级对比原例句：陈述了一个可验证的现象，但未给出具体体重/比例数据证明“多瘦才算 unnaturally thin”，填 F-NP（Fact that needs proof）。",
-          "translation": "时尚模特瘦得不自然。"
+          "explanation": "【为什么选 F-NP（需证明的事实）】它不是单纯的审美偏好，而是在陈述一个客观现象（模特确实比常人瘦得多），但因为没给具体体重数据，读者会反问“瘦多少才算不自然？”，所以是 Fact that needs proof（F-NP）。",
+          "translation": "时尚模特瘦得不自然。",
+          "vocab": [
+            "unnaturally — 不自然地、反常地"
+          ]
         },
         {
           "id": "p2-prose-2",
           "tag": "教材正文 · p.40",
           "prompt": "The average model weighs 25 percent less than the average woman of the same height.",
           "answer": "SSD",
-          "explanation": "教材 p.40 三级对比原例句：给出了 25 percent less 与 same height 的具体统计对比数据，可直接作为具体支撑细节，填 SSD。",
-          "translation": "模特的平均体重比同身高普通女性轻 25%。"
+          "explanation": "【为什么选 SSD（具体支撑细节）】出现了硬核量化数据：25 percent less（轻 25%）和 same height（同身高对比），直接能拿来证明上一句“模特瘦得不自然”，所以是 SSD。",
+          "translation": "模特的平均体重比同身高普通女性轻 25%。",
+          "vocab": [
+            "weigh — 重达……",
+            "percent — 百分比"
+          ]
         },
         {
           "id": "p2-prose-3",
           "tag": "教材正文 · p.39",
           "prompt": "Men are better drivers than women.",
           "answer": "O",
-          "explanation": "教材 p.39 原例句：better 属于典型主观评价与偏见态度，填 O。",
-          "translation": "男性比女性更擅长开车。"
+          "explanation": "【为什么选 O】better（更好）是典型的主观评价词，没有客观统一标准，属于个人看法或刻板印象，选 O。",
+          "translation": "男性比女性更擅长开车。",
+          "vocab": []
         },
         {
           "id": "p2-prose-4",
           "tag": "教材正文 · p.39",
           "prompt": "Smoking is a bad habit.",
           "answer": "O",
-          "explanation": "教材 p.39 原例句：bad habit 属于主观价值判断，填 O。",
-          "translation": "吸烟是一种坏习惯。"
+          "explanation": "【为什么选 O】bad（坏的）是价值判断词。虽然多数人认同，但在学术写作分类里，带 good/bad/wrong/right 这类好坏定性的句子都归为观点 O。",
+          "translation": "吸烟是一种坏习惯。",
+          "vocab": [
+            "habit — 习惯"
+          ]
         },
         {
           "id": "p2-prose-5",
           "tag": "教材正文 · p.39",
           "prompt": "English is an easy language to learn.",
           "answer": "O",
-          "explanation": "教材 p.39 原例句：easy 因人而异，属于主观感受与观点，填 O。",
-          "translation": "英语是一门容易学的语言。"
+          "explanation": "【为什么选 O】easy（容易的）完全取决于个人感受，有人觉得容易有人觉得难，属于主观判断，选 O。",
+          "translation": "英语是一门容易学的语言。",
+          "vocab": []
         },
         {
           "id": "p2-prose-6",
           "tag": "教材正文 · p.40",
           "prompt": "Women live longer than men.",
           "answer": "F-NP",
-          "explanation": "教材 p.40 明确点名：While a fact, it needs proof（读者需要具体预期寿命统计数据来证实），填 F-NP。",
-          "translation": "女性的寿命比男性长。"
+          "explanation": "【为什么选 F-NP】“女性比男性长寿”是可以用人口寿命数据验证的客观事实，但这句话本身没有给出具体数字（比如多活几年、哪国统计），所以还需要证据支撑，选 F-NP。",
+          "translation": "女性的寿命比男性长。",
+          "vocab": []
         },
         {
           "id": "p2-prose-7",
           "tag": "教材正文 · p.40",
           "prompt": "Cigarettes are addictive.",
           "answer": "F-NP",
-          "explanation": "教材 p.40 明确点名：客观事实断言但尚需医学成分或成瘾率证据支撑，填 F-NP。",
-          "translation": "香烟具有成瘾性。"
+          "explanation": "【为什么选 F-NP】“香烟会让人上瘾”是医学客观事实，但句中没有给出尼古丁机制或成瘾率等具体证据来证明它，所以教材明确归为 F-NP。",
+          "translation": "香烟具有成瘾性。",
+          "vocab": [
+            "addictive — 使人上瘾的、具成瘾性的"
+          ]
         },
         {
           "id": "p2-prac-1",
           "tag": "Practice 1 · 第 1 题（p.40–41）",
           "prompt": "People who steal identities do a lot of damage before their victims become aware of it.",
           "answer": "F-NP",
-          "explanation": "“造成很多损失”是可调查的概括，但这一句尚未给案例或数据。",
-          "translation": "盗用身份者在受害者察觉之前就会造成大量损失。"
+          "explanation": "【为什么选 F-NP】陈述了一个客观情况（身份盗窃在受害者察觉前就会造成很大损失），不含“好坏/应该”之类的主观评价（所以不是 O），但又没给具体损失金额或真实案例（所以不是 SSD），因此选 F-NP。",
+          "translation": "盗用身份者在受害者察觉之前就会造成大量损失。",
+          "vocab": [
+            "steal identities — 盗用身份",
+            "victim — 受害者",
+            "become aware of — 察觉、意识到"
+          ]
         },
         {
           "id": "p2-prac-2",
           "tag": "Practice 1 · 第 2 题（p.40–41）",
           "prompt": "Punishment for identity thieves is not severe enough.",
           "answer": "O",
-          "explanation": "not severe enough包含对惩罚是否足够的价值判断。",
-          "translation": "对身份盗窃者的惩罚力度还不够严厉。"
+          "explanation": "【为什么选 O】抓住主观判断词 not severe enough（不够严厉）！“严厉到什么程度才够”是个人立场和价值判断，没有客观数字标准，直接选 O。",
+          "translation": "对身份盗窃者的惩罚力度还不够严厉。",
+          "vocab": [
+            "punishment — 惩罚",
+            "thief (复数 thieves) — 窃贼",
+            "severe — 严厉的"
+          ]
         },
         {
           "id": "p2-prac-3",
           "tag": "Practice 1 · 第 3 题（p.40–41）",
           "prompt": "Last year, the losses of victims totaled more than $7 billion.",
           "answer": "SSD",
-          "explanation": "给出具体时间范围和损失金额，可以支撑损失严重这一概括。教材中的last year属于当时语境。",
-          "translation": "去年，受害者的总损失超过了 70 亿美元。"
+          "explanation": "【为什么选 SSD】给出了明确的时间（Last year）和具体金额数据（more than $7 billion 超过 70 亿美元），属于硬核统计证据，直接选 SSD。",
+          "translation": "去年，受害者的总损失超过了 70 亿美元。",
+          "vocab": [
+            "total — 总计达到",
+            "billion — 十亿"
+          ]
         },
         {
           "id": "p2-prac-4",
           "tag": "Practice 1 · 第 4 题（p.40–41）",
           "prompt": "Identity theft is more serious than any other type of theft.",
           "answer": "O",
-          "explanation": "more serious than any other type是带评价的全面比较，需要明确衡量标准和证据。",
-          "translation": "身份盗窃比其他任何类型的盗窃都更严重。"
+          "explanation": "【为什么选 O】抓住比较级主观定性 more serious than any other（比任何其他盗窃都更严重）！哪种犯罪“更严重”属于主观价值评价，选 O。",
+          "translation": "身份盗窃比其他任何类型的盗窃都更严重。",
+          "vocab": [
+            "theft — 盗窃行为"
+          ]
         },
         {
           "id": "p2-prac-5",
           "tag": "Practice 1 · 第 5 题（p.40–41）",
           "prompt": "Identity theft is increasing at a rapid pace.",
           "answer": "F-NP",
-          "explanation": "增长可核实，但rapid尚未由连续年份数据证明。",
-          "translation": "身份盗窃正以惊人的速度增长。"
+          "explanation": "【为什么选 F-NP】“身份盗窃正快速增长”是一个可查证的客观趋势，但没说从多少涨到多少、哪一年涨的（缺具体数字），所以是 F-NP，不是 SSD。",
+          "translation": "身份盗窃正以惊人的速度增长。",
+          "vocab": [
+            "at a rapid pace — 以很快的速度"
+          ]
         },
         {
           "id": "p2-prac-6",
           "tag": "Practice 1 · 第 6 题（p.40–41）",
           "prompt": "In 2000, 31,000 cases of identity theft were reported to the Federal Trade Commission (FTC); in 2003, the number was 210,000.",
           "answer": "SSD",
-          "explanation": "两个年份、具体数量和机构来源构成统计支撑。",
-          "translation": "2000 年向美国联邦贸易委员会（FTC）报告的身份盗窃案为 31,000 起；到 2003 年，这一数字增至 210,000 起。"
+          "explanation": "【为什么选 SSD】既有具体年份（2000、2003），又有精确报案数字（31,000 → 210,000），还标明了权威统计机构（Federal Trade Commission, FTC），标准满分 SSD！",
+          "translation": "2000 年向美国联邦贸易委员会（FTC）报告的身份盗窃案为 31,000 起；到 2003 年，这一数字增至 210,000 起。",
+          "vocab": [
+            "Federal Trade Commission (FTC) — 美国联邦贸易委员会"
+          ]
         },
         {
           "id": "p2-prac-7",
           "tag": "Practice 1 · 第 7 题（p.40–41）",
           "prompt": "Most people do not report identity theft to the police.",
           "answer": "F-NP",
-          "explanation": "most是可检验的比例概括；此句本身没有给出比例或来源。",
-          "translation": "大多数人并不会向警方报案称遭遇身份盗窃。"
+          "explanation": "【为什么选 F-NP】“大多数人不报案”是客观行为统计陈述（不是观点 O），但只说了模糊的 Most people，没有给出具体百分比或来源机构（不是 SSD），所以选 F-NP。",
+          "translation": "大多数人并不会向警方报案称遭遇身份盗窃。",
+          "vocab": [
+            "report ... to the police — 向警方报案"
+          ]
         },
         {
           "id": "p2-prac-8",
           "tag": "Practice 1 · 第 8 题（p.40–41）",
           "prompt": "In 2003, 60 percent of identity theft victims did not notify the police, according to the FTC.",
           "answer": "SSD",
-          "explanation": "具体年份、百分比和FTC来源使它成为可引用的支撑细节。",
-          "translation": "据 FTC 统计，2003 年有 60% 的身份盗窃受害者没有向警方报案。"
+          "explanation": "【为什么选 SSD】把上一句模糊的 Most people 变成了精确数据：2003 年、60 percent、来源机构 FTC，属于典型具体支撑细节 SSD。",
+          "translation": "据 FTC 统计，2003 年有 60% 的身份盗窃受害者没有向警方报案。",
+          "vocab": [
+            "notify — 通知、报告（警方）"
+          ]
         },
         {
           "id": "p2-prac-9",
           "tag": "Practice 1 · 第 9 题（p.40–41）",
           "prompt": "Identity theft happens to ordinary people, not just to the wealthy.",
           "answer": "F-NP",
-          "explanation": "把受害群体扩大到普通人仍是概括，需要具体案例或分组统计。",
-          "translation": "身份盗窃发生在普通人身上，而不仅仅是富人。"
+          "explanation": "【为什么选 F-NP】“普通人也会遇害而不只是富人”是可查证的客观事实，但句中没有举出普通人受害的具体案例或比例数据，所以需要证据证明，选 F-NP。",
+          "translation": "身份盗窃发生在普通人身上，而不仅仅是富人。",
+          "vocab": [
+            "ordinary — 普通的",
+            "the wealthy — 富人"
+          ]
         },
         {
           "id": "p2-prac-10",
           "tag": "Practice 1 · 第 10 题（p.40–41）",
           "prompt": "As grocery clerk Sue Jamison reported, “My wallet was stolen, and within a week, the thieves had ordered an expensive cell phone package, applied for a VISA credit card, and received a PIN from the Department of Motor Vehicles to change my driving record online.”",
           "answer": "SSD",
-          "explanation": "有姓名、身份和经历的直接引语是具体案例，不只是泛泛判断。",
-          "translation": "正如杂货店店员 Sue Jamison 所讲述的：“我的钱包被偷后不到一周，窃贼就订购了昂贵的手机套餐、申请了 VISA 信用卡，并从机动车辆管理局获取了 PIN 码在网上修改了我的驾驶记录。”"
+          "explanation": "【为什么选 SSD】既有具名普通人（杂货店店员 Sue Jamison），又有直接引语和一连串具体被盗细节（手机套餐、VISA 卡、车管所 PIN 码），是教科书级的具体案例支撑 SSD。",
+          "translation": "正如杂货店店员 Sue Jamison 所讲述的：“我的钱包被偷后不到一周，窃贼就订购了昂贵的手机套餐、申请了 VISA 信用卡，并从机动车辆管理局获取了 PIN 码在网上修改了我的驾驶记录。”",
+          "vocab": [
+            "grocery clerk — 杂货店店员",
+            "PIN — 个人识别码/密码",
+            "Department of Motor Vehicles — 机动车辆管理局（车管所）"
+          ]
         },
         {
           "id": "p2-prac-11",
           "tag": "Practice 1 · 第 11 题（p.40–41）",
           "prompt": "It is easy for a thief to use the U.S. Postal Service to steal identities.",
           "answer": "O",
-          "explanation": "答案册接受O或F-NP：easy可以是主观判断，也可理解为有待调查的概括事实。",
-          "translation": "窃贼利用美国邮政服务来窃取身份是很容易的。"
+          "explanation": "【为什么选 O】抓住主观形容词 easy（容易的）！判断某种作案手法“容不容易”属于主观评价，就像前面“英语容易学”一样，选 O。",
+          "translation": "窃贼利用美国邮政服务来窃取身份是很容易的。",
+          "vocab": [
+            "U.S. Postal Service — 美国邮政服务"
+          ]
         },
         {
           "id": "p2-prac-12",
           "tag": "Practice 1 · 第 12 题（p.40–41）",
           "prompt": "For example, thieves steal credit card statements from mailboxes, and then send a change-of-address card to the postal service to have future statements sent to a different address.",
           "answer": "F-NP",
-          "explanation": "答案册判F-NP。For example只是引例信号；本句仍概述一种手法，没有给实际个案、数量或可核实来源，不能仅凭该词就判SSD。",
-          "translation": "例如，窃贼从信箱偷走信用卡账单，然后向邮局寄出更改地址卡，把后续账单寄往另一个地址。"
+          "explanation": "【为什么选 F-NP（高频易错题！）】很多人看到开头 For example 就错选 SSD！注意：这句只是笼统描述了“窃贼通常怎么偷账单、改地址”的一般手法，既没有具体时间地点，也没有具名真实案例或统计数字，所以教材答案明确是 F-NP！",
+          "translation": "例如，窃贼从信箱偷走信用卡账单，然后向邮局寄出更改地址卡，把后续账单寄往另一个地址。",
+          "vocab": [
+            "credit card statement — 信用卡账单",
+            "mailbox — 信箱",
+            "change-of-address card — 更改地址通知卡"
+          ]
         },
         {
           "id": "p2-prac-13",
           "tag": "Practice 1 · 第 13 题（p.40–41）",
           "prompt": "Most victims of identity theft are young adults.",
           "answer": "F-NP",
-          "explanation": "most和young adults需要用受害者年龄分布来证明。",
-          "translation": "身份盗窃的大多数受害者是年轻成年人。"
+          "explanation": "【为什么选 F-NP】“多数受害者是年轻成年人”是客观人口特征陈述，但没给出具体年龄段和统计机构数据，需要下一句来证明，所以选 F-NP。",
+          "translation": "身份盗窃的大多数受害者是年轻成年人。",
+          "vocab": [
+            "young adults — 年轻成年人"
+          ]
         },
         {
           "id": "p2-prac-14",
           "tag": "Practice 1 · 第 14 题（p.40–41）",
           "prompt": "The Federal Trade Commission reports that there were more victims in the age group 18–29 than in any other group.",
           "answer": "SSD",
-          "explanation": "指出机构和具体年龄组，并作组间比较；按本题答案册归SSD。",
-          "translation": "美国联邦贸易委员会报告称，18–29 岁年龄段的受害者人数比其他任何年龄段都多。"
+          "explanation": "【为什么选 SSD】给出了权威来源（FTC reports）和精确年龄区间（age group 18–29），直接证明了上一句，属于 SSD。",
+          "translation": "美国联邦贸易委员会报告称，18–29 岁年龄段的受害者人数比其他任何年龄段都多。",
+          "vocab": [
+            "age group — 年龄段"
+          ]
         },
         {
           "id": "p2-prac-15",
           "tag": "Practice 1 · 第 15 题（p.40–41）",
           "prompt": "The police should do more to protect citizens from identity theft.",
           "answer": "O",
-          "explanation": "should do more表达建议和评价，不是已发生事实。",
-          "translation": "警方应当采取更多措施保护公民免受身份盗窃。"
+          "explanation": "【为什么选 O】看到情态动词 should（应该）几乎秒选 O！“警方应该做得更多”是典型的个人主张和建议，属于主观观点。",
+          "translation": "警方应当采取更多措施保护公民免受身份盗窃。",
+          "vocab": [
+            "citizen — 公民"
+          ]
         },
         {
           "id": "p2-prac-16",
           "tag": "Practice 1 · 第 16 题（p.40–41）",
           "prompt": "“You cannot prevent identity theft entirely, but you can minimize your risk,” according to the Federal Trade Commission booklet “Facts for Consumers.”",
           "answer": "SSD",
-          "explanation": "这是带有明确机构及出版物来源的直接引语。",
-          "translation": "据联邦贸易委员会小册子《消费者须知》所述：“你无法完全杜绝身份盗窃，但可以将风险降到最低。”"
+          "explanation": "【为什么选 SSD】直接引用了权威官方出版物（FTC 小册子《Facts for Consumers》）的原话（带引号），在教材分类中“权威引语（Quotation）”直接属于 SSD！",
+          "translation": "据联邦贸易委员会小册子《消费者须知》所述：“你无法完全杜绝身份盗窃，但可以将风险降到最低。”",
+          "vocab": [
+            "prevent — 预防、阻止",
+            "minimize — 使……最小化",
+            "booklet — 小册子"
+          ]
         },
         {
           "id": "p2-prac-17",
           "tag": "Practice 1 · 第 17 题（p.40–41）",
           "prompt": "Most identity thieves operate in large, organized gangs.",
           "answer": "F-NP",
-          "explanation": "对作案组织形态的多数判断，需要案例或调查统计。",
-          "translation": "大多数身份盗窃者是以大型、有组织的团伙形式作案的。"
+          "explanation": "【为什么选 F-NP】“多数盗贼是有组织大团伙作案”是一个客观事实断言（不是主观好坏评价），但没有给出警方数据或具体团伙案例来证实，所以选 F-NP。",
+          "translation": "大多数身份盗窃者是以大型、有组织的团伙形式作案的。",
+          "vocab": [
+            "operate — 运作、活动",
+            "organized gang — 有组织的犯罪团伙"
+          ]
         }
       ]
     },
@@ -605,7 +807,19 @@
             },
             ", it is possible that one could do so in the future, a possibility that not everyone is comfortable with."
           ],
-          "translation": "另一方面，并非所有人都对基因剪接技术持乐观态度。一些人认为它可能带来可怕的后果。事实上，一种经基因工程改造以杀死特定害虫的玉米，也（also）威胁到了有益的帝王蝶的生存。在另一起事故中，一种仅获批用于动物饲料的转基因玉米——因为（because）它对人类有毒——意外与供人类食用的玉米发生了异花授粉。结果（As a result），许多国家在数年内禁止进口转基因玉米。此外（Furthermore），克隆人类的能力也是一种令许多人感到恐惧的可能性。2004 年，两名韩国科学家报告称他们成功克隆了一个人类胚胎。该胚胎并未发育成婴儿；然而（however），未来做到这一点是可能的，而并非每个人都对此感到安心。"
+          "translation": "另一方面，并非所有人都对基因剪接技术持乐观态度。一些人认为它可能带来可怕的后果。事实上，一种经基因工程改造以杀死特定害虫的玉米，也（also）威胁到了有益的帝王蝶的生存。在另一起事故中，一种仅获批用于动物饲料的转基因玉米——因为（because）它对人类有毒——意外与供人类食用的玉米发生了异花授粉。结果（As a result），许多国家在数年内禁止进口转基因玉米。此外（Furthermore），克隆人类的能力也是一种令许多人感到恐惧的可能性。2004 年，两名韩国科学家报告称他们成功克隆了一个人类胚胎。该胚胎并未发育成婴儿；然而（however），未来做到这一点是可能的，而并非每个人都对此感到安心。",
+          "vocab": [
+            "gene-splicing — 基因剪接",
+            "consequence — 后果",
+            "insect pest — 害虫",
+            "annihilate — 彻底消灭、灭绝",
+            "monarch butterfly — 帝王蝶",
+            "consumption — 食用、消耗",
+            "toxic — 有毒的",
+            "cross-pollinate — 异花授粉/交叉授粉",
+            "ban imports — 禁止进口",
+            "embryo — 胚胎"
+          ]
         },
         {
           "id": "p3-gene-benefits",
@@ -651,7 +865,17 @@
             },
             ", agriculture has already benefited from the promise of genetic engineering."
           ],
-          "translation": "基因研究带来了既令人兴奋又令人担忧的可能性。由于（because of）基因剪接技术的发展，科学家如今能够在实验室中创造新的生命形式。一方面（On the one hand），在实验室中创造生命的能力可能极大地造福人类。基因剪接的一项有益应用是在农业领域。例如（For example），研究人员培育出一种营养更丰富的水稻，有助于缓解严重的维生素 A 缺乏症。据估计，全球有 1.24 亿儿童缺乏维生素 A，面临永久失明等健康风险。此外（In addition），基因工程师还培育出了更大的鱼、抗霜冻的草莓以及产奶量更高的奶牛。的确（Indeed），农业已经从基因工程的前景中受益。"
+          "translation": "基因研究带来了既令人兴奋又令人担忧的可能性。由于（because of）基因剪接技术的发展，科学家如今能够在实验室中创造新的生命形式。一方面（On the one hand），在实验室中创造生命的能力可能极大地造福人类。基因剪接的一项有益应用是在农业领域。例如（For example），研究人员培育出一种营养更丰富的水稻，有助于缓解严重的维生素 A 缺乏症。据估计，全球有 1.24 亿儿童缺乏维生素 A，面临永久失明等健康风险。此外（In addition），基因工程师还培育出了更大的鱼、抗霜冻的草莓以及产奶量更高的奶牛。的确（Indeed），农业已经从基因工程的前景中受益。",
+          "vocab": [
+            "gene splicing — 基因剪接",
+            "humankind — 人类",
+            "beneficial — 有益的",
+            "nutritious — 有营养的",
+            "alleviate — 缓解、减轻",
+            "deficiency — 缺乏症",
+            "permanent blindness — 永久失明",
+            "frost-resistant — 抗霜冻的"
+          ]
         },
         {
           "id": "p3-ocean-salinity",
@@ -697,7 +921,16 @@
             },
             ", the runoff created by melting snow adds a considerable amount of freshwater to dilute the saline seawater."
           ],
-          "translation": "世界海洋之间的一个差异在于，海水盐度在不同气候带各不相同。例如（For example），北欧波罗的海的盐度仅为中东红海的四分之一。造成这一现象有两个原因。首先（First of all），在温暖气候带，海水蒸发迅速；因此（therefore），盐分浓度更高。其次，周边陆地干燥；因而无法提供多少淡水来稀释高盐海水。另一方面（on the other hand），在寒冷气候带，海水蒸发缓慢。此外（Furthermore），融雪产生的径流注入大量淡水，进一步稀释了海水盐度。"
+          "translation": "世界海洋之间的一个差异在于，海水盐度在不同气候带各不相同。例如（For example），北欧波罗的海的盐度仅为中东红海的四分之一。造成这一现象有两个原因。首先（First of all），在温暖气候带，海水蒸发迅速；因此（therefore），盐分浓度更高。其次，周边陆地干燥；因而无法提供多少淡水来稀释高盐海水。另一方面（on the other hand），在寒冷气候带，海水蒸发缓慢。此外（Furthermore），融雪产生的径流注入大量淡水，进一步稀释了海水盐度。",
+          "vocab": [
+            "salinity / saline — 盐度 / 含盐的",
+            "climate zone — 气候带",
+            "Baltic Sea — 波罗的海",
+            "evaporate — 蒸发",
+            "concentration — 浓度",
+            "dilute — 稀释",
+            "runoff — （融雪/雨水）径流"
+          ]
         },
         {
           "id": "p3-time-obsessed",
@@ -750,7 +983,15 @@
             },
             ", people who are habitually late risk punishment ranging from frowning disapproval to losing their jobs."
           ],
-          "translation": "关于北美人的一个刻板印象是他们对时间极其执着。对北美人而言，时间似乎确实像金钱一样宝贵。事实上（In fact），他们甚至会说“时间就是金钱”。此外（Also），你有没有注意到有多少动词后面既可以接“时间”又可以接“金钱”？例如（For example），你可以花时间、省时间、丢时间、找时间、挤时间、浪费时间、用光时间。类似地（Similarly），你也可以花钱、省钱、丢钱、找钱、赚钱、浪费钱、用光钱。其次（Second），北美人似乎把时间当作可以拥有的“物品”。北美执着于时间的第三条证据是他们对守时的狂热。的确（Indeed），习惯性迟到的人面临着从皱眉不满到丢掉工作的惩罚。"
+          "translation": "关于北美人的一个刻板印象是他们对时间极其执着。对北美人而言，时间似乎确实像金钱一样宝贵。事实上（In fact），他们甚至会说“时间就是金钱”。此外（Also），你有没有注意到有多少动词后面既可以接“时间”又可以接“金钱”？例如（For example），你可以花时间、省时间、丢时间、找时间、挤时间、浪费时间、用光时间。类似地（Similarly），你也可以花钱、省钱、丢钱、找钱、赚钱、浪费钱、用光钱。其次（Second），北美人似乎把时间当作可以拥有的“物品”。北美执着于时间的第三条证据是他们对守时的狂热。的确（Indeed），习惯性迟到的人面临着从皱眉不满到丢掉工作的惩罚。",
+          "vocab": [
+            "stereotype — 刻板印象",
+            "be obsessed with — 对……痴迷/执着",
+            "regard ... as — 把……视作",
+            "fanaticism — 狂热",
+            "habitually — 习惯性地",
+            "frowning disapproval — 皱眉不满"
+          ]
         },
         {
           "id": "p3-bluray",
@@ -796,7 +1037,15 @@
             },
             ", because of their large storage capacity and comparable cost, BDs will probably take over the market when they become widely available."
           ],
-          "translation": "起初，CD 将数字音频带入了家庭；随后 DVD 技术带来数字音视频并革新了电影行业。很快将迎来另一场（another）革命：蓝光光盘（BD）。蓝光光盘具有多项优势。首先，它拥有庞大的数据存储容量。单面 DVD 可存储 4.7GB 信息，约合一部两小时电影；相比之下（in contrast），单面蓝光盘可存储高达 27GB，足以容纳 13 小时标清视频。第二个优势是更大的容量使其能够录制、存储并播放高清视频。此外（In addition），蓝光盘的数据传输速率更高——每秒 36 兆比特，而 DVD 仅为每秒 10 兆比特。结果（As a result），蓝光盘仅需一个半小时多就能刻录 25GB 数据。显然（Clearly），凭借大容量和相近成本，蓝光盘普及后很可能占领市场。"
+          "translation": "起初，CD 将数字音频带入了家庭；随后 DVD 技术带来数字音视频并革新了电影行业。很快将迎来另一场（another）革命：蓝光光盘（BD）。蓝光光盘具有多项优势。首先，它拥有庞大的数据存储容量。单面 DVD 可存储 4.7GB 信息，约合一部两小时电影；相比之下（in contrast），单面蓝光盘可存储高达 27GB，足以容纳 13 小时标清视频。第二个优势是更大的容量使其能够录制、存储并播放高清视频。此外（In addition），蓝光盘的数据传输速率更高——每秒 36 兆比特，而 DVD 仅为每秒 10 兆比特。结果（As a result），蓝光盘仅需一个半小时多就能刻录 25GB 数据。显然（Clearly），凭借大容量和相近成本，蓝光盘普及后很可能占领市场。",
+          "vocab": [
+            "revolutionize — 彻底革新",
+            "enormous — 庞大的",
+            "storage capacity — 存储容量",
+            "high-definition — 高清的（HD）",
+            "transfer rate — 传输速率",
+            "comparable — 相当的、差不多的"
+          ]
         },
         {
           "id": "p3-machine-translation",
@@ -842,7 +1091,16 @@
             },
             ", a human bilingual editor polishes the computer-produced translation."
           ],
-          "translation": "语言的机器翻译过程十分复杂。例如（for example），要将一篇文档从英文翻译成日文，计算机首先（first）会分析英语句子，确定其语法结构并识别主语、动词、宾语和修饰语。接下来（Next），通过英日词典对词汇进行翻译。之后（After that），程序的另一部分会分析翻译产生的生硬词串，并根据日语语法规则及机器对原句含义的理解生成通顺的句子。最后（Finally），由懂双语的人工编辑对机器生成的译文进行润色。"
+          "translation": "语言的机器翻译过程十分复杂。例如（for example），要将一篇文档从英文翻译成日文，计算机首先（first）会分析英语句子，确定其语法结构并识别主语、动词、宾语和修饰语。接下来（Next），通过英日词典对词汇进行翻译。之后（After that），程序的另一部分会分析翻译产生的生硬词串，并根据日语语法规则及机器对原句含义的理解生成通顺的句子。最后（Finally），由懂双语的人工编辑对机器生成的译文进行润色。",
+          "vocab": [
+            "grammatical structure — 语法结构",
+            "modifier — 修饰语",
+            "awkward jumble — 杂乱生硬的一堆词",
+            "intelligible — 清晰易懂的",
+            "syntax — 句法",
+            "bilingual — 双语的",
+            "polish — 润色"
+          ]
         },
         {
           "id": "p3-managers",
@@ -888,7 +1146,16 @@
             },
             ", the French prefer to work alone, whereas North Americans like to work in teams."
           ],
-          "translation": "法国与美国的商业管理者在管理风格上截然不同。例如（for example），法国的会议漫长冗杂，很少准时结束。此外（Furthermore），会议往往在没有达成结论的情况下散场。另一方面（on the other hand），美国管理者努力做到准时开会和散会，且北美商务会议通常会产出决策和行动计划。另一个差异涉及文档记录：北美人热衷于记录，凡事都有操作手册；相比之下（in contrast），法国人认为这很幼稚。法国管理者很难严格按日程执行，而美国管理者容忍不了拖延。此外（In addition），法国人偏好独立工作，而北美人喜欢团队协作。"
+          "translation": "法国与美国的商业管理者在管理风格上截然不同。例如（for example），法国的会议漫长冗杂，很少准时结束。此外（Furthermore），会议往往在没有达成结论的情况下散场。另一方面（on the other hand），美国管理者努力做到准时开会和散会，且北美商务会议通常会产出决策和行动计划。另一个差异涉及文档记录：北美人热衷于记录，凡事都有操作手册；相比之下（in contrast），法国人认为这很幼稚。法国管理者很难严格按日程执行，而美国管理者容忍不了拖延。此外（In addition），法国人偏好独立工作，而北美人喜欢团队协作。",
+          "vocab": [
+            "decidedly — 明显地、截然地",
+            "rambling — 冗长散漫的",
+            "closure — （会议的）定论、收尾",
+            "documentation — 文档记录",
+            "adore — 极度喜爱、热衷于",
+            "procedure manual — 操作手册",
+            "intolerant of — 容忍不了……"
+          ]
         },
         {
           "id": "p3-gold",
@@ -934,7 +1201,17 @@
             },
             ", gold is treasured not only for its beauty but also for its utility."
           ],
-          "translation": "黄金作为一种贵金属，因两大重要特性而备受珍视。首先（First of all），黄金具有耐腐蚀的璀璨光泽。因此（Therefore），它适合用来制作珠宝、硬币和装饰品。黄金永不需要抛光，能永远保持美丽。例如（For example），一枚马其顿金币历经 25 个世纪至今依然光洁如新。黄金的另一项（Another）重要特性是它在工业和科学上的实用价值。多年来它被用于摄影、牙科以及宇航员宇航服等数百种工业领域。总之（In conclusion），黄金不仅因其美丽，更因其用途而备受珍藏。"
+          "translation": "黄金作为一种贵金属，因两大重要特性而备受珍视。首先（First of all），黄金具有耐腐蚀的璀璨光泽。因此（Therefore），它适合用来制作珠宝、硬币和装饰品。黄金永不需要抛光，能永远保持美丽。例如（For example），一枚马其顿金币历经 25 个世纪至今依然光洁如新。黄金的另一项（Another）重要特性是它在工业和科学上的实用价值。多年来它被用于摄影、牙科以及宇航员宇航服等数百种工业领域。总之（In conclusion），黄金不仅因其美丽，更因其用途而备受珍藏。",
+          "vocab": [
+            "precious metal — 贵金属",
+            "be prized for — 因……而备受珍视",
+            "lustrous — 有光泽的",
+            "resistant to corrosion — 耐腐蚀的",
+            "ornamental — 装饰性的",
+            "polish — 抛光",
+            "untarnished — 未失去光泽的、光洁如新的",
+            "utility — 实用性、用途"
+          ]
         }
       ]
     },
@@ -998,7 +1275,18 @@
             5
           ],
           "explanation": "抓指代链：3（搬去新国家很兴奋）→ 6（具体感官 stimulate your senses）→ 1（this sensory bombardment 紧接第6句 senses！）→ 4（overload 导致兴奋变不适 discomfort）→ 7（This 指代上述转变，点出 culture shock）→ 2（顶针解释 Culture shock is more than...）→ 5（末句 Thesis：指出大致分五个阶段）。",
-          "translation": "搬到一个新国家可能是一次令人兴奋甚至振奋的经历。在陌生环境中，你会莫名觉得更有活力：看新风景、吃新食物、听外语声响、感受皮肤上不同的气候，前所未有地刺激着你的感官。然而很快，这种感官轰炸就变成了感官过载。突然间，新体验不再令人振奋而是充满压力，愉悦变成了不适。这就是被称为“文化休克”的现象。文化休克不只是时差或思乡病，它几乎影响每一个进入新文化的人——游客、商务人士、外交官和学生无一例外。尽管并非每个人的文化休克体验完全相同，但许多专家一致认为它大致可分为五个阶段。"
+          "translation": "搬到一个新国家可能是一次令人兴奋甚至振奋的经历。在陌生环境中，你会莫名觉得更有活力：看新风景、吃新食物、听外语声响、感受皮肤上不同的气候，前所未有地刺激着你的感官。然而很快，这种感官轰炸就变成了感官过载。突然间，新体验不再令人振奋而是充满压力，愉悦变成了不适。这就是被称为“文化休克”的现象。文化休克不只是时差或思乡病，它几乎影响每一个进入新文化的人——游客、商务人士、外交官和学生无一例外。尽管并非每个人的文化休克体验完全相同，但许多专家一致认为它大致可分为五个阶段。",
+          "vocab": [
+            "exhilarating — 令人振奋的",
+            "stimulate — 刺激、激发",
+            "sensory bombardment — 感官轰炸",
+            "sensory overload — 感官过载",
+            "discomfort — 不适",
+            "phenomenon — 现象",
+            "jet lag — 时差反应",
+            "homesickness — 思乡病",
+            "diplomat — 外交官"
+          ]
         },
         {
           "id": "p4-surtsey",
@@ -1046,7 +1334,17 @@
             2
           ],
           "explanation": "按时间与指代推进：3（1963年11月14日渔船看到海平线冒烟）→ 5（以为别的渔船着火前去查看）→ 1（靠近才发现不是船着火而是海底火山）→ 7（The next day 次日火山灰喷上高空）→ 6（渔民目睹了罕见的岛屿诞生）→ 4（持续喷发四年形成 1 平方英里新岛）→ 2（末句 Thesis：Surtsey 岛的诞生为科学家提供了绝佳研究机会）。",
-          "translation": "1963 年 11 月 14 日，在冰岛南部海岸外几英里处，一艘渔船的船员发现海平线上冒起了烟。他们以为是另一艘渔船起火了，便驶过去查看。靠近后才发现，浓烟并非来自起火的船只，而是来自一座即将喷发的海底火山。第二天，火山灰、煤渣和浮石被喷射到 1000 英尺的高空。渔民们目睹了一场罕见的事件——一座岛屿的剧烈诞生。火山持续喷发了约四年，最终形成了一座面积约 1 平方英里、高 560 英尺的岛屿。这座被命名为叙尔特塞（Surtsey）的岛屿的诞生，为科学家提供了绝佳机会去研究生命如何在贫瘠陆地上扎根。"
+          "translation": "1963 年 11 月 14 日，在冰岛南部海岸外几英里处，一艘渔船的船员发现海平线上冒起了烟。他们以为是另一艘渔船起火了，便驶过去查看。靠近后才发现，浓烟并非来自起火的船只，而是来自一座即将喷发的海底火山。第二天，火山灰、煤渣和浮石被喷射到 1000 英尺的高空。渔民们目睹了一场罕见的事件——一座岛屿的剧烈诞生。火山持续喷发了约四年，最终形成了一座面积约 1 平方英里、高 560 英尺的岛屿。这座被命名为叙尔特塞（Surtsey）的岛屿的诞生，为科学家提供了绝佳机会去研究生命如何在贫瘠陆地上扎根。",
+          "vocab": [
+            "horizon — 地平线/海平线",
+            "investigate — 调查、查看",
+            "undersea volcano — 海底火山",
+            "erupt — 喷发",
+            "ash / cinders / pumice — 火山灰 / 煤渣 / 浮石",
+            "witness — 目睹",
+            "sterile landmass — 贫瘠/无生命的陆地",
+            "take hold — 扎根、站稳脚跟"
+          ]
         },
         {
           "id": "p4-dark-chocolate",
@@ -1089,7 +1387,15 @@
             2
           ],
           "explanation": "推进逻辑：3（俏皮设问开场：高血压吃松露巧克力？）→ 5（感叹这是多年最好消息！）→ 6（点出消息内容：两家权威期刊称黑巧克力有益健康）→ 1（具体解释原因：黑巧克力含类黄酮降胆固醇）→ 4（反问下一个健康食品难道是冰淇淋曲奇？）→ 2（末句 Thesis：关于健康食物的新闻众说纷纭，超市选购令人无所适从）。",
-          "translation": "高血压？试试松露巧克力吧。担心心脏病？买颗夹心糖吧。这简直是多年来最好的消息！两家权威科学期刊的研究称黑巧克力有益健康。似乎每天规律吃一小块黑巧克力就能降低心脏病风险，因为黑巧克力（而非牛奶或白巧克力）富含类黄酮——一种强效降胆固醇化合物。下一个“健康食品”会是什么？冰淇淋？糖曲奇？关于哪些食物有益健康的相互矛盾的新闻实在太多了，以至于人们在超市往往很难做出正确选择。"
+          "translation": "高血压？试试松露巧克力吧。担心心脏病？买颗夹心糖吧。这简直是多年来最好的消息！两家权威科学期刊的研究称黑巧克力有益健康。似乎每天规律吃一小块黑巧克力就能降低心脏病风险，因为黑巧克力（而非牛奶或白巧克力）富含类黄酮——一种强效降胆固醇化合物。下一个“健康食品”会是什么？冰淇淋？糖曲奇？关于哪些食物有益健康的相互矛盾的新闻实在太多了，以至于人们在超市往往很难做出正确选择。",
+          "vocab": [
+            "truffle — 松露巧克力",
+            "bon-bon — 夹心糖果",
+            "prestigious — 享有盛誉的、权威的",
+            "flavenoids — 类黄酮（抗氧化物质）",
+            "cholesterol-fighting — 降胆固醇的",
+            "conflicting — 相互矛盾的"
+          ]
         },
         {
           "id": "p4-immigrants",
@@ -1137,7 +1443,15 @@
             2
           ],
           "explanation": "送分年代链：3（1620）→ 6（seventeenth and eighteenth centuries）→ 4（early nineteenth century）→ 1（Later in the nineteenth century）→ 7（twentieth century）→ 5（Indeed 总结来自世界各地、原因各异）→ 2（末句 Thesis：Their ability to adjust... depended on several factors）。",
-          "translation": "1620 年抵达马萨诸塞州的清教徒是为了寻找宗教自由。17 至 18 世纪，大量非洲男女被作为奴隶贩卖到美国南方种植园劳作。19 世纪初，来自北欧和南欧的移民为逃离家乡贫困的经济状况而到来。19 世纪后期，首批中国移民作为契约劳工前来修建连接美国东西部的铁路。20 世纪，来自亚洲、东欧和拉美的政治与经济难民陆续抵达。的确，美国见证了来自世界各地、出于不同原因的移民潮。他们适应新家园生活的能力取决于若干因素。"
+          "translation": "1620 年抵达马萨诸塞州的清教徒是为了寻找宗教自由。17 至 18 世纪，大量非洲男女被作为奴隶贩卖到美国南方种植园劳作。19 世纪初，来自北欧和南欧的移民为逃离家乡贫困的经济状况而到来。19 世纪后期，首批中国移民作为契约劳工前来修建连接美国东西部的铁路。20 世纪，来自亚洲、东欧和拉美的政治与经济难民陆续抵达。的确，美国见证了来自世界各地、出于不同原因的移民潮。他们适应新家园生活的能力取决于若干因素。",
+          "vocab": [
+            "Pilgrims — （乘五月花号赴美的）清教徒先民",
+            "plantation — 种植园",
+            "contract laborer — 契约劳工",
+            "refugee — 难民",
+            "adjust to — 适应",
+            "adopted land — 新家园/移居地"
+          ]
         },
         {
           "id": "p4-handshake",
@@ -1180,7 +1494,15 @@
             4
           ],
           "explanation": "教材原题题号完全一致！漏斗收束：5（各国初次见面问候方式不同）→ 2（有的鞠躬，有的握手）→ 3（收窄到英语国家习俗是握手）→ 6（收窄到握手方式传递性格信息）→ 1（正面/反面具体印象对比）→ 4（末句 Thesis：恰当握手有四个要素）。",
-          "translation": "人们初次见面时彼此问候的方式因文化而异。在一些文化中人们鞠躬，在另一些文化中人们握手。在英语国家，握手是常见习俗。一个人如何握手会传递出关于其性格的重要信息。如果握手得当，会给人留下坚强诚实的印象；如果握手不当，则会传递出软弱虚伪的感觉。一次得体的握手包含四个要素：力度、上下摇动次数、眼神接触以及口头问候。"
+          "translation": "人们初次见面时彼此问候的方式因文化而异。在一些文化中人们鞠躬，在另一些文化中人们握手。在英语国家，握手是常见习俗。一个人如何握手会传递出关于其性格的重要信息。如果握手得当，会给人留下坚强诚实的印象；如果握手不当，则会传递出软弱虚伪的感觉。一次得体的握手包含四个要素：力度、上下摇动次数、眼神接触以及口头问候。",
+          "vocab": [
+            "vary from ... to ... — 因……而异",
+            "bow — 鞠躬",
+            "custom — 习俗",
+            "convey — 传递、传达",
+            "ingredient — 要素、成分",
+            "pumps — （握手时）上下摇动的次数"
+          ]
         },
         {
           "id": "p4-mrx-mexico",
@@ -1243,7 +1565,16 @@
             7
           ],
           "explanation": "教材原题题号完全一致！故事线：2（背景：从英国去墨西哥管牛奶厂）→ 9（前八个月苦口婆心抓准时与细节）→ 10（员工嘴上答应但毫无改变）→ 3（转机：某天新设备运抵安装）→ 1（the occasion 指新设备安装，决定办派对）→ 4（筹备：员工承担大部分策划并挂花环）→ 8（派对非常成功）→ 5（派对期间主管私下夸他是好人并承诺尽力）→ 6（结果果然如此 And so it was）→ 7（末句 Thesis：This story illustrates...）。",
-          "translation": "X 先生从英国前往墨西哥管理一家牛奶巴氏杀菌工厂。八个月里，他想尽一切办法想让工人们明白守时和检查每个工作细节的重要性。得到的回应总是“好的好的，我们会尽力”，但什么也没改变。直到有一天，一台令人印象深刻的新杀菌设备运抵并安装完毕。为了庆祝这件事，X 先生决定在工厂办一场盛大派对。员工们承担了大部分筹备工作，还给新设备挂上了花环。派对非常成功，大家都玩得很开心。派对期间，一位主管把 X 先生拉到一旁说：“现在我们看出你是个好人（buena gente）；从今往后我保证大家都会真心为你尽力工作。”结果果然如此——再也不需要盯着准时和质检了。这个故事说明，在不同文化中做生意需要真正理解当地文化。"
+          "translation": "X 先生从英国前往墨西哥管理一家牛奶巴氏杀菌工厂。八个月里，他想尽一切办法想让工人们明白守时和检查每个工作细节的重要性。得到的回应总是“好的好的，我们会尽力”，但什么也没改变。直到有一天，一台令人印象深刻的新杀菌设备运抵并安装完毕。为了庆祝这件事，X 先生决定在工厂办一场盛大派对。员工们承担了大部分筹备工作，还给新设备挂上了花环。派对非常成功，大家都玩得很开心。派对期间，一位主管把 X 先生拉到一旁说：“现在我们看出你是个好人（buena gente）；从今往后我保证大家都会真心为你尽力工作。”结果果然如此——再也不需要盯着准时和质检了。这个故事说明，在不同文化中做生意需要真正理解当地文化。",
+          "vocab": [
+            "pasteurization plant — 巴氏杀菌工厂",
+            "punctuality — 守时",
+            "impressive — 令人印象深刻的",
+            "install — 安装",
+            "drape ... with garlands — 挂满花环",
+            "supervisor — 主管",
+            "buena gente — （西语）好人、值得信赖的人"
+          ]
         },
         {
           "id": "p4-earthquakes",
@@ -1281,7 +1612,14 @@
             1
           ],
           "explanation": "教材原题题号完全一致！2（1976唐山特大伤亡）→ 4（1990与2003伊朗惨重伤亡，具体年份先列）→ 3（过渡到全球年均 In an average year 伤亡与财产损失）→ 5（引出地震预测难题：科学家一直在尝试但成效不大）→ 1（末句 Thesis：目前正在研究四种预测方法）。",
-          "translation": "1976 年，中国唐山大地震导致超过 25 万人遇难。伊朗在 1990 年和 2003 年的两次强震中也有 8 万多人丧生。平均每年，地震在全球造成 1 万人死亡和数百万美元的财产损失。科学家一直在努力寻找预测地震的方法——但迄今收效甚微。目前正在研究的有四种主要方法，用于预测下一次大地震发生的时间和地点。"
+          "translation": "1976 年，中国唐山大地震导致超过 25 万人遇难。伊朗在 1990 年和 2003 年的两次强震中也有 8 万多人丧生。平均每年，地震在全球造成 1 万人死亡和数百万美元的财产损失。科学家一直在努力寻找预测地震的方法——但迄今收效甚微。目前正在研究的有四种主要方法，用于预测下一次大地震发生的时间和地点。",
+          "vocab": [
+            "massive quake — 强震",
+            "property damage — 财产损失",
+            "so far — 迄今为止",
+            "under study — 正在研究中",
+            "the next Big One — 下一次大地震"
+          ]
         },
         {
           "id": "p4-native-american",
@@ -1319,7 +1657,13 @@
             2
           ],
           "explanation": "3（首批欧洲人抵达北美遇到原住民文化）→ 5（双方对彼此习俗同样好奇）→ 1（文化接触必然产生文化交流 cultural exchange）→ 4（具体解释双向交流：彼此吸收对方做法）→ 2（末句 Thesis：As a result 引出语言、艺术、食物、政府四大贡献）。",
-          "translation": "当首批欧洲人来到北美大陆时，他们遇到了北美原住民截然不同的文化。在许多方面拥有高度发达文化的原住民，当时对奇特的欧洲礼仪习俗一定像欧洲人对他们一样好奇。正如两种或多种文化接触时总会发生的那样，双方产生了文化交流。原住民吸收了欧洲人的一些做法，欧洲人也吸收了原住民的一些做法。结果，美洲原住民对现代美国文化做出了许多宝贵贡献，尤其是在语言、艺术、食物和政府制度领域。"
+          "translation": "当首批欧洲人来到北美大陆时，他们遇到了北美原住民截然不同的文化。在许多方面拥有高度发达文化的原住民，当时对奇特的欧洲礼仪习俗一定像欧洲人对他们一样好奇。正如两种或多种文化接触时总会发生的那样，双方产生了文化交流。原住民吸收了欧洲人的一些做法，欧洲人也吸收了原住民的一些做法。结果，美洲原住民对现代美国文化做出了许多宝贵贡献，尤其是在语言、艺术、食物和政府制度领域。",
+          "vocab": [
+            "encounter — 遇到、邂逅",
+            "manners and customs — 礼仪习俗",
+            "adopt — 采纳、吸收",
+            "valuable contribution — 宝贵贡献"
+          ]
         },
         {
           "id": "p4-controlling-stress",
@@ -1357,7 +1701,14 @@
             2
           ],
           "explanation": "3（现代成年人繁忙日程造就健康问题）→ 5（点明该问题即 Stress 且影响几乎所有人）→ 1（It 指代 Stress，说明其导致的各类躯体危害）→ 4（转折过渡：虽不能治愈但可以控制 it can be controlled）→ 2（末句 Thesis：顶针承接 control stress in four ways）。",
-          "translation": "大多数成年人每天面临的繁忙日程在现代世界引发了一个日益严重的健康问题。压力几乎影响着每一个人，从高压企业高管到忙碌的家庭主妇或学生。它可能引发从头痛、胃溃疡甚至酗酒在内的多种躯体疾病。压力就像普通感冒，是一种无法彻底根治的问题；然而，它是可以被控制的。一个人可以通过四种方法来学会控制压力。"
+          "translation": "大多数成年人每天面临的繁忙日程在现代世界引发了一个日益严重的健康问题。压力几乎影响着每一个人，从高压企业高管到忙碌的家庭主妇或学生。它可能引发从头痛、胃溃疡甚至酗酒在内的多种躯体疾病。压力就像普通感冒，是一种无法彻底根治的问题；然而，它是可以被控制的。一个人可以通过四种方法来学会控制压力。",
+          "vocab": [
+            "executive — 企业高管",
+            "homemaker — 家庭主妇/主夫",
+            "physical disorder — 躯体疾病",
+            "stomach ulcer — 胃溃疡",
+            "alcoholism — 酗酒"
+          ]
         },
         {
           "id": "p4-icebergs",
@@ -1395,7 +1746,15 @@
             3
           ],
           "explanation": "2（少雨国家科学家不断寻找增水方法）→ 4（One method... 海水淡化）→ 5（Another method... 拖运冰山）→ 1（According to this method 具体解释如何从南极拖运冰山）→ 3（末句 Thesis：虽然该计划有潜力，但有若干实际问题亟待解决）。",
-          "translation": "在降雨极为稀少的国家，科学家必须不断寻找增加水源的方法。正在考虑的方法之一是利用海水淡化厂去除海水中的盐分。另一种正在考虑的方法是拖运冰山。按照这一方法，南极的大型冰山将被布料或塑料包裹，用结实的绳索绑在大马力拖船上，拖往需要淡水的国家。虽然这一计划具有一定潜力，但仍有一些必须解决的实际问题。"
+          "translation": "在降雨极为稀少的国家，科学家必须不断寻找增加水源的方法。正在考虑的方法之一是利用海水淡化厂去除海水中的盐分。另一种正在考虑的方法是拖运冰山。按照这一方法，南极的大型冰山将被布料或塑料包裹，用结实的绳索绑在大马力拖船上，拖往需要淡水的国家。虽然这一计划具有一定潜力，但仍有一些必须解决的实际问题。",
+          "vocab": [
+            "sparse — 稀少的",
+            "desalination plant — 海水淡化厂",
+            "tow — 拖运、牵引",
+            "Antarctica — 南极洲",
+            "tugboat — 拖船",
+            "potential — 潜力"
+          ]
         }
       ]
     },
@@ -1443,32 +1802,48 @@
               "number": "1.1",
               "paraphrase": "An article in Space Science magazine reports that lengthy space station duty may lead to physical and mental problems for astronauts (Clinton 16).",
               "answer": "D",
-              "explanation": "保留长期驻留、身体与精神两方面，结构压缩且有作者页码。",
-              "translation": "《太空科学》杂志的一篇文章报道称，漫长的空间站驻守任务可能导致宇航员出现身体和心理问题（Clinton 16）。"
+              "explanation": "【为什么选 D（Best）】① 有规范文内引用 (Clinton 16)；② 句式彻底重组（把 Living aboard a space station... 改成了名词短语 lengthy space station duty may lead to...）；③ 保留了原句的“可能（may）”语气和“身心两方面”信息，没有多加也没有漏掉。",
+              "translation": "《太空科学》杂志的一篇文章报道称，漫长的空间站驻守任务可能导致宇航员出现身体和心理问题（Clinton 16）。",
+              "vocab": [
+                "lengthy — 漫长的",
+                "duty — 执勤、驻守任务",
+                "lead to — 导致"
+              ]
             },
             {
               "id": "p5-mars-1-2",
               "number": "1.2",
               "paraphrase": "An article in Space Science magazine reports that astronauts who live aboard space stations for long periods of time may experience physical as well as mental problems.",
               "answer": "C",
-              "explanation": "缺少作者与页码的文内引用；说出杂志名不能替代本题要求的具体引文。",
-              "translation": "《太空科学》杂志的一篇文章报道称，长期居住在空间站上的宇航员可能会遇到身体和心理方面的问题。（注：缺作者与页码括号引用）"
+              "explanation": "【错在哪 → 选 C（No cit.）】改写本身没问题，但句末没有任何括号引用！虽然开头提了 Space Science magazine，但没写出作者姓氏和页码 (Clinton 16)，按考试规则漏引用直接选 C。",
+              "translation": "《太空科学》杂志的一篇文章报道称，长期居住在空间站上的宇航员可能会遇到身体和心理方面的问题。（注：缺作者与页码括号引用）",
+              "vocab": [
+                "aboard — 在（船/飞行器/空间站）上",
+                "as well as — 以及"
+              ]
             },
             {
               "id": "p5-mars-1-3",
               "number": "1.3",
               "paraphrase": "An article in Space Science reports that living in a space station orbiting Earth for a long time can cause difficulties for astronauts’ bodies and minds (Clinton 16).",
               "answer": "A",
-              "explanation": "沿用living ... orbiting Earth ... bodies and minds的原句骨架，主要只是换同义词。",
-              "translation": "《太空科学》的一篇文章报道称，在绕地空间站长期生活会给宇航员的身心带来困难（Clinton 16）。（注：句式结构与原句高度雷同）"
+              "explanation": "【错在哪 → 选 A（Too sim.）】虽然有引用 (Clinton 16)，但把原句和改写句上下对齐看：原句是 Living aboard a space station in orbit around Earth for months at a time poses problems for astronauts’ bodies as well as for their minds，改写句照搬了几乎一模一样的词序和结构（living in a space station orbiting Earth for a long time can cause difficulties for astronauts’ bodies and minds），只换了几个同义词，属于“过于相似”抄袭！",
+              "translation": "《太空科学》的一篇文章报道称，在绕地空间站长期生活会给宇航员的身心带来困难（Clinton 16）。（注：句式结构与原句高度雷同）",
+              "vocab": [
+                "orbit — 绕……轨道运行",
+                "pose problems — 带来问题"
+              ]
             },
             {
               "id": "p5-mars-1-4",
               "number": "1.4",
               "paraphrase": "An article in Space Science reports that astronauts will become physically sick and have mental problems if they visit a space station (Clinton 16).",
               "answer": "B",
-              "explanation": "把“长期驻留可能造成问题”改成“只要造访就必然生病”，时间范围与确定程度均改变。",
-              "translation": "《太空科学》的一篇文章报道称，宇航员只要访问空间站就一定会生病并出现心理问题（Clinton 16）。（注：may 被夸大为 will，且长期驻守被歪曲为只要访问）"
+              "explanation": "【错在哪 → 选 B（Inaccurate）】两处把原意改歪了：① 原文说“长期驻守（months at a time）”，改写说成“只要去访问（visit）”；② 原文语气谨慎，改写变成绝对的 will become physically sick（一定会生病），夸大失真，选 B。",
+              "translation": "《太空科学》的一篇文章报道称，宇航员只要访问空间站就一定会生病并出现心理问题（Clinton 16）。（注：may 被夸大为 will，且长期驻守被歪曲为只要访问）",
+              "vocab": [
+                "physically sick — 身体生病"
+              ]
             }
           ],
           "originalZh": "原文大意：据《太空科学》杂志（Patrick Clinton, 第16页）报道，长期生活在绕地空间站上可能给宇航员的身体和心理带来问题。"
@@ -1484,32 +1859,48 @@
               "number": "2.1",
               "paraphrase": "NASA physician Patrick Clinton states that one problem is astronauts’ physical health. With no doctor on board, common illnesses like appendicitis and ulcers could be fatal to astronauts because it would take too long to get them back to Earth.",
               "answer": "C",
-              "explanation": "按原题引用规范，已在引导语给作者，但仍缺来源页码。",
-              "translation": "NASA 医生 Patrick Clinton 表示，一个问题是宇航员的身体健康。由于船上没有医生，阑尾炎和溃疡等常见病可能致命，因为把他们送回地球耗时太长。（注：缺页码引用）"
+              "explanation": "【错在哪 → 选 C（No cit.）】句首虽提到了作者 Patrick Clinton，但整段结尾缺了具体页码括号 (16)（原书要求注明页码），属于引用不完整/缺文内引用，选 C。",
+              "translation": "NASA 医生 Patrick Clinton 表示，一个问题是宇航员的身体健康。由于船上没有医生，阑尾炎和溃疡等常见病可能致命，因为把他们送回地球耗时太长。（注：缺页码引用）",
+              "vocab": [
+                "appendicitis — 阑尾炎",
+                "ulcer — 溃疡",
+                "fatal — 致命的"
+              ]
             },
             {
               "id": "p5-mars-2-2",
               "number": "2.2",
               "paraphrase": "NASA physician Patrick Clinton states that keeping the astronauts physically healthy is one problem. If the crew does not include a doctor, the delay in getting treatment for an ordinary illness, such as appendicitis or ulcers, could mean death (16).",
               "answer": "D",
-              "explanation": "保留无医生、延误治疗及潜在致命后果；句式有变化，作者在引导语、页码在括号中。",
-              "translation": "NASA 医生 Patrick Clinton 指出，保持宇航员身体健康是一大难题。如果机组中没有医生，阑尾炎或溃疡等普通疾病的治疗延误就可能意味着死亡（16）。"
+              "explanation": "【为什么选 D（Best）】① 句首点明作者 + 句末标注页码 (16)，引用完整；② 句式压缩重组得很漂亮（用 If the crew does not include a doctor, the delay... could mean death 替代原句冗长分句）；③ 保留了 could（可能）的严谨语气。",
+              "translation": "NASA 医生 Patrick Clinton 指出，保持宇航员身体健康是一大难题。如果机组中没有医生，阑尾炎或溃疡等普通疾病的治疗延误就可能意味着死亡（16）。",
+              "vocab": [
+                "crew — 机组人员",
+                "delay — 延误",
+                "ordinary illness — 常见病"
+              ]
             },
             {
               "id": "p5-mars-2-3",
               "number": "2.3",
               "paraphrase": "NASA physician Patrick Clinton states that the physical health of astronauts is a huge problem. Spaceships do not usually have medical doctors among the crew, so astronauts who get appendicitis on a long space journey will die (16).",
               "answer": "B",
-              "explanation": "原文只说可能没有医生、可能致命；此处变成通常没有医生及will die的必然结果。",
-              "translation": "NASA 医生 Patrick Clinton 表示，宇航员身体健康是个巨大问题。飞船上通常没有医生，因此长途太空旅行中得阑尾炎的宇航员必死无疑（16）。（注：could be fatal 被夸大为 will die）"
+              "explanation": "【错在哪 → 选 B（Inaccurate）】踩中典型“语气绝对化”陷阱！原文说 common illnesses could be fatal（可能致命），改写擅自改成了 will die（一定会死），而且漏掉了 ulcers（溃疡）等常见病信息，选 B。",
+              "translation": "NASA 医生 Patrick Clinton 表示，宇航员身体健康是个巨大问题。飞船上通常没有医生，因此长途太空旅行中得阑尾炎的宇航员必死无疑（16）。（注：could be fatal 被夸大为 will die）",
+              "vocab": [
+                "huge problem — 巨大问题"
+              ]
             },
             {
               "id": "p5-mars-2-4",
               "number": "2.4",
               "paraphrase": "NASA physician Patrick Clinton states that one big problem is keeping astronauts in good physical health. Medical treatment might take days or weeks to get because there may not be a doctor on the spaceship. Ordinary illnesses such as appendicitis and ulcers could be deadly because it would take too long to get to a doctor (16).",
               "answer": "A",
-              "explanation": "三句仍按原句顺序推进，句子骨架与大部分措辞过近。",
-              "translation": "NASA 医生 Patrick Clinton 指出，一大问题是让宇航员保持良好健康。因为飞船上可能没有医生，医疗救治可能需要数天或数周，阑尾炎和溃疡等常见病可能致命（16）。（注：逐句照搬原句骨架与词序）"
+              "explanation": "【错在哪 → 选 A（Too sim.）】虽然有引用 (16)，但几乎是逐句照着原文的顺序和句型翻译/换词（one big problem is keeping... / take days or weeks... / Ordinary illnesses such as appendicitis and ulcers could be deadly because...），结构没重组，选 A。",
+              "translation": "NASA 医生 Patrick Clinton 指出，一大问题是让宇航员保持良好健康。因为飞船上可能没有医生，医疗救治可能需要数天或数周，阑尾炎和溃疡等常见病可能致命（16）。（注：逐句照搬原句骨架与词序）",
+              "vocab": [
+                "deadly — 致命的"
+              ]
             }
           ],
           "originalZh": "原文大意：NASA 医生 Patrick Clinton（第16页）指出，一大难题是维持宇航员身体健康：飞船上通常没有医生，返回地球可能需要数天甚至数周，因此阑尾炎或溃疡等常见病都可能致命。"
@@ -1525,32 +1916,50 @@
               "number": "3.1",
               "paraphrase": "Another problem is the possibility of bone loss, according to NASA physician Patrick Clinton. In weightless space, the body makes less calcium. Astronauts have to exercise a minimum of three hours a day to avoid losing bone (17).",
               "answer": "A",
-              "explanation": "基本逐句换词，仍保留“另一问题—失重—必须锻炼”的相同句式骨架。",
-              "translation": "据 NASA 医生 Patrick Clinton 称，另一个问题是骨质流失的可能性。在失重太空中，人体产生的钙变少，宇航员每天必须至少锻炼三小时以避免骨质流失（17）。（注：句式结构与原句几乎一致，且原文是钙流失而非产钙变少）"
+              "explanation": "【错在哪 → 选 A（Too sim.）】三句话的顺序、句式几乎与原文一模一样（Another problem is... / In weightless space... / Astronauts have to exercise...），属于结构照搬；同时原文是“流失钙质”而不是“身体少产钙”，原书答案归为 A（Too sim.）。",
+              "translation": "据 NASA 医生 Patrick Clinton 称，另一个问题是骨质流失的可能性。在失重太空中，人体产生的钙变少，宇航员每天必须至少锻炼三小时以避免骨质流失（17）。（注：句式结构与原句几乎一致，且原文是钙流失而非产钙变少）",
+              "vocab": [
+                "bone loss — 骨质流失",
+                "weightless — 失重的",
+                "calcium — 钙",
+                "a minimum of — 至少"
+              ]
             },
             {
               "id": "p5-mars-3-2",
               "number": "3.2",
               "paraphrase": "According to NASA physician Patrick Clinton, weight can be a problem. Astronauts must take extra calcium and exercise at least three hours a day to keep from gaining weight and to prevent bone damage (17).",
               "answer": "B",
-              "explanation": "新增补钙及防止增重，原文没有这些要求；原文主题是骨流失。",
-              "translation": "据 NASA 医生 Patrick Clinton 称，体重可能是个问题。宇航员必须额外补钙并每天至少锻炼三小时以防发胖和骨骼损伤（17）。（注：把 weightlessness 失重误解为 weight 体重发胖！）"
+              "explanation": "【错在哪 → 选 B（Inaccurate）】离谱误解！把原文的 weightlessness（失重环境）错看成了 weight（体重），还无中生有编出了“额外补钙（take extra calcium）”和“防止发胖（keep from gaining weight）”，完全曲解原意，选 B。",
+              "translation": "据 NASA 医生 Patrick Clinton 称，体重可能是个问题。宇航员必须额外补钙并每天至少锻炼三小时以防发胖和骨骼损伤（17）。（注：把 weightlessness 失重误解为 weight 体重发胖！）",
+              "vocab": [
+                "gain weight — 发胖、增重",
+                "bone damage — 骨骼损伤"
+              ]
             },
             {
               "id": "p5-mars-3-3",
               "number": "3.3",
               "paraphrase": "According to NASA physician Patrick Clinton, astronauts could suffer bone loss. Being weightless causes the body to lose calcium, which is important for strength, so exercising at least three hours daily is necessary to keep their bones strong.",
               "answer": "C",
-              "explanation": "按教材分类，缺来源页码。注意这组参考改写关于calcium的表述是教材材料，不作为生理学结论。",
-              "translation": "据 NASA 医生 Patrick Clinton 称，宇航员可能遭受骨质流失。失重会导致人体流失维持力量所必需的钙，因此每天至少锻炼三小时对保持骨骼强健十分必要。（注：句末缺少页码引用）"
+              "explanation": "【错在哪 → 选 C（No cit.）】改写流畅准确，但句末忘了加页码括号 (17)！做题第一步先扫句末有没有括号引用，一眼就能锁定 C。",
+              "translation": "据 NASA 医生 Patrick Clinton 称，宇航员可能遭受骨质流失。失重会导致人体流失维持力量所必需的钙，因此每天至少锻炼三小时对保持骨骼强健十分必要。（注：句末缺少页码引用）",
+              "vocab": [
+                "weightless — 失重的",
+                "strength — 力量、强度"
+              ]
             },
             {
               "id": "p5-mars-3-4",
               "number": "3.4",
               "paraphrase": "According to NASA physician Patrick Clinton, astronauts also face possible bone loss. Because weightlessness causes the body to lose calcium, exercising at least three hours daily is necessary to keep their bones strong (17).",
               "answer": "D",
-              "explanation": "按答案册D为Best：合并因果、保留至少三小时与引用。原文produces less calcium与此处lose calcium并非严格相同，反馈中保留这一教材表述差异，不把它推广成科学结论。",
-              "translation": "据 NASA 医生 Patrick Clinton 称，宇航员还面临骨质流失的可能。由于失重会导致人体流失钙质，每天至少锻炼三小时对于保持骨骼强健至关重要（17）。"
+              "explanation": "【为什么选 D（Best）】① 有作者名 + 句末页码 (17)；② 用 Because weightlessness causes... 把原句两三句流畅合成为因果句，结构重组自然；③ 准确保留了“可能骨质流失、失重丢钙、每天锻炼至少三小时”全部核心信息。",
+              "translation": "据 NASA 医生 Patrick Clinton 称，宇航员还面临骨质流失的可能。由于失重会导致人体流失钙质，每天至少锻炼三小时对于保持骨骼强健至关重要（17）。",
+              "vocab": [
+                "weightlessness — 失重状态",
+                "face possible bone loss — 面临可能的骨质流失"
+              ]
             }
           ],
           "originalZh": "原文大意：Clinton（第17页）指出，另一项健康问题是失重环境下人体钙质流失导致的骨质疏松，因此宇航员每天必须锻炼至少三小时以保持骨骼强健。"
@@ -1567,8 +1976,13 @@
               "originalSentence": "This failure is not just because we lack technology or political power. Instead, it comes from a deep conflict between the needs of the planet and the biological instincts of human nature.",
               "paraphrase": "Humanity’s inability to achieve sustainability stems not merely from technological or political limitations, but from a fundamental clash between planetary survival and innate human drives.",
               "answer": "C",
-              "explanation": "句式和词汇已彻底重组且语义准确，但句末没有任何文内引用（缺少 (\"Why We Struggle\")），直接选 C. No in-text citation！",
-              "translation": "人类未能实现可持续发展，不仅源于技术或政治局限，更源于地球生存与人类天生驱动力之间的根本冲突。（注：句末缺括号引用）"
+              "explanation": "【错在哪 → 选 C（No cit.）】改写质量很高，但句末光秃秃的，没有任何文内引用！记住 25 年真题没有作者名，必须在句号前加上缩短标题 (\"Why We Struggle\").，缺引用直接秒选 C。",
+              "translation": "人类未能实现可持续发展，不仅源于技术或政治局限，更源于地球生存与人类天生驱动力之间的根本冲突。（注：句末缺括号引用）",
+              "vocab": [
+                "stem from — 源于",
+                "limitation — 局限",
+                "innate — 天生的、固有的"
+              ]
             },
             {
               "id": "p5-sus-2",
@@ -1576,8 +1990,13 @@
               "originalSentence": "Consequently, we have inherited a brain designed for a world of hunger, yet we now live in a world of industrial abundance.",
               "paraphrase": "Therefore, humans have received a mind built for an environment of starvation, but today we reside in an era of industrial plenty (\"Why We Struggle\").",
               "answer": "A",
-              "explanation": "虽然加了无作者短标题引用，但整句完全照搬原句的“Therefore/Consequently, we have [verb] a [noun] [participle] for a world of..., yet/but we now live in...”语法骨架，只是逐词替换同义词（patchwriting），选 A. Too similar to the original。",
-              "translation": "因此，人类获得了为饥饿环境打造的大脑，但今天我们生活在工业富足的时代（\"Why We Struggle\"）。（注：完全照搬原句骨架逐词换同义词）"
+              "explanation": "【错在哪 → 选 A（Too sim.）】虽然加了正确引用，但把原句和改写句一比对：Consequently → Therefore；inherited a brain designed for a world of hunger → received a mind built for an environment of starvation；yet we now live in a world of industrial abundance → but today we reside in an era of industrial plenty。词序和语法骨架 100% 照搬，只是机械换同义词，选 A！",
+              "translation": "因此，人类获得了为饥饿环境打造的大脑，但今天我们生活在工业富足的时代（\"Why We Struggle\"）。（注：完全照搬原句骨架逐词换同义词）",
+              "vocab": [
+                "starvation — 饥饿",
+                "reside in — 居住/生活在",
+                "plenty — 丰裕、充足"
+              ]
             },
             {
               "id": "p5-sus-3",
@@ -1585,8 +2004,12 @@
               "originalSentence": "When these two games clash, our desire for immediate status almost always wins against the long-term logic of saving the planet.",
               "paraphrase": "Whenever short-term status competition conflicts with environmental protection, people never choose long-term planetary survival over immediate prestige (\"Why We Struggle\").",
               "answer": "B",
-              "explanation": "原文是 almost always wins（几乎总是占上风），改写句夸大成了绝对化的 never choose（永远不会选择），改变了原文程度范围，选 B. Inaccurate or incomplete information。",
-              "translation": "每当短期地位竞争与环境保护冲突时，人们永远不会为了长期地球生存而放弃眼前威望（\"Why We Struggle\"）。（注：把 almost always 夸大为绝对化的 never）"
+              "explanation": "【错在哪 → 选 B（Inaccurate）】把原文的 almost always wins（几乎总是赢）改成了绝对化的 never choose（永远不会选择），把“大概率”篡改成了“100% 绝对”，考试最爱考这种程度词陷阱，选 B。",
+              "translation": "每当短期地位竞争与环境保护冲突时，人们永远不会为了长期地球生存而放弃眼前威望（\"Why We Struggle\"）。（注：把 almost always 夸大为绝对化的 never）",
+              "vocab": [
+                "prestige — 威望、社会地位",
+                "priority / over — 胜过、优先于"
+              ]
             },
             {
               "id": "p5-sus-4",
@@ -1594,8 +2017,14 @@
               "originalSentence": "Traditional environmentalists often argue that we can change human behavior through education or moral pressure.",
               "paraphrase": "Conventional advocates for the environment frequently assume that public education or ethical persuasion is sufficient to alter how people act (\"Why We Struggle\").",
               "answer": "D",
-              "explanation": "结构重组自然、保留了 often/frequently 的频率语气与教育/道德压力两个要素，且带规范无作者文内引用 (\"Why We Struggle\")，选 D. Best paraphrase。",
-              "translation": "传统环保倡导者常常认为，公众教育或道德劝说足以改变人们的行为（\"Why We Struggle\"）。"
+              "explanation": "【为什么选 D（Best）】① 用 Conventional advocates ... frequently assume that ... is sufficient to alter... 完全重构了句式；② 精准保留了 often/frequently 的语气以及教育、道德两要素；③ 句末带规范无作者引用 (\"Why We Struggle\").，满分改写！",
+              "translation": "传统环保倡导者常常认为，公众教育或道德劝说足以改变人们的行为（\"Why We Struggle\"）。",
+              "vocab": [
+                "conventional — 传统的",
+                "advocate — 倡导者",
+                "ethical persuasion — 道德劝说",
+                "alter — 改变"
+              ]
             },
             {
               "id": "p5-sus-5",
@@ -1603,8 +2032,13 @@
               "originalSentence": "Therefore, the solution is not to suppress these instincts, but to redirect them. We must redesign the game so that sustainable behavior helps us win the status game.",
               "paraphrase": "To solve the environmental crisis, society must overcome and eliminate its evolutionary desire for social status through better policies (\"Why We Struggle\").",
               "answer": "B",
-              "explanation": "与原意完全相反！原文强调不能压制（not to suppress）而要引导转化（redirect），让环保行为带来高社会地位；改写说要消除（eliminate）地位欲望，选 B（演示真题 A letter may be used more than once）。",
-              "translation": "为解决环境危机，社会必须通过更好的政策克服并消除其进化而来的社会地位欲望（\"Why We Struggle\"）。（注：与原文“不能压制而应引导”意思相反）"
+              "explanation": "【错在哪 → 选 B（Inaccurate）】意思完全说反了！原文明确说“不能压制本能（not to suppress），而要引导转化（redirect）”，改写却说成“必须克服并消除（eliminate）地位欲望”，属于严重曲解原意，选 B。",
+              "translation": "为解决环境危机，社会必须通过更好的政策克服并消除其进化而来的社会地位欲望（\"Why We Struggle\"）。（注：与原文“不能压制而应引导”意思相反）",
+              "vocab": [
+                "suppress — 压制",
+                "redirect — 引导、转向",
+                "eliminate — 消除"
+              ]
             }
           ],
           "originalZh": "原文出自 2025 博士期末真题《Why We Struggle with Sustainability: An Evolutionary View》（无作者名），讨论人类进化本能与可持续发展之间的深层冲突。"
@@ -1636,7 +2070,26 @@
             "解决之道（第5段）：不应压制本能而应加以引导转化——重新设计环保产品（如高性能电动车）使其成为高社会地位的象征，顺应人性来赢得可持续挑战。"
           ],
           "modelSummary": "Humanity continues to fall short of global sustainability goals—stabilizing population and reducing consumption—not merely from insufficient technology or political will, but because planetary survival conflicts with evolved human biology. Throughout nearly all of human history, severe resource scarcity meant that natural selection favored individuals who consumed energy and resources immediately. Living in modern industrial abundance with brains adapted for scarcity makes voluntary restraint clash with millions of years of evolutionary programming. Specifically, humans prioritize immediate, emotional competition for social status and visible wealth over abstract, long-term sacrifices whose environmental benefits lie decades away. Consequently, conventional environmental approaches relying on scientific education, moral pressure, or guilt prove ineffective, since people experience reduced consumption as a punishment and a loss of social standing. Rather than suppressing innate desires for consumption and prestige, effective solutions must redirect them by designing sustainable products—such as high-performance electric vehicles—that confer high social status, thereby working with human nature instead of against it (\"Why We Struggle\").",
-          "modelSummaryZh": "【参考范文译文】人类持续未能实现稳定人口与减少消费的全球可持续目标，不仅源于技术或政治意愿不足，更因为地球生存需求与进化形成的人类生物本能相冲突。在人类绝大部分进化史中，资源严重匮乏使得自然选择偏爱立刻消耗能量和资源的个体。带着为匮乏环境塑造的大脑生活在现代工业丰裕社会，使自愿节制与数百万年的进化编码背道而驰。具体而言，人类将追求社会地位与炫耀财富的即时情感竞争置于数十年后才能见效的抽象长期环保牺牲之上。因此，依赖科学教育、道德施压或内疚感的传统环保策略收效甚微，因为人们会将减少消费视为惩罚和地位下降。与其压制消费与威望本能，有效对策应当加以引导——通过设计高性能电动车等象征高社会地位的环保产品，顺应人性而非对抗人性来应对可持续挑战（\"Why We Struggle\"）。"
+          "modelSummaryZh": "【参考范文译文】人类持续未能实现稳定人口与减少消费的全球可持续目标，不仅源于技术或政治意愿不足，更因为地球生存需求与进化形成的人类生物本能相冲突。在人类绝大部分进化史中，资源严重匮乏使得自然选择偏爱立刻消耗能量和资源的个体。带着为匮乏环境塑造的大脑生活在现代工业丰裕社会，使自愿节制与数百万年的进化编码背道而驰。具体而言，人类将追求社会地位与炫耀财富的即时情感竞争置于数十年后才能见效的抽象长期环保牺牲之上。因此，依赖科学教育、道德施压或内疚感的传统环保策略收效甚微，因为人们会将减少消费视为惩罚和地位下降。与其压制消费与威望本能，有效对策应当加以引导——通过设计高性能电动车等象征高社会地位的环保产品，顺应人性而非对抗人性来应对可持续挑战（\"Why We Struggle\"）。",
+          "vocab": [
+            "sustainability — 可持续性",
+            "stabilize — 稳定（人口等）",
+            "biological instinct — 生物本能",
+            "evolutionary — 进化的",
+            "scarce / scarcity — 稀缺、匮乏",
+            "industrial abundance — 工业丰裕",
+            "voluntarily — 自愿地",
+            "Primacy Game — 地位争夺博弈",
+            "abstract — 抽象的",
+            "wired — 天生设定的、刻在基因里的",
+            "moral pressure — 道德施压",
+            "flawed — 有缺陷的",
+            "guilt — 内疚感",
+            "resistance — 抵触、反抗",
+            "suppress — 压制",
+            "redirect — 引导转向",
+            "prestige — 威望、高地位象征"
+          ]
         },
         {
           "id": "sum-600w-movies",
@@ -1662,7 +2115,19 @@
             "研究依据与结论：该分类基于对观影习惯与心理动机的观察，说明日常无意识的选座偏好与个人社交和情绪风格密切相关。"
           ],
           "modelSummary": "A study commissioned by the British cinema chain Odeon and conducted by psychologist Donna Dawson suggests that moviegoers’ seating preferences reveal distinct aspects of their personalities. Rather than choosing seats purely by chance, audiences gravitate toward locations that match their psychological comfort zones, allowing Dawson to classify viewers into four main personality types. First, people who sit in the middle of the theater tend to be confident, decisive, and sociable individuals who adapt comfortably to others. Second, front-row viewers are bold, outgoing thrill-seekers eager to immerse themselves fully in the action on screen. In contrast, those selecting the back row are cautious, reserved observers who prefer emotional distance and a broad view of their surroundings before engaging. Finally, aisle sitters value personal freedom and an easy exit; although often detached or solitary, they remain considerate of others’ space. Overall, the findings indicate that an everyday habit like picking a cinema seat reflects how individuals manage social interaction and stimulation (\"At the Movies\").",
-          "modelSummaryZh": "【参考范文译文】英国 Odeon 影院委托心理学家 Donna Dawson 开展的一项研究表明，观众的电影院选座偏好能反映出截然不同的性格特征。观众并非随机选座，而是倾向于选择符合其心理舒适区的位置，据此 Dawson 将观影者分为四类性格：首先，选择影厅正中的人通常自信、果断且善于交际；其次，坐前排的人大胆外向，渴望完全沉浸于银幕刺激中；相比之下，选择后排的人谨慎内敛，偏好保持情绪距离并在参与前观察全局；最后，坐过道的人重视个人自由和方便进出，虽常偏独立疏离，但尊重他人空间。总体而言，研究表明选座这一日常习惯折射出个体管理社交互动与外部刺激的方式（\"At the Movies\"）。"
+          "modelSummaryZh": "【参考范文译文】英国 Odeon 影院委托心理学家 Donna Dawson 开展的一项研究表明，观众的电影院选座偏好能反映出截然不同的性格特征。观众并非随机选座，而是倾向于选择符合其心理舒适区的位置，据此 Dawson 将观影者分为四类性格：首先，选择影厅正中的人通常自信、果断且善于交际；其次，坐前排的人大胆外向，渴望完全沉浸于银幕刺激中；相比之下，选择后排的人谨慎内敛，偏好保持情绪距离并在参与前观察全局；最后，坐过道的人重视个人自由和方便进出，虽常偏独立疏离，但尊重他人空间。总体而言，研究表明选座这一日常习惯折射出个体管理社交互动与外部刺激的方式（\"At the Movies\"）。",
+          "vocab": [
+            "aisle — 过道",
+            "speak volumes about — 充分说明……",
+            "commission — 委托（开展研究）",
+            "zenith — 顶峰、高潮",
+            "gravitate toward — 倾向于、自然被吸引向",
+            "decisive — 果断的",
+            "thrill-seeker — 寻求刺激者",
+            "immerse — 沉浸于",
+            "cautious / reserved — 谨慎的 / 内敛的",
+            "detached — 疏离的、保持距离的"
+          ]
         },
         {
           "id": "sum-textbook-empire",
@@ -1689,7 +2154,18 @@
             "难点表现：不规则语法变化、拼写与发音不一致、繁多的地区变体以及细微的语义差别，甚至会让母语者感到棘手。"
           ],
           "modelSummary": "Published in The Economist in 2001, the article examines the paradox between the global dominance of English and the difficulty of mastering it. English has spread across every continent as a leading medium for international business, diplomacy, science, popular entertainment, and online communication, with hundreds of millions of native and second-language speakers and projections made at the time suggesting that nearly half of the global population would speak some English by 2050. Despite this remarkable reach, however, the language is far from simple to learn well. Learners and even native speakers face persistent obstacles, including unpredictable spelling and pronunciation, irregular grammatical forms, diverse regional varieties, and vast vocabularies whose meanings shift subtly across contexts. Thus, while English functions effectively as an accessible global lingua franca, achieving true mastery of its nuances remains an arduous task (\"World Empire\").",
-          "modelSummaryZh": "【参考范文译文】这篇发表于 2001 年《经济学人》的文章探讨了英语全球主导地位与难以精通之间的悖论。英语已作为国际商业、外交、科学、流行文化和网络交流的主要媒介传遍各大洲，拥有数亿母语和二语使用者，当时预测到 2050 年全球近半人口都将掌握一定程度的英语。然而尽管影响深远，英语绝非一门容易精通的语言：学习者乃至母语者都面临难以预测的拼写与发音、不规则语法、繁多的地区变体以及随语境微妙变化的庞大词汇。因此，英语虽能充当易用的全球通用语，真正掌握其精微之处依然艰巨（\"World Empire\"）。"
+          "modelSummaryZh": "【参考范文译文】这篇发表于 2001 年《经济学人》的文章探讨了英语全球主导地位与难以精通之间的悖论。英语已作为国际商业、外交、科学、流行文化和网络交流的主要媒介传遍各大洲，拥有数亿母语和二语使用者，当时预测到 2050 年全球近半人口都将掌握一定程度的英语。然而尽管影响深远，英语绝非一门容易精通的语言：学习者乃至母语者都面临难以预测的拼写与发音、不规则语法、繁多的地区变体以及随语境微妙变化的庞大词汇。因此，英语虽能充当易用的全球通用语，真正掌握其精微之处依然艰巨（\"World Empire\"）。",
+          "vocab": [
+            "paradox — 悖论",
+            "dominance — 主导地位",
+            "diplomacy — 外交",
+            "projection — 预测、推算",
+            "irregular — 不规则的",
+            "inconsistent — 不一致的",
+            "regional variety — 地区变体（方言/变种）",
+            "subtle — 微妙的",
+            "lingua franca — 通用语"
+          ]
         },
         {
           "id": "sum-textbook-schmid",
@@ -1712,7 +2188,15 @@
             "区域与二语动态：英语作为第二语言依然强势，但人口与经济变化正推动亚洲部分地区对普通话（Mandarin）等语言的需求上升。"
           ],
           "modelSummary": "In a 2004 Associated Press report on research by David Graddol, Randolph E. Schmid explains that although English would remain vital internationally, it was unlikely to monopolize global communication in an increasingly multilingual world. Demographic shifts, rapid expansion of non-English content on the Internet, and cultural resistance to perceived English dominance were all reducing the likelihood of a single universal tongue. Rather than displacing other major languages, English was shifting primarily toward a second-language role alongside regional powerhouses such as Spanish, Arabic, Hindi-Urdu, and Chinese. In particular, growing economic activity in Asia was expected to raise employers’ demand for Mandarin speakers beyond China. Overall, the study concluded that future global society would rely on multilingualism, requiring native English speakers to adapt rather than assume everyone else would speak only English (Schmid).",
-          "modelSummaryZh": "【参考范文译文】在 2004 年一篇关于 David Graddol 研究的美联社报道中，Randolph E. Schmid 解释称，尽管英语在国际上仍将至关重要，但在日益多语化的世界中它不太可能垄断全球交流。人口变迁、互联网非英语内容激增以及对英语文化霸权的抵触，都在降低单一世界通用语的可能性。英语并未取代其他主要语言，而是主要转向与西班牙语、阿拉伯语、印地-乌尔都语和汉语等区域大语种并存的第二语言角色；尤其在亚洲，经济增长预计将推高中国以外雇主对普通话人才的需求。总之，研究认为未来全球社会将走向多语共存，英语母语者需要学会适应而非假设人人都只说英语（Schmid）。"
+          "modelSummaryZh": "【参考范文译文】在 2004 年一篇关于 David Graddol 研究的美联社报道中，Randolph E. Schmid 解释称，尽管英语在国际上仍将至关重要，但在日益多语化的世界中它不太可能垄断全球交流。人口变迁、互联网非英语内容激增以及对英语文化霸权的抵触，都在降低单一世界通用语的可能性。英语并未取代其他主要语言，而是主要转向与西班牙语、阿拉伯语、印地-乌尔都语和汉语等区域大语种并存的第二语言角色；尤其在亚洲，经济增长预计将推高中国以外雇主对普通话人才的需求。总之，研究认为未来全球社会将走向多语共存，英语母语者需要学会适应而非假设人人都只说英语（Schmid）。",
+          "vocab": [
+            "multilingual — 多语种的",
+            "monopolize — 垄断",
+            "demographic — 人口结构的",
+            "resistance — 抵触",
+            "exclusive — 排他的、独占的",
+            "Mandarin — 普通话"
+          ]
         }
       ]
     }
