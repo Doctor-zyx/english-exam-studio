@@ -4,6 +4,7 @@
   'use strict';
 
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtInline = v => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code class="rc-code">$1</code>');
   const TODAY = () => new Date().toLocaleDateString('sv-SE');
   const wordCount = t => (String(t || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length;
   const normSpace = s => String(s || '').replace(/\s+/g, ' ').trim();
@@ -170,8 +171,69 @@
     };
   }
 
+  function highlightAnchor(text, anchor) {
+    const src = String(text || '');
+    if (!anchor) return esc(src);
+    const cleaned = String(anchor).replace(/（[^）]*）/g, '').trim();
+    const chunks = cleaned.split(/\s*(?:\.\.\.|…)\s*/).map(s => s.trim()).filter(s => s.length >= 2);
+    if (!chunks.length) return esc(src);
+    const lower = src.toLowerCase();
+    const spans = [];
+    let cursor = 0;
+    for (const ch of chunks) {
+      const idx = lower.indexOf(ch.toLowerCase(), cursor);
+      if (idx >= 0) {
+        spans.push([idx, idx + ch.length]);
+        cursor = idx + ch.length;
+      }
+    }
+    if (!spans.length) return esc(src);
+    let out = '', pos = 0;
+    for (const [s, e] of spans) {
+      if (s > pos) out += esc(src.slice(pos, s));
+      out += `<mark class="rc-mark">${esc(src.slice(s, e))}</mark>`;
+      pos = e;
+    }
+    if (pos < src.length) out += esc(src.slice(pos));
+    return out;
+  }
+
+  function ansBadgeMeta(partId, answer) {
+    if (partId === 'part1') {
+      const map = {
+        BT: { tone: 'good', label: 'BT · 最佳主题句' },
+        TG: { tone: 'warn', label: 'TG · 过于宽泛' },
+        TS: { tone: '', label: 'TS · 过于具体细节' },
+        IC: { tone: 'bad', label: 'IC · 语法不完整句' }
+      };
+      return map[answer] || { tone: '', label: answer };
+    }
+    if (partId === 'part2') {
+      const map = {
+        SSD: { tone: 'good', label: 'SSD · 具体支撑细节' },
+        'F-NP': { tone: 'warn', label: 'F-NP · 需证据的事实' },
+        O: { tone: 'bad', label: 'O · 主观观点判断' }
+      };
+      return map[answer] || { tone: '', label: answer };
+    }
+    if (partId === 'part5a') {
+      const map = {
+        D: { tone: 'good', label: 'D · 最佳改写 Best' },
+        C: { tone: 'bad', label: 'C · 缺文内引用 No cit.' },
+        B: { tone: 'warn', label: 'B · 信息失真/不全' },
+        A: { tone: '', label: 'A · 句式过于相似' }
+      };
+      return map[answer] || { tone: '', label: answer };
+    }
+    return { tone: '', label: answer };
+  }
+
+  function isItemMemorized(state, prefix, id) {
+    return state.tasks?.[`learn:recite:${prefix}:${id}`] === true;
+  }
+
   function summaryStats(state, sprint) {
-    if (!sprint?.parts?.length) return { done: 0, total: 0, days: daysUntil('2027-01-03') };
+    if (!sprint?.parts?.length) return { done: 0, reciteDone: 0, total: 0, days: daysUntil('2027-01-03') };
     const [p1, p2, p3, p4, p5] = sprint.parts;
     const p1Done = p1.items.filter(it => state.results['sprint:p1:' + it.id]?.score === 1).length;
     const p2Done = p2.items.filter(it => state.results['sprint:p2:' + it.id]?.score === 1).length;
@@ -184,19 +246,28 @@
     const p5aDone = p5aItems.filter(q => state.results['sprint:p5a:' + q.id]?.score === 1).length;
     const p5bDone = p5.summaryTasks.filter(t => state.results['sprint:p5b:' + t.id]?.score === 1).length;
 
+    const r1 = p1.items.filter(it => isItemMemorized(state, 'p1', it.id)).length;
+    const r2 = p2.items.filter(it => isItemMemorized(state, 'p2', it.id)).length;
+    const r3 = p3.passages.filter(p => isItemMemorized(state, 'p3', p.id)).length;
+    const r4 = p4.paragraphs.filter(p => isItemMemorized(state, 'p4', p.id)).length;
+    const r5a = p5aItems.filter(q => isItemMemorized(state, 'p5a', q.id)).length;
+    const r5b = p5.summaryTasks.filter(t => isItemMemorized(state, 'p5b', t.id)).length;
+
     const done = p1Done + p2Done + p3Done + p4Done + p5aDone + p5bDone;
+    const reciteDone = r1 + r2 + r3 + r4 + r5a + r5b;
     const total = p1.items.length + p2.items.length + p3.passages.length + p4.paragraphs.length + p5aItems.length + p5.summaryTasks.length;
     return {
       done,
+      reciteDone,
       total,
       days: daysUntil(sprint.examDate || '2027-01-03'),
       parts: {
-        part1: { done: p1Done, total: p1.items.length },
-        part2: { done: p2Done, total: p2.items.length },
-        part3: { done: p3Done, total: p3.passages.length },
-        part4: { done: p4Done, total: p4.paragraphs.length },
-        part5a: { done: p5aDone, total: p5aItems.length },
-        part5b: { done: p5bDone, total: p5.summaryTasks.length }
+        part1: { done: p1Done, recite: r1, total: p1.items.length },
+        part2: { done: p2Done, recite: r2, total: p2.items.length },
+        part3: { done: p3Done, recite: r3, total: p3.passages.length },
+        part4: { done: p4Done, recite: r4, total: p4.paragraphs.length },
+        part5a: { done: p5aDone, recite: r5a, total: p5aItems.length },
+        part5b: { done: p5bDone, recite: r5b, total: p5.summaryTasks.length }
       }
     };
   }
@@ -209,9 +280,28 @@
     }
 
     const [P1, P2, P3, P4, P5] = sprint.parts;
-    const navState = readDraftJSON(S, 'sprint:ui', { view: 'hub', i1: 0, i2: 0, i3: 0, i4: 0, i5a: 0, i5b: 0, onlyTodo: false });
+    const navState = readDraftJSON(S, 'sprint:ui', {
+      view: 'hub',
+      i1: 0,
+      i2: 0,
+      i3: 0,
+      i4: 0,
+      i5a: 0,
+      i5b: 0,
+      onlyTodo: false,
+      peekZh: false,
+      reciteTab: 'all',
+      reciteMode: 'full',
+      reciteFilter: 'all',
+      reciteQuery: ''
+    });
+    if (!navState.reciteTab) navState.reciteTab = 'all';
+    if (!navState.reciteMode) navState.reciteMode = 'full';
+    if (!navState.reciteFilter) navState.reciteFilter = 'all';
+    if (typeof navState.reciteQuery !== 'string') navState.reciteQuery = '';
     let activeBlank = 1, lastEditedBlank = 1;
     let mockTimer = null;
+    const revealedSet = new Set();
 
     function saveUI(patch = {}, persistNow = false) {
       Object.assign(navState, patch);
@@ -223,6 +313,36 @@
       if (mockTimer) {
         clearInterval(mockTimer);
         mockTimer = null;
+      }
+    }
+
+    function renderPreAnswerTools(vocab, cleanZhText) {
+      if (!vocab?.length && !cleanZhText) return '';
+      return `
+        <div class="sp-peek-row">
+          <div style="flex:1;min-width:220px">${renderVocabHint(vocab)}</div>
+          ${cleanZhText ? `<button type="button" class="secondary small" id="sp-toggle-peek-zh">${navState.peekZh ? '隐藏中文句意' : '译 · 先看中文句意'}</button>` : ''}
+        </div>
+        ${cleanZhText && navState.peekZh ? `<div class="sp-peek-zh"><strong>中文导读（不剧透答案）</strong>${esc(cleanZhText)}</div>` : ''}
+      `;
+    }
+
+    function bindPreAnswerTools(partTab) {
+      const peekBtn = host.querySelector('#sp-toggle-peek-zh');
+      if (peekBtn) {
+        peekBtn.onclick = () => {
+          saveUI({ peekZh: !navState.peekZh }, true);
+          draw();
+        };
+      }
+      const toRecite = host.querySelector('[data-sp-to-recite]');
+      if (toRecite) {
+        toRecite.onclick = () => {
+          revealedSet.clear();
+          saveUI({ view: 'recite', reciteTab: partTab || toRecite.dataset.spToRecite }, true);
+          draw();
+          window.scrollTo(0, 0);
+        };
       }
     }
 
@@ -263,20 +383,21 @@
               <div class="sp-countdown-row">
                 <span class="sp-pill accent">⚑ ${esc(dayBadge)}</span>
                 <span class="sp-pill">闭卷 · 100 分全覆盖</span>
-                <span class="sp-pill good">已过滤听力/词汇/自由作文等 70% 不考内容</span>
+                <span class="sp-pill good">新增：看中文直接背答案 + 题眼口诀模式</span>
               </div>
               <h1>博士英语期末考纲冲刺专练</h1>
               <p>${esc(sprint.scopeSummary)}</p>
               <div class="button-row" style="margin-top:0">
-                <button class="primary" id="sp-open-mock">全真 100 分抽题模拟 →</button>
+                <button class="primary" id="sp-open-recite">📖 中文背诵速记手册（看中文背答案 + 口诀）</button>
+                <button class="secondary" id="sp-open-mock">全真 100 分抽题模拟 →</button>
                 <button class="secondary" id="sp-start-first">按题号顺序开刷</button>
               </div>
             </div>
             <div class="sp-hero-stat">
-              <span>考纲题池总掌握度</span>
+              <span>做题掌握 / 背诵勾选</span>
               <strong>${st.done}<small> / ${st.total}</small></strong>
               <progress max="${Math.max(1, st.total)}" value="${st.done}" aria-label="考纲题池总掌握度"></progress>
-              <p>全部进度随账号自动保存与跨端同步</p>
+              <p>背诵已勾选 <strong>${st.reciteDone}</strong> / ${st.total} · 跨端自动同步</p>
             </div>
           </section>
 
@@ -292,16 +413,19 @@
                   <p>${esc(r.desc)}</p>
                 </div>
                 <div class="sp-part-prog">
-                  <span>已掌握 ${r.prog.done} / ${r.prog.total} ${r.unit}</span>
-                  <progress max="${Math.max(1, r.prog.total)}" value="${r.prog.done}" aria-label="${esc(r.title)}进度"></progress>
+                  <span>刷题 ${r.prog.done}/${r.prog.total} · 背熟 ${r.prog.recite}/${r.prog.total} ${r.unit}</span>
+                  <progress max="${Math.max(1, r.prog.total)}" value="${Math.max(r.prog.done, r.prog.recite)}" aria-label="${esc(r.title)}进度"></progress>
                 </div>
-                <button class="secondary small" data-sp-open="${r.view}">进入专练 →</button>
+                <div class="sp-part-actions">
+                  <button class="secondary small" data-sp-recite="${r.view}">背诵速记</button>
+                  <button class="secondary small" data-sp-open="${r.view}">进入专练 →</button>
+                </div>
               </article>
             `).join('')}
           </section>
 
           <div class="sp-exclude-note">
-            <strong>复习减负提示：</strong>根据《2026博士期末考试题型》，试卷五大题分值合计刚好 <strong>15 + 15 + 10 + 20 + 40 = 100 分</strong>。本站原有的听力 8 单元、645 词卡、Sentence skills 单句改错、因果/议论自由大作文在考前无需再花时间刷；把上面 6 个靶向题池刷熟即可稳拿高分。
+            <strong>高效冲刺建议：</strong>先用<strong>「中文背诵速记手册」</strong>直接看中文句意、英文高亮题眼词和秒背口诀过一遍全题池（可随时切换“遮住答案”默背自测），再进<strong>「专练 / 100 分模拟卷」</strong>实战检验，复习效率翻倍！
           </div>
         </div>
       `;
@@ -313,6 +437,20 @@
           window.scrollTo(0, 0);
         };
       });
+      host.querySelectorAll('[data-sp-recite]').forEach(b => {
+        b.onclick = () => {
+          revealedSet.clear();
+          saveUI({ view: 'recite', reciteTab: b.dataset.spRecite }, true);
+          draw();
+          window.scrollTo(0, 0);
+        };
+      });
+      host.querySelector('#sp-open-recite').onclick = () => {
+        revealedSet.clear();
+        saveUI({ view: 'recite', reciteTab: 'all' }, true);
+        draw();
+        window.scrollTo(0, 0);
+      };
       host.querySelector('#sp-start-first').onclick = () => {
         saveUI({ view: 'part1' }, true);
         draw();
@@ -369,6 +507,7 @@
               <span class="sp-pill accent">${esc(part.code)} · ${esc(part.weight)}</span>
               <span class="sp-pill">已掌握 ${masteredCount} / ${allItems.length}</span>
               <button class="secondary small" id="sp-toggle-todo">${navState.onlyTodo ? '显示全部原句' : '只看未掌握'}</button>
+              <button class="secondary small" data-sp-to-recite="${esc(part.id)}">📖 本章背诵清单</button>
             </div>
           </div>
 
@@ -393,7 +532,7 @@
             </div>
 
             <p class="sp-sentence" id="sp-question-text">${esc(item.prompt)}</p>
-            ${!res ? renderVocabHint(item.vocab) : ''}
+            ${!res ? renderPreAnswerTools(item.vocab, item.cleanZh || item.translation) : ''}
 
             <div class="sp-code-grid" role="group" aria-label="选择代码答案">
               ${part.options.map(opt => {
@@ -414,6 +553,7 @@
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 回答正确（${item.answer}）` : `✕ 本题标准答案：${item.answer}（你选了 ${picked || '未选'}）`}</strong>
                 ${res.score !== 1 && wrongChoiceHint(part.id, picked, item.answer) ? `<p class="sp-wrong-why"><strong>纠偏：</strong>${esc(wrongChoiceHint(part.id, picked, item.answer))}</p>` : ''}
+                ${item.cue ? `<p><strong>💡 秒背口诀：</strong>${esc(item.cue)}</p>` : ''}
                 ${item.translation ? `<div class="sp-zh-box"><span>中文译文</span><p>${esc(item.translation)}</p></div>` : ''}
                 <p><strong>详细解析：</strong>${esc(item.explanation)}</p>
                 ${renderVocabFeedback(item.vocab)}
@@ -433,6 +573,7 @@
 
       host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
       host.querySelector('#sp-toggle-todo').onclick = () => { saveUI({ onlyTodo: !navState.onlyTodo, [idxKey]: 0 }, true); draw(); };
+      bindPreAnswerTools(part.id);
       host.querySelectorAll('[data-sp-jump]').forEach(b => {
         b.onclick = () => { saveUI({ [idxKey]: Number(b.dataset.spJump) }, true); draw(); };
       });
@@ -494,6 +635,7 @@
             <div class="sp-topbar-right">
               <span class="sp-pill accent">Part III · 10%（每空 1 分）</span>
               <span class="sp-pill">已满分 ${donePassages} / ${passages.length} 篇</span>
+              <button class="secondary small" data-sp-to-recite="part3">📖 本章背诵清单</button>
             </div>
           </div>
 
@@ -524,7 +666,7 @@
               <button type="button" class="secondary small" id="p3-cap-toggle" style="margin-left:auto" title="切换当前空格首字母大小写">Aa 首字母大写切换</button>
             </div>
             <p class="hint" style="margin-top:-10px;margin-bottom:14px">点击上方方框词汇可填入当前光标空格（当前选中第 <strong id="p3-active-num">${activeBlank}</strong> 空），也可直接打字输入。句首词请切换为首字母大写！</p>
-            ${!res ? renderVocabHint(p.vocab) : ''}
+            ${!res ? renderPreAnswerTools(p.vocab, p.cleanZh) : ''}
 
             <div class="sp-cloze-passage">
               ${p.segments.map(seg => {
@@ -543,6 +685,8 @@
             ${res ? `
               <div class="sp-feedback ${res.score === res.total ? 'good' : 'warn'}" role="status">
                 <strong>核对得分：${res.score} / ${res.total} 分 ${res.score === res.total ? '✓ 全部准确（含大小写）' : '· 请核对下方逐空解析'}</strong>
+                ${p.storyChain ? `<p><strong>💡 五空剧情顺口溜：</strong>${esc(p.storyChain)}</p>` : ''}
+                ${p.caseRule ? `<p><strong>⚠ 大小写速记：</strong>${esc(p.caseRule)}</p>` : ''}
                 <ul style="margin:10px 0 0;padding-left:18px">
                   ${blanks.map(b => {
                     const v = normSpace(answers[b.blank] || '');
@@ -571,6 +715,7 @@
       `;
 
       host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      bindPreAnswerTools('part3');
       host.querySelectorAll('[data-p3-jump]').forEach(b => {
         b.onclick = () => { activeBlank = 1; saveUI({ i3: Number(b.dataset.p3Jump) }, true); draw(); };
       });
@@ -673,7 +818,8 @@
       if (!Array.isArray(perm) || perm.length !== para.sentences.length) perm = defaultPerm;
 
       const byOrigNum = Object.fromEntries(para.sentences.map(s => [s.num, s.text]));
-      const displaySentences = perm.map((origNum, i) => ({ dispNum: i + 1, origNum, text: byOrigNum[origNum] }));
+      const zhByOrigNum = Object.fromEntries(para.sentences.map(s => [s.num, String(s.zh || '').replace(/^【末句 Thesis】/, '')]));
+      const displaySentences = perm.map((origNum, i) => ({ dispNum: i + 1, origNum, text: byOrigNum[origNum], zh: zhByOrigNum[origNum] }));
       // Expected answer in terms of current displayed numbers
       const expectedOrder = para.answerOrder.map(origNum => perm.indexOf(origNum) + 1);
 
@@ -689,6 +835,7 @@
             <div class="sp-topbar-right">
               <span class="sp-pill accent">Part IV · 20%（每段 5 分）</span>
               <span class="sp-pill">已掌握 ${doneCount} / ${paras.length} 段</span>
+              <button class="secondary small" data-sp-to-recite="part4">📖 本章背诵清单</button>
             </div>
           </div>
 
@@ -721,14 +868,22 @@
               }).join('') : '<span class="subtle">按逻辑顺序依次点击下方句子卡片（末句放 Thesis Statement）…</span>'}
             </div>
 
-            ${!res ? renderVocabHint(para.vocab) : ''}
+            ${!res ? `
+              <div class="sp-peek-row">
+                <div style="flex:1;min-width:220px">${renderVocabHint(para.vocab)}</div>
+                <button type="button" class="secondary small" id="sp-toggle-peek-zh">${navState.peekZh ? '隐藏逐句中文' : '译 · 显示逐句中文'}</button>
+              </div>
+            ` : ''}
             <div class="sp-sent-list">
               ${displaySentences.map(s => {
                 const pos = chosen.indexOf(s.dispNum);
                 return `
                   <button type="button" class="sp-sent-card ${pos >= 0 ? 'picked' : ''}" data-p4-pick="${s.dispNum}">
                     <span class="sp-sent-num">${s.dispNum}</span>
-                    <span>${esc(s.text)}</span>
+                    <span>
+                      ${esc(s.text)}
+                      ${!res && navState.peekZh && s.zh ? `<small style="display:block;margin-top:4px;color:#0b4f99;font-size:13px">${esc(s.zh)}</small>` : ''}
+                    </span>
                     ${pos >= 0 ? `<span class="sp-sent-pos">${pos === displaySentences.length - 1 ? `第 ${pos + 1} 句 (Thesis)` : `第 ${pos + 1} 句`}</span>` : '<span></span>'}
                   </button>
                 `;
@@ -738,6 +893,7 @@
             ${res ? `
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 排序完全正确（${expectedOrder.join(' → ')}）！稳拿 5 分` : `✕ 标准顺序：${expectedOrder.join(' → ')}（你排的是：${chosen.join(' → ')}）`}</strong>
+                ${para.mnemonic ? `<p><strong>💡 中文故事顺口溜：</strong>${esc(para.mnemonic)}</p>` : ''}
                 <p><strong>引言类型：</strong>${esc(para.introType)}</p>
                 <p><strong>衔接链解析：</strong>${esc(para.explanation)}</p>
                 ${para.translation ? `<div class="sp-zh-box"><span>排好序的中文译文</span><p>${esc(para.translation)}</p></div>` : ''}
@@ -766,6 +922,7 @@
       `;
 
       host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      bindPreAnswerTools('part4');
       host.querySelectorAll('[data-p4-jump]').forEach(b => {
         b.onclick = () => { saveUI({ i4: Number(b.dataset.p4Jump) }, true); draw(); };
       });
@@ -855,6 +1012,7 @@
             <div class="sp-topbar-right">
               <span class="sp-pill accent">Part V · 第 1 小题（改写判别 A–D）</span>
               <span class="sp-pill">已掌握 ${doneCount} / ${flat.length} 题</span>
+              <button class="secondary small" data-sp-to-recite="part5a">📖 本章背诵清单</button>
             </div>
           </div>
 
@@ -882,7 +1040,7 @@
 
             <span class="sp-pill">Candidate Paraphrase ${esc(q.number)}</span>
             <p class="sp-sentence" style="font-size:18px;margin-top:10px">${esc(q.paraphrase)}</p>
-            ${!res ? renderVocabHint(q.vocab) : ''}
+            ${!res ? renderPreAnswerTools(q.vocab, q.cleanZh ? `${set.originalZh ? set.originalZh + ' ｜ ' : ''}改写句意：${q.cleanZh}` : '') : ''}
 
             <div class="sp-code-grid">
               ${P5.options.map(opt => {
@@ -902,6 +1060,7 @@
               <div class="sp-feedback ${res.score === 1 ? 'good' : 'bad'}" role="status">
                 <strong>${res.score === 1 ? `✓ 判断正确（${q.answer}）` : `✕ 标准答案：${q.answer}（你选了 ${picked}）`}</strong>
                 ${res.score !== 1 && wrongChoiceHint('part5a', picked, q.answer) ? `<p class="sp-wrong-why"><strong>纠偏：</strong>${esc(wrongChoiceHint('part5a', picked, q.answer))}</p>` : ''}
+                ${q.cue ? `<p><strong>💡 秒背口诀：</strong>${esc(q.cue)}</p>` : ''}
                 ${q.translation ? `<div class="sp-zh-box"><span>改写句译文</span><p>${esc(q.translation)}</p>${set.originalZh ? `<p class="subtle" style="margin-top:6px">${esc(set.originalZh)}</p>` : ''}</div>` : ''}
                 <p><strong>详细解析：</strong>${esc(q.explanation)}</p>
                 ${renderVocabFeedback(q.vocab)}
@@ -917,6 +1076,7 @@
       `;
 
       host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      bindPreAnswerTools('part5a');
       host.querySelectorAll('[data-p5a-jump]').forEach(b => {
         b.onclick = () => { saveUI({ i5a: Number(b.dataset.p5aJump) }, true); draw(); };
       });
@@ -964,6 +1124,7 @@
             <button class="sp-back" id="sp-back-hub">← 考纲冲刺总览</button>
             <div class="sp-topbar-right">
               <span class="sp-pill accent">Part V · 第 2 小题（30 分大题 · Summary 写作）</span>
+              <button class="secondary small" data-sp-to-recite="part5b">📖 摘要模板 &amp; 逐句范文背诵</button>
             </div>
           </div>
 
@@ -1032,6 +1193,7 @@
       `;
 
       host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      bindPreAnswerTools('part5b');
       host.querySelectorAll('[data-p5b-jump]').forEach(b => {
         b.onclick = () => { saveUI({ i5b: Number(b.dataset.p5bJump) }, true); draw(); };
       });
@@ -1378,8 +1540,681 @@
       }
     }
 
+    function drawRecite() {
+      clearMockTimer();
+      const guides = sprint.reciteGuides || {};
+      const overview = sprint.reciteOverview || [];
+      const tab = navState.reciteTab || 'all';
+      const mode = navState.reciteMode || 'full';
+      const filter = navState.reciteFilter || 'all';
+      const st = summaryStats(S, sprint);
+      const p5aTotal = P5.paraphraseSets.reduce((n, s) => n + s.questions.length, 0);
+
+      const tabs = [
+        { id: 'all', label: `总览秘籍 + 全部 (${st.total})` },
+        { id: 'part1', label: `Part I 主题句 (${P1.items.length})` },
+        { id: 'part2', label: `Part II 支撑细节 (${P2.items.length})` },
+        { id: 'part3', label: `Part III 过渡词 (${P3.passages.length}篇)` },
+        { id: 'part4', label: `Part IV 引言排序 (${P4.paragraphs.length}段)` },
+        { id: 'part5a', label: `Part V-1 改写判别 (${p5aTotal})` },
+        { id: 'part5b', label: `Part V-2 摘要模板&范文 (${P5.summaryTasks.length}篇)` }
+      ];
+
+      function matchItem(prefix, id, star, texts) {
+        const mem = isItemMemorized(S, prefix, id);
+        if (filter === 'todo' && mem) return false;
+        if (filter === 'star' && !star) return false;
+        const q = (navState.reciteQuery || '').trim().toLowerCase();
+        if (!q) return true;
+        return texts.some(t => String(t || '').toLowerCase().includes(q));
+      }
+
+      function renderMemBtn(prefix, id) {
+        const mem = isItemMemorized(S, prefix, id);
+        return `<button type="button" class="rc-mem-btn ${mem ? 'done' : ''}" data-rc-mem="${esc(prefix + ':' + id)}">${mem ? '✓ 已背熟' : '标记已背熟'}</button>`;
+      }
+
+      function renderGuideBox(partKey, drillView) {
+        const g = guides[partKey];
+        if (!g) return '';
+        return `
+          <div class="rc-guide-box">
+            <div class="rc-guide-head">
+              <h2>${esc(g.headline)}</h2>
+              <button type="button" class="secondary small" data-rc-drill="${esc(drillView)}">✍️ 去刷本章真题 →</button>
+            </div>
+            ${g.formula ? `<div class="rc-formula">${esc(g.formula)}</div>` : ''}
+            ${Array.isArray(g.tricks) ? `<ul>${g.tricks.map(t => `<li>${fmtInline(t)}</li>`).join('')}</ul>` : ''}
+          </div>
+        `;
+      }
+
+      function renderCodeSection(part, prefix, partKey) {
+        const matched = part.items.map((it, i) => ({ it, num: i + 1 })).filter(({ it }) =>
+          matchItem(prefix, it.id, it.star, [it.cleanZh, it.translation, it.prompt, it.answer, it.cue, it.tag, it.group])
+        );
+        if (!matched.length && (navState.reciteQuery || filter !== 'all')) return '';
+
+        const groups = [];
+        const byGroup = new Map();
+        matched.forEach(entry => {
+          const gName = entry.it.group || part.zhTitle;
+          if (!byGroup.has(gName)) {
+            byGroup.set(gName, []);
+            groups.push(gName);
+          }
+          byGroup.get(gName).push(entry);
+        });
+
+        return `
+          <section class="rc-section" data-rc-sec="${esc(partKey)}">
+            ${renderGuideBox(partKey, partKey)}
+            ${groups.map(gName => `
+              <div class="rc-group-title">
+                <span>${esc(gName)}</span>
+                <span class="subtle">同组对比看中文，秒记差异</span>
+              </div>
+              <div class="rc-list">
+                ${byGroup.get(gName).map(({ it, num }) => {
+                  const mem = isItemMemorized(S, prefix, it.id);
+                  const meta = ansBadgeMeta(partKey, it.answer);
+                  const revAns = `ans:${prefix}:${it.id}`;
+                  const revEn = `en:${prefix}:${it.id}`;
+                  const showAns = mode !== 'mask-ans' || revealedSet.has(revAns);
+                  const showEn = mode !== 'mask-en' || revealedSet.has(revEn);
+                  return `
+                    <article class="rc-card ${mem ? 'memorized' : ''}">
+                      <div class="rc-card-head">
+                        <div class="rc-meta">
+                          <span class="rc-num">#${num}</span>
+                          <span class="sp-pill">${esc(it.tag)}</span>
+                          ${it.star ? `<span class="rc-star">★ 高频必背 / 老师重点</span>` : ''}
+                        </div>
+                        ${renderMemBtn(prefix, it.id)}
+                      </div>
+                      <p class="rc-zh-main">${esc(it.cleanZh || it.translation)}</p>
+                      ${showEn
+                        ? `<p class="rc-en-sub">${highlightAnchor(it.prompt, it.anchor)}</p>`
+                        : `<div style="margin-bottom:12px"><button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revEn)}">👁 看着中文想出英文题眼词了吗？点此显示英文原句</button></div>`}
+                      ${showAns
+                        ? `
+                          <div class="rc-ans-bar">
+                            <span class="rc-ans-badge ${meta.tone}">${esc(it.answer)}</span>
+                            <div class="rc-ans-copy">
+                              <strong>${esc(meta.label)}</strong> · ${esc(it.cue || it.explanation)}
+                            </div>
+                          </div>
+                          <details class="rc-more">
+                            <summary>展开完整解析${it.vocab?.length ? `与难词卡（${it.vocab.length} 词）` : ''}</summary>
+                            <div class="rc-more-body">
+                              <p style="margin:0 0 8px">${esc(it.explanation)}</p>
+                              ${renderVocabList(it.vocab)}
+                            </div>
+                          </details>
+                        `
+                        : `<button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revAns)}">👁 看完中文想好选哪个代码了吗？点此揭晓答案与秒背口诀</button>`}
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            `).join('')}
+          </section>
+        `;
+      }
+
+      function renderPart3Section() {
+        const matched = P3.passages.map((p, i) => ({ p, num: i + 1 })).filter(({ p }) => {
+          const blanks = p.segments.filter(s => typeof s === 'object').map(b => b.answer).join(' ');
+          return matchItem('p3', p.id, p.star, [p.title, p.tag, p.translation, p.cleanZh, p.storyChain, p.caseRule, blanks]);
+        });
+        if (!matched.length && (navState.reciteQuery || filter !== 'all')) return '';
+
+        return `
+          <section class="rc-section" data-rc-sec="part3">
+            ${renderGuideBox('part3', 'part3')}
+            <div class="rc-list">
+              ${matched.map(({ p, num }) => {
+                const mem = isItemMemorized(S, 'p3', p.id);
+                const blanks = p.segments.filter(s => typeof s === 'object');
+                const revAns = `ans:p3:${p.id}`;
+                const revEn = `en:p3:${p.id}`;
+                const showAns = mode !== 'mask-ans' || revealedSet.has(revAns);
+                const showEn = mode !== 'mask-en' || revealedSet.has(revEn);
+                return `
+                  <article class="rc-card ${mem ? 'memorized' : ''}">
+                    <div class="rc-card-head">
+                      <div class="rc-meta">
+                        <span class="rc-num">第 ${num} 篇</span>
+                        <strong>${esc(p.title)}</strong>
+                        <span class="sp-pill">${esc(p.tag)}</span>
+                        ${p.star ? `<span class="rc-star">★ 高频原段</span>` : ''}
+                      </div>
+                      ${renderMemBtn('p3', p.id)}
+                    </div>
+
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+                      <span class="subtle" style="font-size:12px">方框备选词：</span>
+                      ${p.box.map(w => `<span class="sp-pill">${esc(w)}</span>`).join('')}
+                    </div>
+
+                    ${showAns ? `
+                      <div class="rc-story-box">
+                        <div><strong>💡 中文剧情五空顺口溜：</strong>${esc(p.storyChain)}</div>
+                        <div style="margin-top:4px"><strong>⚠ 大小写防丢分：</strong>${fmtInline(p.caseRule)}</div>
+                      </div>
+                      <p class="rc-zh-main" style="font-size:15px;font-weight:530">${esc(p.translation)}</p>
+                    ` : `
+                      <p class="rc-zh-main" style="font-size:15px">${esc(p.cleanZh || p.translation)}</p>
+                      <div style="margin-bottom:12px">
+                        <button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revAns)}">👁 读完中文故事想好 5 个过渡词与大小写了吗？点此一键揭晓顺口溜与全部答案</button>
+                      </div>
+                    `}
+
+                    ${showEn ? `
+                      <div class="sp-cloze-passage" style="font-size:15px;line-height:2.05;padding:14px 18px">
+                        ${p.segments.map(seg => {
+                          if (typeof seg === 'string') return esc(seg);
+                          const blankKey = `ans:p3:${p.id}:${seg.blank}`;
+                          const blankOpen = showAns || revealedSet.has(blankKey);
+                          if (!blankOpen) {
+                            return `<button type="button" class="sp-pill accent" style="cursor:pointer;margin:0 3px" data-rc-reveal="${esc(blankKey)}">(${seg.blank}) 点看此空</button>`;
+                          }
+                          const isUpper = seg.answer[0] === seg.answer[0].toUpperCase();
+                          return `<span class="rc-inline-ans">(${seg.blank}) ${esc(seg.answer)}${isUpper ? '<span class="rc-cap-tag">大写</span>' : ''}</span>`;
+                        }).join('')}
+                      </div>
+                    ` : `<button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revEn)}">👁 点此展开英文原段嵌空对照</button>`}
+
+                    <details class="rc-more">
+                      <summary>展开逐空语法理由与难词速查</summary>
+                      <div class="rc-more-body">
+                        <ul style="margin:0 0 10px;padding-left:18px">
+                          ${blanks.map(b => `<li><strong>(${b.blank}) ${esc(b.answer)}</strong> — ${esc(b.note)}</li>`).join('')}
+                        </ul>
+                        ${renderVocabList(p.vocab)}
+                      </div>
+                    </details>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderPart4Section() {
+        const matched = P4.paragraphs.map((para, i) => ({ para, num: i + 1 })).filter(({ para }) => {
+          const sText = para.sentences.map(s => `${s.text} ${s.zh || ''}`).join(' ');
+          return matchItem('p4', para.id, para.star, [para.title, para.tag, para.introType, para.mnemonic, para.translation, sText]);
+        });
+        if (!matched.length && (navState.reciteQuery || filter !== 'all')) return '';
+
+        return `
+          <section class="rc-section" data-rc-sec="part4">
+            ${renderGuideBox('part4', 'part4')}
+            <div class="rc-list">
+              ${matched.map(({ para, num }) => {
+                const mem = isItemMemorized(S, 'p4', para.id);
+                const byNum = Object.fromEntries(para.sentences.map(s => [s.num, s]));
+                const revAns = `ans:p4:${para.id}`;
+                const revEn = `en:p4:${para.id}`;
+                const showAns = mode !== 'mask-ans' || revealedSet.has(revAns);
+                const showEn = mode !== 'mask-en' || revealedSet.has(revEn);
+
+                return `
+                  <article class="rc-card ${mem ? 'memorized' : ''}">
+                    <div class="rc-card-head">
+                      <div class="rc-meta">
+                        <span class="rc-num">第 ${num} 段</span>
+                        <strong>${esc(para.title)}</strong>
+                        <span class="sp-pill ${para.priority === 'core' ? 'accent' : ''}">${esc(para.tag)}</span>
+                        ${para.star ? `<span class="rc-star">★ 核心必背 5分题</span>` : ''}
+                      </div>
+                      ${renderMemBtn('p4', para.id)}
+                    </div>
+
+                    ${showAns ? `
+                      <div class="rc-story-box">
+                        <strong>💡 中文故事记忆链（防打乱题号）：</strong>${esc(para.mnemonic)}
+                      </div>
+                      <div class="rc-hooks-grid">
+                        <div class="rc-hook-cell"><span>① 首句 Hook 怎么认</span>${esc(para.hookTip)}</div>
+                        <div class="rc-hook-cell"><span>② 末句 Thesis 怎么认（必放最后）</span>${esc(para.thesisTip)}</div>
+                        <div class="rc-hook-cell"><span>③ 中间咬合顶针词</span>${esc(para.chainTip)}</div>
+                        <div class="rc-hook-cell"><span>④ 原书标准题号顺序（考场双核对）</span><strong>${esc(para.answerOrder.join(' → '))}</strong></div>
+                      </div>
+                      <div class="rc-step-list">
+                        ${para.answerOrder.map((origNum, pos) => {
+                          const s = byNum[origNum];
+                          const isThesis = pos === para.answerOrder.length - 1;
+                          return `
+                            <div class="rc-step-row ${isThesis ? 'thesis' : ''}">
+                              <span class="rc-step-tag">${isThesis ? `末句 Thesis` : `第 ${pos + 1} 步`} · 原#${origNum}</span>
+                              <div>
+                                <div class="rc-step-zh">${esc(s.zh || '')}</div>
+                                ${showEn ? `<div class="rc-step-en">${highlightAnchor(s.text, s.anchor)}</div>` : ''}
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                      ${!showEn ? `<div style="margin-top:10px"><button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revEn)}">👁 点此展开逐句英文原句与高亮题眼词</button></div>` : ''}
+                    ` : `
+                      <p class="hint" style="margin:0 0 10px">下方为未排顺序的原题各句中文大意，试着在脑海里排出故事顺序并找出末句 Thesis：</p>
+                      <div class="rc-step-list" style="margin-bottom:12px">
+                        ${para.sentences.map(s => `
+                          <div class="rc-step-row">
+                            <span class="rc-step-tag">原句 #${s.num}</span>
+                            <div>
+                              <div class="rc-step-zh">${esc(String(s.zh || '').replace(/^【末句 Thesis】/, ''))}</div>
+                              <div class="rc-step-en">${esc(s.text)}</div>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                      <button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revAns)}">👁 想好顺序了吗？点此揭晓中文故事顺口溜与正确排好序的双语链</button>
+                    `}
+
+                    <details class="rc-more">
+                      <summary>展开完整衔接解析与本段生词（${para.vocab?.length || 0} 词）</summary>
+                      <div class="rc-more-body">
+                        <p style="margin:0 0 8px"><strong>引言类型：</strong>${esc(para.introType)}</p>
+                        <p style="margin:0 0 10px">${esc(para.explanation)}</p>
+                        ${renderVocabList(para.vocab)}
+                      </div>
+                    </details>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderPart5ASection() {
+        const setsHTML = P5.paraphraseSets.map(set => {
+          const qs = set.questions.filter(q =>
+            matchItem('p5a', q.id, q.star, [set.title, set.originalZh, q.cleanZh, q.translation, q.paraphrase, q.answer, q.cue])
+          );
+          if (!qs.length) return '';
+          return `
+            <div class="rc-group-title" style="margin-top:20px">
+              <span>${esc(set.title)}</span>
+              <span class="sp-pill accent">${esc(set.badge)}</span>
+            </div>
+            ${set.originalZh ? `<div class="sp-peek-zh" style="margin-bottom:10px"><strong>原文中文底本</strong>${esc(set.originalZh)}</div>` : ''}
+            <div class="rc-list">
+              ${qs.map(q => {
+                const mem = isItemMemorized(S, 'p5a', q.id);
+                const meta = ansBadgeMeta('part5a', q.answer);
+                const revAns = `ans:p5a:${q.id}`;
+                const revEn = `en:p5a:${q.id}`;
+                const showAns = mode !== 'mask-ans' || revealedSet.has(revAns);
+                const showEn = mode !== 'mask-en' || revealedSet.has(revEn);
+                return `
+                  <article class="rc-card ${mem ? 'memorized' : ''}">
+                    <div class="rc-card-head">
+                      <div class="rc-meta">
+                        <span class="rc-num">题 ${esc(q.number)}</span>
+                        ${q.star ? `<span class="rc-star">★ 真题同源 / 最佳范例</span>` : ''}
+                      </div>
+                      ${renderMemBtn('p5a', q.id)}
+                    </div>
+                    <p class="rc-zh-main">${esc(q.cleanZh || q.translation)}</p>
+                    ${showEn
+                      ? `<p class="rc-en-sub">${highlightAnchor(q.paraphrase, q.anchor)}</p>`
+                      : `<div style="margin-bottom:12px"><button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revEn)}">👁 点此显示英文改写句与题眼</button></div>`}
+                    ${showAns
+                      ? `
+                        <div class="rc-ans-bar">
+                          <span class="rc-ans-badge ${meta.tone}">${esc(q.answer)}</span>
+                          <div class="rc-ans-copy">
+                            <strong>${esc(meta.label)}</strong> · ${esc(q.cue || q.explanation)}
+                          </div>
+                        </div>
+                        <details class="rc-more">
+                          <summary>展开原文对照与详细错因解析</summary>
+                          <div class="rc-more-body">
+                            <p style="margin:0 0 8px;color:#4a5060"><strong>对应原文：</strong>${esc(q.originalSentence || set.original)}</p>
+                            <p style="margin:0 0 8px">${esc(q.explanation)}</p>
+                            ${renderVocabList(q.vocab)}
+                          </div>
+                        </details>
+                      `
+                      : `<button type="button" class="rc-mask-btn" data-rc-reveal="${esc(revAns)}">👁 对比原文大意想好选 A/B/C/D 了吗？点此揭晓答案与秒判理由</button>`}
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        if (!setsHTML && (navState.reciteQuery || filter !== 'all')) return '';
+        return `
+          <section class="rc-section" data-rc-sec="part5a">
+            ${renderGuideBox('part5a', 'part5a')}
+            ${setsHTML}
+          </section>
+        `;
+      }
+
+      function renderPart5BSection() {
+        const g5b = guides.part5b || {};
+        const templates = g5b.templates || [];
+        const matched = P5.summaryTasks.map((t, idx) => ({ t, idx })).filter(({ t }) => {
+          const pairsText = (t.sentencePairs || []).map(p => `${p.zh} ${p.en}`).join(' ');
+          return matchItem('p5b', t.id, t.star, [t.title, t.badge, t.structureFormula, t.modelSummary, t.modelSummaryZh, pairsText]);
+        });
+        if (!matched.length && (navState.reciteQuery || filter !== 'all')) return '';
+
+        return `
+          <section class="rc-section" data-rc-sec="part5b">
+            ${renderGuideBox('part5b', 'part5b')}
+
+            ${templates.length && !navState.reciteQuery ? `
+              <article class="rc-card" style="margin-bottom:16px;border-color:#c6daf5">
+                <div class="rc-card-head">
+                  <div class="rc-meta">
+                    <span class="rc-star">🌟 考场保底必背 · 任何科普新文章都能套用</span>
+                    <strong>170 词“五句万能科普摘要”中英背诵骨架</strong>
+                  </div>
+                  <button type="button" class="secondary small" id="rc-copy-template">复制万能英文骨架</button>
+                </div>
+                <div class="rc-step-list">
+                  ${templates.map((tp, i) => {
+                    const tplKey = `tpl:${i}`;
+                    const showTplEn = mode === 'full' || revealedSet.has(tplKey);
+                    return `
+                      <div class="rc-step-row ${i === templates.length - 1 ? 'thesis' : ''}">
+                        <span class="rc-step-tag">${esc(tp.step.split('·')[0].trim())}</span>
+                        <div>
+                          <div class="rc-step-zh"><strong>${esc(tp.step)}：</strong>${esc(tp.zh)}</div>
+                          ${showTplEn
+                            ? `<div class="rc-step-en" style="color:#0b4a8c;font-weight:550">${esc(tp.en)}</div>`
+                            : `<div style="margin-top:6px"><button type="button" class="rc-mask-btn" data-rc-reveal="${esc(tplKey)}">👁 看着中文功能默背万能句型 · 点此核对英文句框</button></div>`}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </article>
+            ` : ''}
+
+            <div class="rc-list">
+              ${matched.map(({ t, idx }) => {
+                const mem = isItemMemorized(S, 'p5b', t.id);
+                return `
+                  <article class="rc-card ${mem ? 'memorized' : ''}">
+                    <div class="rc-card-head">
+                      <div class="rc-meta">
+                        <span class="rc-num">范文 ${idx + 1}</span>
+                        <strong>${esc(t.title)}</strong>
+                        <span class="sp-pill accent">${esc(t.badge)}</span>
+                        ${t.star ? `<span class="rc-star">★ 重点必背</span>` : ''}
+                      </div>
+                      ${renderMemBtn('p5b', t.id)}
+                    </div>
+
+                    ${t.structureFormula ? `
+                      <div class="rc-story-box">
+                        <div><strong>💡 全文中文逻辑骨架：</strong>${esc(t.structureFormula)}</div>
+                        <div style="margin-top:4px"><strong>📌 句末引用必写格式：</strong>${esc(t.citationHint)}</div>
+                      </div>
+                    ` : ''}
+
+                    <div class="rc-step-list">
+                      ${(t.sentencePairs || []).map((pair, pi) => {
+                        const pairKey = `sumpair:${t.id}:${pi}`;
+                        const showPairEn = mode === 'full' || revealedSet.has(pairKey);
+                        const isLast = pi === (t.sentencePairs.length - 1);
+                        return `
+                          <div class="rc-step-row ${isLast ? 'thesis' : ''}">
+                            <span class="rc-step-tag">${esc(pair.role.split('·')[0].trim())}</span>
+                            <div>
+                              <div class="rc-step-zh"><strong>[${esc(pair.role.split('·')[1]?.trim() || pair.role)}]</strong> ${esc(pair.zh)}</div>
+                              ${showPairEn
+                                ? `<div class="rc-step-en">${esc(pair.en)}</div>`
+                                : `<div style="margin-top:6px"><button type="button" class="rc-mask-btn" data-rc-reveal="${esc(pairKey)}">👁 看着中文试着默说英文 · 点此揭晓本句满分表达</button></div>`}
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div class="button-row" style="margin-top:14px">
+                      <button type="button" class="secondary small" data-rc-open-sum="${idx}">✍️ 去摘要工作台独立默写自测 →</button>
+                      <button type="button" class="quiet" data-rc-copy-sum="${esc(t.id)}">复制本篇满分英文范文（${wordCount(t.modelSummary)} 词）</button>
+                    </div>
+
+                    <details class="rc-more">
+                      <summary>展开本文重点学术词汇（${t.vocab?.length || 0} 词）</summary>
+                      <div class="rc-more-body">${renderVocabList(t.vocab)}</div>
+                    </details>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function buildReciteBodyHTML() {
+        const showOverview = tab === 'all' && !navState.reciteQuery.trim() && filter === 'all' && overview.length;
+        const overviewHTML = showOverview ? `
+          <section class="rc-overview-grid" aria-label="考前高效背诵总策略">
+            ${overview.map(c => `
+              <article class="rc-overview-card">
+                <span class="sp-pill accent">${esc(c.badge)}</span>
+                <h3>${esc(c.title)}</h3>
+                <p>${esc(c.body)}</p>
+              </article>
+            `).join('')}
+          </section>
+        ` : '';
+
+        const sections = [];
+        if (tab === 'all' || tab === 'part1') sections.push(renderCodeSection(P1, 'p1', 'part1'));
+        if (tab === 'all' || tab === 'part2') sections.push(renderCodeSection(P2, 'p2', 'part2'));
+        if (tab === 'all' || tab === 'part3') sections.push(renderPart3Section());
+        if (tab === 'all' || tab === 'part4') sections.push(renderPart4Section());
+        if (tab === 'all' || tab === 'part5a') sections.push(renderPart5ASection());
+        if (tab === 'all' || tab === 'part5b') sections.push(renderPart5BSection());
+
+        const joined = sections.filter(Boolean).join('');
+        if (!joined) {
+          return overviewHTML + `
+            <div class="sp-card" style="text-align:center">
+              <h3>当前筛选下没有匹配的背诵条目</h3>
+              <p class="hint">可以清空搜索词或切换回“全部”查看完整背诵清单。</p>
+              <div class="button-row" style="justify-content:center">
+                <button type="button" class="primary" id="rc-clear-filter">重置筛选与搜索</button>
+              </div>
+            </div>
+          `;
+        }
+        return overviewHTML + joined;
+      }
+
+      function bindBodyEvents() {
+        const body = host.querySelector('#rc-body');
+        if (!body) return;
+
+        body.querySelectorAll('[data-rc-reveal]').forEach(btn => {
+          btn.onclick = () => {
+            revealedSet.add(btn.dataset.rcReveal);
+            refreshBody();
+          };
+        });
+
+        body.querySelectorAll('[data-rc-mem]').forEach(btn => {
+          btn.onclick = () => {
+            const key = 'learn:recite:' + btn.dataset.rcMem;
+            const nextVal = !S.tasks[key];
+            if (nextVal) {
+              S.tasks[key] = true;
+              reward?.();
+            } else {
+              delete S.tasks[key];
+            }
+            save(true);
+            refreshBody();
+          };
+        });
+
+        body.querySelectorAll('[data-rc-drill]').forEach(btn => {
+          btn.onclick = () => {
+            saveUI({ view: btn.dataset.rcDrill }, true);
+            draw();
+            window.scrollTo(0, 0);
+          };
+        });
+
+        body.querySelectorAll('[data-rc-open-sum]').forEach(btn => {
+          btn.onclick = () => {
+            saveUI({ view: 'part5b', i5b: Number(btn.dataset.rcOpenSum) || 0 }, true);
+            draw();
+            window.scrollTo(0, 0);
+          };
+        });
+
+        body.querySelectorAll('[data-rc-copy-sum]').forEach(btn => {
+          btn.onclick = async () => {
+            const task = P5.summaryTasks.find(x => x.id === btn.dataset.rcCopySum);
+            if (!task) return;
+            try {
+              await navigator.clipboard.writeText(task.modelSummary);
+              toast?.('已复制满分参考范文');
+            } catch {
+              toast?.('当前浏览器不支持自动复制，请长按或选中文本复制');
+            }
+          };
+        });
+
+        const copyTpl = body.querySelector('#rc-copy-template');
+        if (copyTpl) {
+          copyTpl.onclick = async () => {
+            const lines = (guides.part5b?.templates || []).map(t => t.en).join(' ');
+            try {
+              await navigator.clipboard.writeText(lines);
+              toast?.('已复制五句万能摘要英文骨架');
+            } catch {
+              toast?.('当前浏览器不支持自动复制，请手动选中文本复制');
+            }
+          };
+        }
+
+        const clearBtn = body.querySelector('#rc-clear-filter');
+        if (clearBtn) {
+          clearBtn.onclick = () => {
+            saveUI({ reciteFilter: 'all', reciteQuery: '' }, true);
+            draw();
+          };
+        }
+      }
+
+      function refreshBody() {
+        const body = host.querySelector('#rc-body');
+        if (body) {
+          body.innerHTML = buildReciteBodyHTML();
+          bindBodyEvents();
+        }
+        const curStats = summaryStats(S, sprint);
+        const statEl = host.querySelector('#rc-stat-pill');
+        if (statEl) statEl.textContent = `已背熟 ${curStats.reciteDone} / ${curStats.total}`;
+        const resetMaskBtn = host.querySelector('#rc-reset-masks');
+        if (resetMaskBtn) resetMaskBtn.hidden = mode === 'full' || revealedSet.size === 0;
+      }
+
+      host.innerHTML = `
+        <div class="sp-wrap">
+          <div class="sp-topbar">
+            <button class="sp-back" id="sp-back-hub">← 返回考纲冲刺总览</button>
+            <div class="sp-topbar-right">
+              <span class="sp-pill accent">📖 中文背诵速记手册</span>
+              <span class="sp-pill good" id="rc-stat-pill">已背熟 ${st.reciteDone} / ${st.total}</span>
+              ${tab !== 'all' ? `<button type="button" class="secondary small" id="rc-top-drill">✍️ 去刷本章真题 →</button>` : ''}
+              <button type="button" class="secondary small" id="sp-recite-print">🖨 打印 / 存 PDF</button>
+            </div>
+          </div>
+
+          <div class="rc-toolbar-card" aria-label="背诵题型与遮罩控制">
+            <div class="rc-tabs" role="tablist" aria-label="选择题型背诵">
+              ${tabs.map(t => `<button type="button" class="rc-tab ${tab === t.id ? 'active' : ''}" data-rc-tab="${t.id}">${esc(t.label)}</button>`).join('')}
+            </div>
+            <div class="rc-controls">
+              <div class="rc-seg" role="group" aria-label="背诵展示模式">
+                <button type="button" class="${mode === 'full' ? 'active' : ''}" data-rc-mode="full">直接背诵（中文+答案+口诀）</button>
+                <button type="button" class="${mode === 'mask-ans' ? 'active' : ''}" data-rc-mode="mask-ans">看中文默背答案</button>
+                <button type="button" class="${mode === 'mask-en' ? 'active' : ''}" data-rc-mode="mask-en">看中文想英文题眼</button>
+              </div>
+              <div class="rc-seg" role="group" aria-label="题目范围筛选">
+                <button type="button" class="${filter === 'all' ? 'active' : ''}" data-rc-filter="all">全部</button>
+                <button type="button" class="${filter === 'todo' ? 'active' : ''}" data-rc-filter="todo">只看未背熟</button>
+                <button type="button" class="${filter === 'star' ? 'active' : ''}" data-rc-filter="star">★ 重点&amp;订正</button>
+              </div>
+              <input type="search" id="sp-recite-search" class="rc-search" placeholder="搜中文关键词、英文题眼或代码…" aria-label="搜索背诵题库" value="${esc(navState.reciteQuery || '')}">
+              <button type="button" class="quiet" id="rc-reset-masks" ${mode === 'full' || revealedSet.size === 0 ? 'hidden' : ''}>重新遮住答案</button>
+            </div>
+          </div>
+
+          <div id="rc-body">${buildReciteBodyHTML()}</div>
+        </div>
+      `;
+
+      host.querySelector('#sp-back-hub').onclick = () => { saveUI({ view: 'hub' }, true); draw(); };
+      const topDrill = host.querySelector('#rc-top-drill');
+      if (topDrill) {
+        topDrill.onclick = () => {
+          saveUI({ view: tab }, true);
+          draw();
+          window.scrollTo(0, 0);
+        };
+      }
+      host.querySelector('#sp-recite-print').onclick = () => {
+        if (navState.reciteMode !== 'full') {
+          saveUI({ reciteMode: 'full' }, false);
+          draw();
+        }
+        window.print?.();
+      };
+      host.querySelectorAll('[data-rc-tab]').forEach(b => {
+        b.onclick = () => {
+          revealedSet.clear();
+          saveUI({ reciteTab: b.dataset.rcTab }, true);
+          draw();
+        };
+      });
+      host.querySelectorAll('[data-rc-mode]').forEach(b => {
+        b.onclick = () => {
+          revealedSet.clear();
+          saveUI({ reciteMode: b.dataset.rcMode }, true);
+          draw();
+        };
+      });
+      host.querySelectorAll('[data-rc-filter]').forEach(b => {
+        b.onclick = () => {
+          saveUI({ reciteFilter: b.dataset.rcFilter }, true);
+          draw();
+        };
+      });
+      const searchInput = host.querySelector('#sp-recite-search');
+      searchInput.oninput = () => {
+        saveUI({ reciteQuery: searchInput.value }, false);
+        refreshBody();
+      };
+      const resetMasks = host.querySelector('#rc-reset-masks');
+      if (resetMasks) {
+        resetMasks.onclick = () => {
+          revealedSet.clear();
+          refreshBody();
+        };
+      }
+      bindBodyEvents();
+    }
+
     function draw() {
       switch (navState.view) {
+        case 'recite': return drawRecite();
         case 'part1': return drawCodeDrill(P1, 'p1', 'i1');
         case 'part2': return drawCodeDrill(P2, 'p2', 'i2');
         case 'part3': return drawPart3();

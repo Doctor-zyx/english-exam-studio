@@ -382,3 +382,43 @@ test('exam sprint covers Parts I-V drills, capitalization & citation checks, moc
   }finally{a.close()}
 });
 
+test('exam sprint recitation mode displays Chinese translations, answers, memory tips, active-recall masks, and pre-answer preview',async()=>{
+  const a=await app();try{
+    assert.ok(a.q('[data-open-recite]'),'home banner offers direct recitation button');
+    a.q('[data-open-recite]').click();await pause();
+    assert.equal(a.w.location.hash,'#sprint');
+    assert.match(a.q('#rc-body').textContent,/对新生而言，大学选课/);
+    assert.match(a.q('#rc-body').textContent,/三步秒背秘籍/);
+    assert.ok(a.q('.rc-mark'),'highlights English anchor keywords');
+    assert.ok(a.q('.rc-ans-badge'),'shows answer codes immediately in full mode');
+
+    // Switch to active recall: read Chinese & recall answer
+    a.q('[data-rc-tab="part2"]').click();
+    a.q('[data-rc-mode="mask-ans"]').click();
+    assert.equal(a.q('.rc-ans-bar'),null,'answers hidden in mask-ans mode');
+    assert.match(a.q('#rc-body').textContent,/骨感纤瘦的时尚模特照片/);
+    a.q('[data-rc-reveal]').click();
+    assert.ok(a.q('.rc-ans-bar'),'clicking mask reveals answer and mnemonic');
+
+    // Mark memorized & filter/search by Chinese keyword
+    a.q('[data-rc-mem="p2:p2-exam-sample"]').click();
+    assert.match(a.q('#rc-stat-pill').textContent,/已背熟 1 \//);
+    a.q('[data-rc-tab="all"]').click();
+    a.q('[data-rc-mode="full"]').click();
+    a.input('#sp-recite-search','完整的圆');
+    assert.match(a.q('#rc-body').textContent,/老师红笔订正必背/);
+    assert.match(a.q('#rc-body').textContent,/TS/);
+
+    // Switch to drill and toggle pre-answer Chinese preview
+    a.q('#rc-clear-filter')?.click();
+    a.input('#sp-recite-search','');
+    a.q('[data-rc-drill="part1"]').click();
+    assert.equal(a.q('.sp-peek-zh'),null);
+    a.q('#sp-toggle-peek-zh').click();
+    assert.match(a.q('.sp-peek-zh').textContent,/大学选课/);
+    assert.equal(a.w.eval('validState(S)'),true,'recite state remains cloud-valid');
+    assert.deepEqual(a.failures,[]);
+  }finally{a.close()}
+});
+
+

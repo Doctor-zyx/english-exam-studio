@@ -1,0 +1,822 @@
+{
+  "overviewTips": [
+    {
+      "badge": "总纲策略 · 70分客观原题",
+      "title": "先看中文懂句意，再抓 1 个英文“题眼词”锁死代码",
+      "body": "考卷上是纯英文原句，硬啃长难句最耗时。背诵时先看卡片上的【中文大意】秒懂它在说什么，再记住高亮的【英文题眼词（Anchor）】——考场上扫到这个词，1 秒就能写出代码答案。"
+    },
+    {
+      "badge": "防坑重点 · 老师订正与大小写",
+      "title": "死磕 2 道老师红笔订正题 + Part III 句首大写铁律",
+      "body": "① 飞机上看彩虹是完整的圆（complete circle）→ 选 TS（过细）；② For example 信箱偷账单寄改址卡 → 选 SSD（具体案例）；③ Part III 过渡词凡在句号后必填首字母大写，分号后（; however, / ; therefore,）必填小写！"
+    },
+    {
+      "badge": "高分重头 · 20分排序 + 30分摘要",
+      "title": "排序记“中文故事线 + 首尾句”，摘要背“五句万能骨架 + 文末引用”",
+      "body": "Part IV 引言排序不要只死背数字（防老师微调题号），记住“中文故事先后 + 末句 Thesis 标志词”双保险稳拿 20 分；Part V-2 摘要背熟 5 句式万能模板，句末句号前必加 (\"短标题\"). 或 (作者姓).。"
+    }
+  ],
+  "partGuides": {
+    "part1": {
+      "headline": "Part I 识别主题句（BT / TG / TS / IC）· 三步秒背秘籍",
+      "formula": "缺主句谓语 → IC ｜ 大空话帽子 → TG ｜ 单一例子/数据/原理 → TS ｜ 话题适中+可展开方向 → BT",
+      "tricks": [
+        "【先背 3 句高危“伪装长句 IC”】① Stonehenge... built 3500 years ago（built 是分词定语，巨石阵没谓语 → IC）；② Hybrid automobiles more economical...（中间偷偷漏了系动词 are → IC）；③ The belief that you can find a pot of gold...（that 是同位语从句，主干 The belief 没谓语 → IC）。其余 5 句短语 IC（开车/如何选课/独立电影兴起/绿奶酪/更不用说疯牛病）一眼即识。",
+        "【再记 6 句“大空话 TG”】看到受其他语言影响（other languages）、迷信自古有（around forever）、天文史有趣（is interesting）、食品安全重要（important issue）、混动车很火没说原因（very popular）、彩虹很美（are beautiful）→ 全选 TG。",
+        "【认准 9 句“黄金主题句 BT”标志词】句中自带可展开的“控制思想”：frustrating and exciting（既沮丧又兴奋）、requires skill and alertness（需技巧与警觉）、due to several factors（若干因素）、not always obvious（不总是明显）、many superstitious beliefs（许多迷信）、in different ways（不同方式）、hard to know which foods are safe（难辨哪些安全）、because of their fuel economy（因为省油）、in positive ways（积极诠释）。",
+        "【同组对比记忆最快】教材原题是按“月亮、天文、食品安全、混动车、彩虹”5 组出的，每组内部对比看中文，5 分钟就能全部背透（特别注意老师订正：飞机看彩虹是完整圆 complete circle → TS）！"
+      ]
+    },
+    "part2": {
+      "headline": "Part II 具体支撑细节（O / F-NP / SSD）· 抓词秒杀秘籍",
+      "formula": "有好坏/难易/应该态度词 → O ｜ 有数字/年份/机构/具名案例/For example → SSD ｜ 没态度也没数字的客观断言 → F-NP",
+      "tricks": [
+        "【见这 7 个态度词无脑选 O（共 8 句）】wrong message（错误信息）、better drivers（更好）、bad habit（坏习惯）、easy（出现两次：英语容易学 + 利用邮政偷身份容易，见 easy 必选 O！）、not severe enough（惩罚不够严）、more serious than（更严重）、should do more（警方应该多做）。",
+        "【见硬核证据词无脑选 SSD（共 8 句）】25 percent（轻25%）、$7 billion（70亿）、2000...31,000 / 2003...210,000（年份+报案数）、60 percent（60%不报案）、Sue Jamison（杂货店员具名引语）、For example...mailboxes（★老师订正：具体作案例子选 SSD！）、age group 18–29（年龄段数据）、\"You cannot prevent...\"（FTC小册子原话引语）。",
+        "【成对阶梯记忆 F-NP（共 9 句）】Practice 1 几乎全是“上一句说模糊客观现象（F-NP）→ 下一句拿数字/案例证明它（SSD）”！例如：大量损失（F-NP）↔ 70亿美元（SSD）；快速增长（F-NP）↔ 3.1万涨到21万（SSD）；多数人不报案（F-NP）↔ 60%未报案（SSD）；普通人也遇害（F-NP）↔ 店员 Sue 案例（SSD）；多数是年轻人（F-NP）↔ 18–29岁最多（SSD）。"
+      ]
+    },
+    "part3": {
+      "headline": "Part III 过渡词方框选词（5选5）· 剧情口诀 & 大小写防丢分秘籍",
+      "formula": "先背每篇“中文五步剧情链”锁选词 → 再看空前标点锁大小写（句号后必大写，分号/逗号后必小写！）",
+      "tricks": [
+        "【大小写生死线（白丢分重灾区）】① 空前是句号 `. ______,` → 100% 首字母大写（如 As a result / Furthermore / For example / In addition）；② 空前是分号 `; ______,` → 100% 首字母小写（如 Passage 1 的 `; however,`、Passage 3 的 `; therefore,`）；③ 句中双逗号插入 `, ______,` 或连词不带逗号 → 100% 小写！",
+        "【标点秒锁词性】空前空后都没有逗号（如 `...consumption ______ it was toxic...` 或 `...laboratory ______ the development...`），绝不能填 however / therefore / furthermore！后接句子填 `because`，后接名词短语填 `because of`，修饰单数名词（`______ revolution` / `______ important characteristic`）填 `another / Another`。",
+        "【重点先背前 3 篇 + 黄金段】Passage 1 是 2026 样卷一字未改原题，Passage 2 是紧挨它的转基因正面姊妹段，Passage 3（海水盐度）、Passage 4（北美时间观，原书唯一自带方框题）、Passage 8（黄金两大特性）命中率极高。"
+      ]
+    },
+    "part4": {
+      "headline": "Part IV 引言段逻辑排序（4题 × 5分 = 20分）· 首尾双锁 + 中文故事链秘籍",
+      "formula": "一锁末句 Thesis（总括全文几个阶段/要素/方法）→ 二锁首句 Hook（最宽背景或最早年代）→ 三靠中文故事线与顶针词串中间",
+      "tricks": [
+        "【千万别只死背一串数字！】万一考卷微调了句子编号，只背数字会全军覆没；最稳背法是记住每段的【中文一句话故事线】+ 每句 1 个【英文钩子词】，再拿【原书题号顺序】做考场双保险核对。",
+        "【1 秒认出最后一句 Thesis（永远排最末！）】找预告下文的“数字结构词”或“总结启示词”：five stages（文化休克五阶段）、extraordinary opportunity to learn（火山岛科学价值）、difficult to make the right choices（超市难抉择）、depended on several factors（移民适应取决于若干因素）、four ingredients（握手四要素）、This story illustrates...（墨西哥工厂故事启示）、four main methods（地震四种预测法）、language, art, food, and government（原住民四大贡献）、control stress in four ways（控压四法）、certain practical problems（冰山拖运实际问题）。",
+        "【前 7 段是核心必背重中之重】教材 Chapter 4 专门练引言排序的就是 p.60–61 四段示范 + p.62–63 Practice 1 三段原题（共 7 段，其中第 1 段 Culture Shock 已出现在 2026 样卷！），把这 7 段故事线背熟，20 分基本稳拿。"
+      ]
+    },
+    "part5a": {
+      "headline": "Part V-1 改写类型判别（A / B / C / D）· 考场三步排除口诀",
+      "formula": "A = 照抄原句骨架词序（Too similar）｜ B = 篡改程度/漏要点/说反（Inaccurate）｜ C = 漏括号引用（No citation）｜ D = 最佳改写（Best）",
+      "tricks": [
+        "【第一步：先扫句末有没有括号引用 → 没括号秒选 C！】有作者有页码看 `(Clinton 16)` 或句首 `Clinton` + 句末 `(16)` / `(17)`；无作者文章看 `(\"Why We Struggle\")`。只要句末没括号，后面一个字都不用看，直接填 C！",
+        "【第二步：有括号，查语气词与事实有没有歪 → 歪了秒选 B！】高频偷换套路：`may / could`（可能）被夸大成 `will`（必死/必定生病）；`almost always`（几乎总是）被夸大成 `never`（永远不）；`months at a time`（长期驻守）变成 `visit`（去访问）；`weightlessness`（失重）错看成 `weight`（发胖）；`not to suppress`（不压制）说反成 `eliminate`（消除）。",
+        "【第三步：引用和意思都对，比对句式骨架 → 顺着原句逐词换同义词选 A，彻底重构句式选 D！】注意原书宇航员飞火星 3 组题，每组 4 小题刚好 A、B、C、D 各占一个；但考卷题干注明 `A letter may be used more than once`（字母可重复），一定要逐题用三步法验算！"
+      ]
+    },
+    "part5b": {
+      "headline": "Part V-2 科普文摘要写作（150–200词 · 30分）· 五句万能模板 + 引用防坑秘籍",
+      "formula": "5 段科普文 = 每段浓缩 1 句主干（共 5–6 句，约 165–180 词）+ 砍掉具体例子/数据/引语 + 句末句号前加括号引用",
+      "tricks": [
+        "【文末引用格式 0 容错（漏写或句号放错直接扣分！）】① 若试卷像 2025 真题一样**没给作者名，只有文章大标题**：取标题前 2–4 个核心实词加英文双引号放括号内，**句号必须在右括号外面**：`...instead of against it (\"Why We Struggle\").`；② 若给出了作者姓名（如 Randolph E. Schmid，无页码新闻）：写 `...speak only English (Schmid).`。",
+        "【防照抄铁律】连续 5 个词以上不能与原文完全一致！最简单的换壳技巧：把原文的 `We / our ancestors` 全部改成客观第三人称 `humanity / humans / individuals / people`；把主动句换成动名词作主语（`Living in... makes...`）或让步/因果复合句（`Rather than V-ing..., effective solutions must...`）。",
+        "【字数精准卡位技巧】150–200 词大约就是考卷答题纸 **11–14 行**（每行约 13–15 词）。动笔前先把全文每段划出 1 句核心意思，按下面“五句万能高分骨架”串成【单一段落】（Summary 不要分段！），写完务必数一遍词数。"
+      ],
+      "templates": [
+        {
+          "step": "第 1 句 · 开篇点主旨（约 30–35 词）",
+          "zh": "指出核心现象/困境，并点明其深层根源不仅在于表层因素，而在于核心矛盾（研究类文章则点明：某机构/学者的研究揭示了……）。",
+          "en": "The article examines why humanity struggles to [核心目标], arguing that this challenge stems not merely from [表层因素], but from a deep conflict between [矛盾A] and [矛盾B]."
+        },
+        {
+          "step": "第 2 句 · 追溯背景/机制（约 30–35 词）",
+          "zh": "概括第二段的形成原因、历史/演化背景或实验分组依据（砍掉具体百分比和年代琐碎细节）。",
+          "en": "Throughout most of human history / Specifically, [背景条件] meant that [机制结果], creating a mismatch when people face [现代环境/具体情境]."
+        },
+        {
+          "step": "第 3 句 · 展开核心冲突或分类对比（约 30–35 词）",
+          "zh": "用 prioritize A over B 或 In contrast 写出两股力量的博弈（或分类文章的前两类特征）。",
+          "en": "In particular, individuals naturally prioritize immediate [短期冲动/A面] over abstract, long-term [长远目标/B面] whose benefits lie far in the future."
+        },
+        {
+          "step": "第 4 句 · 剖析旧法局限或补充其余分类（约 30–35 词）",
+          "zh": "解释为什么传统做法行不通（或分类文章的后两类特征）。",
+          "en": "Consequently, conventional approaches relying on [传统做法1] or [传统做法2] prove ineffective, since people perceive [要求的行为] as a loss or punishment."
+        },
+        {
+          "step": "第 5 句 · 总结解决之道 + 句末规范引用（约 35–40 词）",
+          "zh": "用 Rather than A, effective solutions must B 收束全文对策，并在句末句号前附上文内括号引用！",
+          "en": "Rather than suppressing [固有本能], effective solutions must redirect them by [核心对策], thereby [最终目的] (\"标题前两三词\")."
+        }
+      ]
+    }
+  },
+  "part1": {
+    "p1-exam-sample": {
+      "anchor": "both be a frustrating and an exciting experience",
+      "cue": "★2026样卷原题：大学选课“既沮丧又兴奋”，主谓完整且下文正好分两面展开 → BT",
+      "star": true
+    },
+    "p1-prose-1": {
+      "anchor": "Driving on freeways.",
+      "cue": "只有“在高速上开车”3个词的动名词短语，没谓语动词 → IC",
+      "star": false
+    },
+    "p1-prose-2": {
+      "anchor": "How to register",
+      "cue": "“如何注册大学课程”，How to 开头标题式短语，无谓语 → IC",
+      "star": false
+    },
+    "p1-prose-3": {
+      "anchor": "The rise of indie films.",
+      "cue": "只有名词短语“独立电影的兴起”，没说兴起怎么了（缺谓语） → IC",
+      "star": false
+    },
+    "p1-prose-4": {
+      "anchor": "requires skill and alertness",
+      "cue": "高速开车“需要技巧与警觉性”，补齐了谓语 requires 和展开方向 → BT",
+      "star": false
+    },
+    "p1-prose-5": {
+      "anchor": "is due to several factors",
+      "cue": "独立电影兴起“归因于若干因素”，several factors 经典总起标志 → BT",
+      "star": false
+    },
+    "p1-prose-6": {
+      "anchor": "is not always obvious",
+      "cue": "英语词的阿拉伯起源“并不总是显而易见”，可举例展开 → BT",
+      "star": false
+    },
+    "p1-prose-7": {
+      "anchor": "so long ... salaam",
+      "cue": "只讲 so long 这一个俚语词源自阿拉伯语 salaam，单个例子太细 → TS",
+      "star": false
+    },
+    "p1-prose-8": {
+      "anchor": "influenced by other languages",
+      "cue": "“英语受其他语言影响”，范围大到能写一本书，太宽泛 → TG",
+      "star": false
+    },
+    "p1-a1a": {
+      "anchor": "lunar eclipse is an omen",
+      "cue": "【月亮组】只讲“月食是灾难预兆”这一条迷信例子，太细 → TS",
+      "star": false
+    },
+    "p1-a1b": {
+      "anchor": "around forever",
+      "cue": "【月亮组】“迷信自古就有”，连月亮都没提，大而空 → TG",
+      "star": false
+    },
+    "p1-a1c": {
+      "anchor": "many superstitious beliefs about the moon",
+      "cue": "【月亮组】“人们对月亮有许多迷信观念”，聚焦月亮+可列举 → BT",
+      "star": false
+    },
+    "p1-a1d": {
+      "anchor": "Is made of green cheese.",
+      "cue": "【月亮组】直接 Is 开头缺主语（什么是绿奶酪做的？） → IC",
+      "star": false
+    },
+    "p1-a2a": {
+      "anchor": "is interesting",
+      "cue": "【天文组】“天文学历史很有趣”，interesting 万金油空话 → TG",
+      "star": false
+    },
+    "p1-a2b": {
+      "anchor": "scratches in animal bones",
+      "cue": "【天文组】只讲冰河古人“在兽骨刻痕记新月”这一个细节 → TS",
+      "star": false
+    },
+    "p1-a2c": {
+      "anchor": "For example, Stonehenge ... built 3500 years ago",
+      "cue": "★高危陷阱：巨石阵后 built... 全是修饰语，整句没有主句谓语动词 → IC！",
+      "star": true
+    },
+    "p1-a2d": {
+      "anchor": "observed and recorded ... in different ways",
+      "cue": "【天文组】古人“以不同方式”观测记录日月天象，统领兽骨与巨石阵 → BT",
+      "star": false
+    },
+    "p1-a3a": {
+      "anchor": "hard to know which foods are safe",
+      "cue": "【食安组】“如今很难分辨哪些食物安全”，下文正好列举鱼汞/生肉细菌 → BT",
+      "star": false
+    },
+    "p1-a3b": {
+      "anchor": "high levels of mercury",
+      "cue": "【食安组】只提“大型海鱼含高浓度汞”这一条隐患细节 → TS",
+      "star": false
+    },
+    "p1-a3c": {
+      "anchor": "E. coli bacteria",
+      "cue": "【食安组】只提“未煮熟鸡肉汉堡带大肠杆菌”这一个具体例子 → TS",
+      "star": false
+    },
+    "p1-a3d": {
+      "anchor": "Not to mention mad cow disease.",
+      "cue": "【食安组】“更不用说疯牛病”，口语附带短语无主谓 → IC",
+      "star": false
+    },
+    "p1-a3e": {
+      "anchor": "is an important issue",
+      "cue": "【食安组】“食品安全是个重要问题”，大帽子无具体切入点 → TG",
+      "star": false
+    },
+    "p1-a4a": {
+      "anchor": "Hybrid automobiles more economical",
+      "cue": "★高危陷阱：主语后直接跟形容词 more economical，偷偷漏了系动词 are → IC！",
+      "star": true
+    },
+    "p1-a4b": {
+      "anchor": "are very popular",
+      "cue": "【混动车组】只说“新款混动车很受欢迎”，没说为什么受欢迎，偏宽泛 → TG",
+      "star": false
+    },
+    "p1-a4c": {
+      "anchor": "computer under the hood decides",
+      "cue": "【混动车组】钻进“引擎盖下电脑切换电机与汽油机”的技术细节 → TS",
+      "star": false
+    },
+    "p1-a4d": {
+      "anchor": "popular because of their fuel economy",
+      "cue": "【混动车组】“因省油而受欢迎”，既有主题又锁定了省油这一控制思想 → BT",
+      "star": false
+    },
+    "p1-a5a": {
+      "anchor": "Catawba Indians ... and the Tlingit",
+      "cue": "【彩虹组】只举北美两个印第安部落把彩虹当桥梁的具体例子 → TS",
+      "star": false
+    },
+    "p1-a5b": {
+      "anchor": "seen from an airplane is a complete circle",
+      "cue": "★老师红笔订正必背：飞机上看彩虹是完整的圆，单一光学事实无从展开 → TS（勿选TG！）",
+      "star": true
+    },
+    "p1-a5c": {
+      "anchor": "Many cultures interpret rainbows in positive ways",
+      "cue": "【彩虹组】“许多文化以积极方式诠释彩虹”，可统领不同民族寓意 → BT",
+      "star": false
+    },
+    "p1-a5d": {
+      "anchor": "Rainbows are beautiful.",
+      "cue": "【彩虹组】“彩虹很美丽”，3词笼统大空话 → TG",
+      "star": false
+    },
+    "p1-a5e": {
+      "anchor": "The belief that you can find a pot of gold",
+      "cue": "★高危陷阱：that 后面是修饰 belief 的从句，主干只有名词“……的信念”，缺主句谓语 → IC！",
+      "star": true
+    }
+  },
+  "part2": {
+    "p2-exam-sample": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "wrong message",
+      "cue": "★2026样卷原题：骨感模特传递“错误信息（wrong message）”，好坏对错属主观态度 → O",
+      "star": true
+    },
+    "p2-prose-1": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "unnaturally thin",
+      "cue": "“模特瘦得不自然”，客观现象但没给体重百分比证据（需下一句25%来证） → F-NP",
+      "star": false
+    },
+    "p2-prose-2": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "25 percent less",
+      "cue": "给出精确统计“比同身高普通女性轻 25%”，硬核数据直接支撑 → SSD",
+      "star": false
+    },
+    "p2-prose-3": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "better drivers",
+      "cue": "男人开车“更好（better）”，主观比较偏见词 → O",
+      "star": false
+    },
+    "p2-prose-4": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "bad habit",
+      "cue": "吸烟是“坏习惯（bad）”，带 good/bad 价值定性 → O",
+      "star": false
+    },
+    "p2-prose-5": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "easy language",
+      "cue": "英语“容易学（easy）”，难易因人而异，见 easy 秒选 → O",
+      "star": false
+    },
+    "p2-prose-6": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "live longer",
+      "cue": "“女性比男性长寿”，可验证客观事实但未给平均寿命数字 → F-NP",
+      "star": false
+    },
+    "p2-prose-7": {
+      "group": "教材示范组（p.39–40 · 模特/驾驶/吸烟/寿命）",
+      "anchor": "addictive",
+      "cue": "“香烟具成瘾性”，医学事实断言但句中未给尼古丁/成瘾率数据 → F-NP",
+      "star": false
+    },
+    "p2-prac-1": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "do a lot of damage",
+      "cue": "受害者察觉前造成“大量损失”，客观陈述但没说亏了多少钱 → F-NP",
+      "star": false
+    },
+    "p2-prac-2": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "not severe enough",
+      "cue": "对窃贼惩罚“不够严厉（not severe enough）”，个人立场评价 → O",
+      "star": false
+    },
+    "p2-prac-3": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "more than $7 billion",
+      "cue": "去年受害者总损失“超 70 亿美元”，时间 + 精确金额数据 → SSD",
+      "star": false
+    },
+    "p2-prac-4": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "more serious than any other",
+      "cue": "比其他任何盗窃都“更严重（more serious）”，主观程度价值判断 → O",
+      "star": false
+    },
+    "p2-prac-5": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "increasing at a rapid pace",
+      "cue": "【配对上句】“正快速增长”，客观趋势但缺增长数字 → F-NP",
+      "star": false
+    },
+    "p2-prac-6": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "In 2000, 31,000 ... in 2003, ... 210,000",
+      "cue": "【配对下句】FTC 数据 2000年 3.1万起 → 2003年 21万起，年份+机构+数字 → SSD",
+      "star": false
+    },
+    "p2-prac-7": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "Most people do not report",
+      "cue": "【配对上句】“大多数人不向警方报案”，模糊比例无具体百分比 → F-NP",
+      "star": false
+    },
+    "p2-prac-8": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "In 2003, 60 percent ... FTC",
+      "cue": "【配对下句】2003年 FTC 统计“60% 受害者未报案”，精确百分比 → SSD",
+      "star": false
+    },
+    "p2-prac-9": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "ordinary people, not just to the wealthy",
+      "cue": "【配对上句】“发生在普通人身上而不只是富人”，尚需具体普通人案例证明 → F-NP",
+      "star": false
+    },
+    "p2-prac-10": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "grocery clerk Sue Jamison reported",
+      "cue": "【配对下句】杂货店员 Sue Jamison 具名亲历引语（办手机卡/VISA/改驾照） → SSD",
+      "star": false
+    },
+    "p2-prac-11": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "It is easy for a thief",
+      "cue": "利用美国邮政偷身份“很容易（easy）”，见 easy 秒选主观观点 → O",
+      "star": true
+    },
+    "p2-prac-12": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "For example, thieves steal credit card statements from mailboxes",
+      "cue": "★老师红笔订正必背：For example 举出“信箱偷账单+寄改址卡”具体作案例子，具体例证归为 → SSD（勿选F-NP！）",
+      "star": true
+    },
+    "p2-prac-13": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "Most victims ... are young adults",
+      "cue": "【配对上句】“大多数受害者是年轻成年人”，没给具体年龄区间数据 → F-NP",
+      "star": false
+    },
+    "p2-prac-14": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "Federal Trade Commission ... age group 18–29",
+      "cue": "【配对下句】FTC 报告点明“18–29 岁年龄段受害者最多”，机构+数字区间 → SSD",
+      "star": false
+    },
+    "p2-prac-15": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "The police should do more",
+      "cue": "警方“应该（should）”采取更多措施，见 should 秒选个人主张 → O",
+      "star": false
+    },
+    "p2-prac-16": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "“You cannot prevent...” ... booklet “Facts for Consumers.”",
+      "cue": "带双引号直接引用 FTC 官方小册子《消费者须知》原话，权威引语（Quotation） → SSD",
+      "star": false
+    },
+    "p2-prac-17": {
+      "group": "身份盗窃专题（Practice 1 · 第 1–17 题成对阶梯）",
+      "anchor": "Most identity thieves operate in large, organized gangs",
+      "cue": "“多数窃贼以大型有组织团伙作案”，客观事实断言但未给警方统计或案例 → F-NP",
+      "star": false
+    }
+  },
+  "part3": {
+    "p3-gene-concerns": {
+      "star": true,
+      "storyChain": "杀虫玉米【(1) 也 also】伤帝王蝶 → 饲料玉米【(2) 因为 because】对人有毒意外混粉 → 【(3) 结果 As a result（句首大写）】多国禁进口 → 【(4) 此外 Furthermore（句首大写）】克隆人令人恐惧 → 胚胎没长成婴儿；【(5) 然而 however（分号后必小写！）】未来有可能。",
+      "caseRule": "2大3小：仅 (3) As a result、(4) Furthermore 在句号后大写；切记 (5) 在分号 `;` 后填小写 however！"
+    },
+    "p3-gene-benefits": {
+      "star": true,
+      "storyChain": "【(1) 由于 because of（后接名词短语）】基因剪接发展能造新生命 → 【(2) 一方面 On the one hand（呼应下段）】造福人类 → 农业上【(3) 例如 For example】培育富维A水稻防失明 → 【(4) 此外 In addition】还造出大鱼/抗冻草莓/高产奶牛 → 【(5) 的确 Indeed】农业已受益。",
+      "caseRule": "1小4大：(1) because of 句中小写（接 the development 名词短语）；(2)(3)(4)(5) 全在句号后首字母大写！"
+    },
+    "p3-ocean-salinity": {
+      "star": true,
+      "storyChain": "各海域盐度不同，【(1) 例如 For example】波罗的海仅红海1/4 → 两个原因：【(2) 首先 First of all】暖带蒸发快；【(3) 因此 therefore（分号后小写！）】盐浓度更高 → 寒冷气候带【(4) 另一方面 on the other hand（句中双逗号小写！）】蒸发慢 → 【(5) 此外 Furthermore】融雪径流稀释海水。",
+      "caseRule": "3大2小：(1) For example、(2) First of all、(5) Furthermore 句首大写；(3) 分号后 therefore 与 (4) 句中插入 on the other hand 必小写！"
+    },
+    "p3-time-obsessed": {
+      "star": true,
+      "storyChain": "北美人视时间如金钱，【(1) 事实上 In fact】直接说时间就是金钱 → 【(2) 此外 Also】很多动词既接时间又接钱 → 【(3) 例如 For example】花/省/丢时间 → 【(4) 类似地 Similarly】也能花/省/丢钱 → 【(5) 其次 Second】把时间当物品 → 第三条证据是狂热守时，【(6) 的确 Indeed】迟到会受罚甚至丢工作。",
+      "caseRule": "6空全大写！本篇 6 个空全部位于句号之后（句首），首字母全部大写：In fact → Also → For example → Similarly → Second → Indeed！"
+    },
+    "p3-bluray": {
+      "star": false,
+      "storyChain": "CD、DVD之后迎来【(1) 另一场 another（修饰单数 revolution）】革命蓝光BD → 单面DVD存4.7G，单面BD【(2) 相比之下 in contrast（双逗号插入小写）】存27G → 【(3) 此外 In addition】传输速率更高（36 vs 10兆） → 【(4) 结果 As a result】一个半小时刻25G → 【(5) 显然 Clearly】普及后将占领市场。",
+      "caseRule": "2小3大：(1) another、(2) in contrast 在句中小写；(3) In addition、(4) As a result、(5) Clearly 句首大写！"
+    },
+    "p3-machine-translation": {
+      "star": false,
+      "storyChain": "机翻很复杂：英译日【(1) 例如 for example（句中双逗号小写）】 → 计算机【(2) 首先 first（主谓之间小写）】分析英语语法结构 → 【(3) 接下来 Next】词典逐词翻译 → 【(4) 之后 After that】按日语语法重组生硬词串 → 【(5) 最后 Finally】人工双语编辑润色。",
+      "caseRule": "前2小后3大：(1) for example、(2) first 嵌在第一句内部必小写；后面三步 (3) Next → (4) After that → (5) Finally 句首全大写！"
+    },
+    "p3-managers": {
+      "star": false,
+      "storyChain": "法美管理风格迥异：法国会议【(1) 例如 for example（句中小写）】漫长不准时 → 【(2) 此外 Furthermore（句首大写）】常无定论散场 → 美国管理者【(3) 另一方面 on the other hand（句中小写）】准时且有行动计划 → 北美人爱写手册，法国人【(4) 相比之下 in contrast（句中小写）】觉得幼稚 → 【(5) 此外 In addition（句首大写）】法人爱独干而美人爱团队。",
+      "caseRule": "2大3小：凡是夹在主语后面的双逗号插入语 (1) for example、(3) on the other hand、(4) in contrast 全小写；句首 (2) Furthermore、(5) In addition 大写！"
+    },
+    "p3-gold": {
+      "star": true,
+      "storyChain": "黄金因两大特性受珍视：【(1) 首先 First of all】光泽耐腐蚀 → 【(2) 因此 Therefore】适合做珠宝硬币 → 【(3) 例如 For example】25世纪前马其顿金币至今如新 → 【(4) 另一项 Another（后接单数名词 characteristic）】特性是工业科学用途 → 【(5) 总之 In conclusion】既因美丽也因实用受珍藏。",
+      "caseRule": "5空全大写！5 个空全部在句号后开头：First of all → Therefore → For example → Another → In conclusion！"
+    }
+  },
+  "part4": {
+    "p4-culture-shock": {
+      "star": true,
+      "mnemonic": "①搬去新国很兴奋 → ②看吃听感刺激五官 → ③很快感官轰炸变过载 → ④突然愉悦变压力不适 → ⑤这就是文化休克现象 → ⑥文化休克不只是时差思乡 → ⑦末句论点：大致分五个阶段",
+      "hookTip": "首句找最宽泛美好的起点：Moving to a new country... exciting（搬去新国家很兴奋）",
+      "thesisTip": "末句找五阶段总论点：roughly five stages（大致有五个阶段）",
+      "chainTip": "senses（感官）→ this sensory bombardment（这种感官轰炸）→ discomfort（不适）→ This... culture shock → Culture shock is more than...",
+      "sentences": {
+        "3": { "anchor": "Moving to a new country ... exciting", "zh": "搬到一个新国家可能是一次令人兴奋、甚至令人振奋的经历。" },
+        "6": { "anchor": "stimulate your senses", "zh": "在陌生环境中你会觉得更有活力：看新景、吃新食、听外语、感受不同气候，前所未有地刺激着你的感官。" },
+        "1": { "anchor": "Soon, however, this sensory bombardment", "zh": "然而很快，这种“感官轰炸”就变成了感官过载（紧咬上一句 senses！）。" },
+        "4": { "anchor": "Suddenly ... delight turns into discomfort", "zh": "突然间，新体验显得充满压力而非振奋，愉悦变成了不适。" },
+        "7": { "anchor": "This is the phenomenon known as culture shock", "zh": "这就是被称为“文化休克”的现象（This 总结前文由喜转忧的过程）。" },
+        "2": { "anchor": "Culture shock is more than jet lag", "zh": "文化休克不只是时差或思乡病，它几乎影响每个进入新文化的人（顶针解释上一句句末的 culture shock）。" },
+        "5": { "anchor": "roughly five stages", "zh": "【末句 Thesis】尽管体验不尽相同，但许多专家认为文化休克大致分为五个阶段。" }
+      }
+    },
+    "p4-surtsey": {
+      "star": true,
+      "mnemonic": "①1963年渔船见海平线冒烟 → ②以为别船起火去查看 → ③靠近发现不是船火而是海底火山 → ④第二天火山灰喷上千尺高空 → ⑤渔民目睹了罕见的岛屿诞生 → ⑥持续喷发四年造出1平方英里新岛 → ⑦末句论点：Surtsey岛为科学家研究生命扎根提供良机",
+      "hookTip": "首句锁定最早具体日期与人物出场：On November 14, 1963... noticed smoke（1963年11月14日看见浓烟）",
+      "thesisTip": "末句锁定岛名与科学意义：The birth of Surtsey... offered scientists an extraordinary opportunity...",
+      "chainTip": "noticed smoke（见烟）→ Thinking another boat was on fire（以为船着火）→ got closer... not from a boat on fire（靠近发现不是船火）→ The next day（第二天喷发）→ violent birth of an island → four years... creating an island",
+      "sentences": {
+        "3": { "anchor": "On November 14, 1963 ... noticed smoke", "zh": "1963年11月14日，冰岛南海岸外一艘渔船的船员发现海平线上冒烟。" },
+        "5": { "anchor": "Thinking that another fishing boat was on fire", "zh": "他们以为是另一艘渔船起火了，便驶过去查看。" },
+        "1": { "anchor": "When they got closer ... not from a boat on fire", "zh": "靠近时才发现，烟不是来自起火的船，而是来自即将喷发的海底火山。" },
+        "7": { "anchor": "The next day, ash, cinders, and pumice", "zh": "第二天，火山灰、煤渣和浮石被喷射到 1000 英尺高空。" },
+        "6": { "anchor": "witnessed a rare event—the violent birth of an island", "zh": "渔民们目睹了一场罕见事件——一座岛屿的剧烈诞生。" },
+        "4": { "anchor": "continued to erupt for about four years", "zh": "火山持续喷发了约四年，最终形成面积约 1 平方英里、高 560 英尺的岛屿。" },
+        "2": { "anchor": "The birth of Surtsey ... offered scientists", "zh": "【末句 Thesis】这座名为叙尔特塞（Surtsey）的岛屿的诞生，为科学家研究生命如何在贫瘠陆地扎根提供了绝佳机会。" }
+      }
+    },
+    "p4-dark-chocolate": {
+      "star": true,
+      "mnemonic": "①高血压吃松露糖？心脏病买夹心糖？ → ②这简直是多年最好消息！ → ③两家权威期刊说黑巧有益健康 → ④解释原因：黑巧含类黄酮降胆固醇防心脏病 → ⑤反问下一个健康食品难道是冰淇淋曲奇？ → ⑥末句论点：食物新闻相互矛盾，超市里难以抉择",
+      "hookTip": "首句锁定俏皮广告式双设问：Got high blood pressure? Try a truffle.",
+      "thesisTip": "末句锁定全文主旨矛盾：so many conflicting news stories... difficult to make the right choices",
+      "chainTip": "Try a truffle（吃巧克力）→ best news in years!（真是好消息）→ journals say dark chocolate is good（期刊点明是什么好消息）→ contains flavenoids（解释为什么好）→ What is the next... Ice cream?（调侃反问）",
+      "sentences": {
+        "3": { "anchor": "Got high blood pressure? Try a truffle.", "zh": "有高血压？试试松露巧克力吧。担心心脏病？买颗夹心糖果吧。" },
+        "5": { "anchor": "It’s the best news in years!", "zh": "这简直是多年来最好的消息！" },
+        "6": { "anchor": "two prestigious scientific journals say dark chocolate", "zh": "两家权威科学期刊的研究称，黑巧克力有益健康。" },
+        "1": { "anchor": "reduce the risk of heart disease ... flavenoids", "zh": "常吃一小块黑巧克力似乎能降低心脏病风险，因为黑巧（而非牛奶/白巧）富含降胆固醇的类黄酮。" },
+        "4": { "anchor": "What is the next health food ... Ice cream?", "zh": "下一个“健康食品”会是什么？冰淇淋？还是糖曲奇？" },
+        "2": { "anchor": "so many conflicting news stories ... supermarket", "zh": "【末句 Thesis】关于哪些食物有益健康的新闻众说纷纭、相互矛盾，让人在超市里很难做出正确选择。" }
+      }
+    },
+    "p4-immigrants": {
+      "star": true,
+      "mnemonic": "【送分纯年代链】①1620清教徒求宗教自由 → ②17-18世纪非洲黑奴去南方种植园 → ③19世纪初欧洲移民逃离贫困 → ④19世纪后期华人劳工修铁路 → ⑤20世纪亚欧拉美难民抵达 → ⑥总结：美国迎来世界各地不同原因的移民 → ⑦末句论点：适应新家园的能力取决于若干因素",
+      "hookTip": "首句找最早年份 1620：The Pilgrims who arrived in Massachusetts in 1620...",
+      "thesisTip": "末句找决定适应能力的因素：Their ability to adjust... has depended on several factors.",
+      "chainTip": "严格按时间升序：1620 → 17th and 18th centuries → early 19th century → Later in the 19th century → 20th century → Indeed 总结 → Their ability...",
+      "sentences": {
+        "3": { "anchor": "in 1620 ... Pilgrims", "zh": "1620 年抵达马萨诸塞州的清教徒是为了追寻宗教自由。" },
+        "6": { "anchor": "seventeenth and eighteenth centuries ... African", "zh": "17 至 18 世纪，大批非洲男女被作为奴隶贩卖到南方大种植园劳作。" },
+        "4": { "anchor": "early nineteenth century ... Europe", "zh": "19 世纪初，北欧与南欧移民为逃离家乡贫困经济状况而到来。" },
+        "1": { "anchor": "Later in the nineteenth century ... China", "zh": "19 世纪后期，首批中国移民作为契约劳工前来修建连接东西部的铁路。" },
+        "7": { "anchor": "twentieth century ... refugees", "zh": "20 世纪，来自亚洲、东欧和拉丁美洲的政治与经济难民陆续抵达。" },
+        "5": { "anchor": "Indeed, the United States has seen immigrants", "zh": "的确，美国见证了来自世界各地、出于各种不同原因而来的移民。" },
+        "2": { "anchor": "Their ability to adjust ... several factors", "zh": "【末句 Thesis】他们适应新家园生活的能力取决于若干因素。" }
+      }
+    },
+    "p4-handshake": {
+      "star": true,
+      "mnemonic": "①各国初次见面问候方式不同 → ②有的文化鞠躬、有的握手 → ③在英语国家握手是习俗 → ④如何握手传递性格重要信息 → ⑤握得好显坚强诚实，握不好显软弱虚伪 → ⑥末句论点：得体握手有四个要素",
+      "hookTip": "首句找最宽泛的全球跨文化问候：The way people greet each other... varies from culture to culture.",
+      "thesisTip": "末句找四个要素总论点：A proper handshake has four ingredients...",
+      "chainTip": "漏斗逐层缩窄：varies from culture to culture（各国不同）→ bow / shake hands（鞠躬或握手）→ English-speaking... shaking hands（英语国握手）→ How one shakes hands... character（传递性格）→ If done properly...（好坏对比）→ four ingredients",
+      "sentences": {
+        "5": { "anchor": "greet each other ... varies from culture to culture", "zh": "人们初次见面时彼此问候的方式因文化而异。" },
+        "2": { "anchor": "In some cultures, people bow ... shake hands", "zh": "在一些文化中人们鞠躬，而在另一些文化中人们握手。" },
+        "3": { "anchor": "In English-speaking countries, shaking hands", "zh": "在英语国家，握手是通行习俗。" },
+        "6": { "anchor": "How one shakes hands ... character", "zh": "一个人如何握手，会传递出关于其性格的重要信息。" },
+        "1": { "anchor": "If done properly ... strength and honesty", "zh": "如果握得得体，会给人坚强诚实的印象；若不得体，则显得软弱虚伪。" },
+        "4": { "anchor": "four ingredients: pressure, pumps, eye contact, and verbal message", "zh": "【末句 Thesis】一次得体的握手包含四个要素：力度、摇动次数、眼神接触与口头问候。" }
+      }
+    },
+    "p4-mrx-mexico": {
+      "star": true,
+      "mnemonic": "①X先生从英国去墨西哥管牛奶厂 → ②八个月苦劝守时和细节 → ③工人嘴上说好却毫无改变 → ④某天新杀菌设备运抵安装 → ⑤为庆祝这事决定办工厂派对 → ⑥员工包揽筹备并给新设备挂花环 → ⑦派对大获成功人人都开心 → ⑧派对上主管夸他是好人并保证大家尽力 → ⑨结果果然再也不用盯考勤质检 → ⑩末句论点：故事说明跨文化经商必须懂当地文化",
+      "hookTip": "首句找故事主人公出场背景：Mr. X went to Mexico from England to manage...",
+      "thesisTip": "末句找故事寓意总结：This story illustrates the need to understand...",
+      "chainTip": "manage plant（去管厂）→ For eight months（管了八个月）→ The response was always... nothing changed（没效果）→ Then one day... new unit arrived（新设备到）→ celebrate the occasion... party（办派对）→ planning... garlands（筹备挂花环）→ party was a great success（派对成功）→ During the party（派对上谈话）→ And so it was（结果兑现）",
+      "sentences": {
+        "2": { "anchor": "Mr. X went to Mexico from England", "zh": "X 先生从英国前往墨西哥管理一家牛奶巴氏杀菌工厂。" },
+        "9": { "anchor": "For eight months, he tried every way", "zh": "整整八个月里，他想尽办法让工人明白守时和检查工作细节的重要性。" },
+        "10": { "anchor": "The response was always, “Yes, yes...”", "zh": "工人的回答总是“好的好的，我们会尽力”，但什么也没有改变。" },
+        "3": { "anchor": "Then one day an impressive new pasteurization unit arrived", "zh": "直到有一天，一台令人印象深刻的新杀菌设备运抵并安装完毕。" },
+        "1": { "anchor": "To celebrate the occasion ... throw a big party", "zh": "为了庆祝这一盛事（指新设备到位），X 先生决定在工厂办一场大派对。" },
+        "4": { "anchor": "employees did most of the planning ... garlands", "zh": "员工们承担了大部分筹备工作，还给新设备挂上了花环。" },
+        "8": { "anchor": "The party was a great success", "zh": "派对非常成功，每个人都玩得很开心。" },
+        "5": { "anchor": "During the party one of Mr. X’s supervisors", "zh": "派对期间，一位主管私下对他说：“现在我们看出你是个好人（buena gente），今后大家一定会真心为你尽力。”" },
+        "6": { "anchor": "And so it was—neither punctuality nor quality checks", "zh": "结果果然如此——再也不需要额外督促守时和质量检查了。" },
+        "7": { "anchor": "This story illustrates ... doing business in a different culture", "zh": "【末句 Thesis】这个故事说明：在不同文化中经商，必须真正理解当地文化。" }
+      }
+    },
+    "p4-earthquakes": {
+      "star": true,
+      "mnemonic": "①1976中国唐山地震25万人遇难 → ②1990和2003伊朗两次强震超8万人丧生 → ③全球平均每年地震致死1万且损失数百万 → ④科学家一直试图预测但迄今收效甚微 → ⑤末句论点：目前正在研究四种主要预测方法",
+      "hookTip": "首句找最早的惨重震例年份 1976：In 1976, an earthquake in Tangshan, China...",
+      "thesisTip": "末句找正在研究的四种方法：Currently under study are four main methods...",
+      "chainTip": "1976 Tangshan（最早单次震例）→ 1990 and 2003 Iran（较近年份震例）→ In an average year... worldwide（由具体国家推及全球年均）→ Scientists keep trying to predict... without much success（引出预测难）→ Currently under study are four main methods",
+      "sentences": {
+        "2": { "anchor": "In 1976, an earthquake in Tangshan", "zh": "1976 年，中国唐山大地震夺去了超过 25 万人的生命。" },
+        "4": { "anchor": "Iran ... in 1990 and 2003", "zh": "伊朗在 1990 年和 2003 年的两场大地震中也有超过 8 万人遇难。" },
+        "3": { "anchor": "In an average year, earthquakes kill 10,000 people worldwide", "zh": "平均每年，全球地震造成 1 万人死亡及数百万美元财产损失。" },
+        "5": { "anchor": "Scientists keep trying ... without much success", "zh": "科学家一直在努力寻找预测地震的方法——但迄今成效甚微。" },
+        "1": { "anchor": "Currently under study are four main methods", "zh": "【末句 Thesis】目前正在研究的有四种主要方法，用来预测下一次大地震的时间与地点。" }
+      }
+    },
+    "p4-native-american": {
+      "star": false,
+      "mnemonic": "①首批欧洲人到北美遇到原住民新文化 → ②原住民与欧洲人对彼此奇特习俗同样好奇 → ③多文化接触必然产生文化交流 → ④双方互相吸收采纳对方做法 → ⑤末句论点：因此原住民在语言、艺术、食物、政府四方面对美国文化做出宝贵贡献",
+      "hookTip": "首句找历史起点：When the first Europeans came to the North American continent...",
+      "thesisTip": "末句找四大领域贡献：As a result... language, art, food, and government.",
+      "chainTip": "first Europeans came（初遇）→ curious about... as Europeans were curious（彼此好奇）→ cultural exchange（产生文化交流）→ adopted... and Europeans adopted（具体解释双向吸收）→ As a result...",
+      "sentences": {
+        "3": { "anchor": "When the first Europeans came", "zh": "当首批欧洲人来到北美大陆时，他们遇到了北美原住民截然不同的文化。" },
+        "5": { "anchor": "curious about the strange European manners", "zh": "文化高度发达的原住民，当时对奇特欧洲习俗的好奇一定不亚于欧洲人对他们的好奇。" },
+        "1": { "anchor": "there was a cultural exchange", "zh": "正如两种以上文化接触时总会发生的那样，双方产生了文化交流。" },
+        "4": { "anchor": "adopted some of the Europeans’ ways", "zh": "原住民采纳了欧洲人的一些做法，欧洲人也采纳了他们的一些做法。" },
+        "2": { "anchor": "As a result ... language, art, food, and government", "zh": "【末句 Thesis】结果，美洲原住民在语言、艺术、食物和政府制度等领域对现代美国文化做出了宝贵贡献。" }
+      }
+    },
+    "p4-controlling-stress": {
+      "star": false,
+      "mnemonic": "①现代成年人繁忙日程造就严重健康问题 → ②点名压力影响高管到主妇学生所有人 → ③它能引发头痛胃溃疡酗酒等躯体病 → ④转折：压力像感冒虽不能根治但可控制 → ⑤末句论点：人可通过四种方法学会控制压力",
+      "hookTip": "首句找未点破“压力”二字的大背景：The busy schedules... created a growing health problem...",
+      "thesisTip": "末句找四种控压方法：A person can learn to control stress in four ways.",
+      "chainTip": "growing health problem（某健康问题）→ Stress affects almost everyone（点名是 Stress）→ It can cause... physical disorders（It 指压力危害）→ cannot be cured; however, it can be controlled → control stress in four ways（顶针 controlled → control）",
+      "sentences": {
+        "3": { "anchor": "The busy schedules ... growing health problem", "zh": "大多数成年人每天面对的繁忙日程，在现代世界造就了一个日益严重的健康问题。" },
+        "5": { "anchor": "Stress affects almost everyone", "zh": "压力几乎影响着每一个人——从高压企业高管到忙碌的主妇或学生。" },
+        "1": { "anchor": "It can cause a variety of physical disorders", "zh": "它（指代压力）会引发从头痛、胃溃疡甚至酗酒在内的多种躯体疾病。" },
+        "4": { "anchor": "cannot be cured; however, it can be controlled", "zh": "压力就像普通感冒，无法彻底治愈；然而，它是可以被控制的。" },
+        "2": { "anchor": "control stress in four ways", "zh": "【末句 Thesis】一个人可以通过四种方法学会控制压力。" }
+      }
+    },
+    "p4-icebergs": {
+      "star": false,
+      "mnemonic": "①少雨干旱国科学家不断找水 → ②方法一是建海水淡化厂除盐 → ③另一方法是拖运冰山 → ④按此方法把南极冰山包起来用拖船拉走 → ⑤末句论点：虽然该计划有潜力，但仍有实际问题待解决",
+      "hookTip": "首句找缺水大背景：In countries where rainfall is very sparse, scientists must seek ways...",
+      "thesisTip": "末句找转折评价总论点：While this plan may have some potential, there are certain practical problems...",
+      "chainTip": "seek ways to increase water（找方法）→ One method... desalination（方法一）→ Another method... towing of icebergs（方法二）→ According to this method... Antarctica（详解拖冰山）→ While this plan...",
+      "sentences": {
+        "2": { "anchor": "where rainfall is very sparse ... seek ways", "zh": "在降雨极为稀少的国家，科学家必须不断寻找增加淡水供应的方法。" },
+        "4": { "anchor": "One method ... desalination plants", "zh": "正在考虑的方法之一是利用海水淡化厂去除海水盐分。" },
+        "5": { "anchor": "Another method ... towing of icebergs", "zh": "正在考虑的另一种方法是拖运冰山。" },
+        "1": { "anchor": "According to this method, large icebergs from Antarctica", "zh": "按照这一方法，南极大型冰山会被布或塑料包裹，用粗绳绑在大马力拖船上拖往缺水国。" },
+        "3": { "anchor": "While this plan may have some potential ... practical problems", "zh": "【末句 Thesis】虽然这项计划具有一定潜力，但仍有一些必须解决的实际问题。" }
+      }
+    }
+  },
+  "part5a": {
+    "p5-mars-1-1": {
+      "anchor": "lengthy space station duty may lead to ... (Clinton 16)",
+      "cue": "【火星组1】有 (Clinton 16) + 句式重组为名词短语 lengthy duty + 保留 may 严谨语气 → D（最佳改写）",
+      "star": true
+    },
+    "p5-mars-1-2": {
+      "anchor": "...mental problems.（句末无括号！）",
+      "cue": "【火星组1】句末光秃秃没有 (Clinton 16) 作者与页码括号 → 秒选 C（缺文内引用）",
+      "star": false
+    },
+    "p5-mars-1-3": {
+      "anchor": "living in a space station orbiting Earth for a long time can cause...",
+      "cue": "【火星组1】有引用，但词序骨架与原句 Living aboard a space station in orbit... 完全照搬换同义词 → A（过于相似）",
+      "star": false
+    },
+    "p5-mars-1-4": {
+      "anchor": "will become physically sick ... if they visit",
+      "cue": "【火星组1】把“长期驻守”歪曲成“只要去访问 visit”，且把可能夸大成 will 必定生病 → B（信息失真）",
+      "star": false
+    },
+    "p5-mars-2-1": {
+      "anchor": "...get them back to Earth.（句末缺页码括号！）",
+      "cue": "【火星组2】句首虽提了作者名，但句末漏掉了页码括号 (16) → 秒选 C（缺文内引用）",
+      "star": false
+    },
+    "p5-mars-2-2": {
+      "anchor": "If the crew does not include a doctor, the delay ... could mean death (16).",
+      "cue": "【火星组2】句首作者 + 句末 (16) + 用 If 条件句漂亮浓缩原句且保留 could 语气 → D（最佳改写）",
+      "star": true
+    },
+    "p5-mars-2-3": {
+      "anchor": "astronauts who get appendicitis ... will die (16)",
+      "cue": "【火星组2】把原文 could be fatal（可能致命）绝对化夸大为 will die（必死无疑），且漏了溃疡 → B（信息失真）",
+      "star": false
+    },
+    "p5-mars-2-4": {
+      "anchor": "one big problem is keeping... take days or weeks... could be deadly...",
+      "cue": "【火星组2】有 (16)，但三句话顺着原文句型逐句机械换同义词，结构未重组 → A（过于相似）",
+      "star": false
+    },
+    "p5-mars-3-1": {
+      "anchor": "Another problem is... In weightless space... Astronauts have to exercise...",
+      "cue": "【火星组3】三句话骨架词序与原文几乎一模一样照搬 → A（过于相似）",
+      "star": false
+    },
+    "p5-mars-3-2": {
+      "anchor": "weight can be a problem ... keep from gaining weight",
+      "cue": "【火星组3】把 weightlessness（失重）离谱看成 weight（体重发胖）+ 编造额外补钙 → B（信息失真）",
+      "star": false
+    },
+    "p5-mars-3-3": {
+      "anchor": "...keep their bones strong.（句末缺页码 (17)！）",
+      "cue": "【火星组3】改写很通顺，但句末漏了页码括号 (17) → 秒选 C（缺文内引用）",
+      "star": false
+    },
+    "p5-mars-3-4": {
+      "anchor": "Because weightlessness causes ... keep their bones strong (17).",
+      "cue": "【火星组3】有作者 + 句末 (17) + 用 Because 因果句流畅合并原句，信息分毫不差 → D（最佳改写）",
+      "star": true
+    },
+    "p5-sus-1": {
+      "anchor": "...innate human drives.（句末无括号！）",
+      "cue": "★25真题仿真：句式完美，但句末漏了无作者短标题引用 (\"Why We Struggle\") → 秒选 C",
+      "star": true
+    },
+    "p5-sus-2": {
+      "anchor": "Therefore, humans have received a mind built for ... but today we reside in...",
+      "cue": "★25真题仿真：与原句 Consequently, we have inherited a brain designed for... 骨架100%照搬换词 → A",
+      "star": true
+    },
+    "p5-sus-3": {
+      "anchor": "people never choose long-term planetary survival",
+      "cue": "★25真题仿真：把原文 almost always wins（几乎总是）夸大成绝对词 never choose（永远不选） → B",
+      "star": true
+    },
+    "p5-sus-4": {
+      "anchor": "Conventional advocates ... frequently assume ... (\"Why We Struggle\").",
+      "cue": "★25真题仿真：句式彻底重组 + 保留 often/frequently 频率与双要素 + 无作者双引号引用规范 → D",
+      "star": true
+    },
+    "p5-sus-5": {
+      "anchor": "overcome and eliminate its evolutionary desire",
+      "cue": "★25真题仿真（演示字母重复）：原文说不能压制要引导（redirect），改写说反成消除（eliminate） → B",
+      "star": true
+    }
+  },
+  "part5b": {
+    "sum-2025-sustainability": {
+      "star": true,
+      "structureFormula": "①主旨矛盾（地球生存 vs 人类演化生物本能）→ ②匮乏演化史（99%饥饿史偏爱即时高耗能）→ ③失配困境（饥饿大脑遇上工业丰裕难自愿节制）→ ④双博弈冲突（即时炫富地位压倒数十年后的抽象环保）→ ⑤旧法失效（教育与道德内疚等于惩罚降地位）→ ⑥解决之道+引用（高性能电动车赋予环保高地位 + (\"Why We Struggle\").）",
+      "sentencePairs": [
+        {
+          "role": "第 1 句 · 点明主旨矛盾",
+          "zh": "人类持续未能实现稳定人口与减少消费的全球可持续目标，不仅源于技术或政治意愿不足，更因为地球生存需求与进化形成的人类生物本能相冲突。",
+          "en": "Humanity continues to fall short of global sustainability goals—stabilizing population and reducing consumption—not merely from insufficient technology or political will, but because planetary survival conflicts with evolved human biology."
+        },
+        {
+          "role": "第 2 句 · 追溯进化成因",
+          "zh": "在人类绝大部分历史中，严重的资源匮乏使自然选择偏爱那些立刻消耗能量与资源的个体。",
+          "en": "Throughout nearly all of human history, severe resource scarcity meant that natural selection favored individuals who consumed energy and resources immediately."
+        },
+        {
+          "role": "第 3 句 · 点破古今失配",
+          "zh": "带着适应匮乏的大脑生活在现代工业丰裕社会，使自愿节制消费与数百万年的进化编码背道而驰。",
+          "en": "Living in modern industrial abundance with brains adapted for scarcity makes voluntary restraint clash with millions of years of evolutionary programming."
+        },
+        {
+          "role": "第 4 句 · 对比两种博弈",
+          "zh": "具体而言，人类将追求社会地位与外显财富的即时情感竞争，置于数十年后才能见效的抽象长期环保牺牲之上。",
+          "en": "Specifically, humans prioritize immediate, emotional competition for social status and visible wealth over abstract, long-term sacrifices whose environmental benefits lie decades away."
+        },
+        {
+          "role": "第 5 句 · 剖析传统环保为何失效",
+          "zh": "因此，依赖科学教育、道德施压或内疚感的传统环保策略收效甚微，因为人们会将减少消费体验为一种惩罚与社会地位下降。",
+          "en": "Consequently, conventional environmental approaches relying on scientific education, moral pressure, or guilt prove ineffective, since people experience reduced consumption as a punishment and a loss of social standing."
+        },
+        {
+          "role": "第 6 句 · 对策收尾 + 无作者文末引用",
+          "zh": "与其压制天生的消费与威望欲望，有效对策必须加以引导——通过设计高性能电动车等赋予高社会地位的可持续产品，顺应而非对抗人性（\"Why We Struggle\"）。",
+          "en": "Rather than suppressing innate desires for consumption and prestige, effective solutions must redirect them by designing sustainable products—such as high-performance electric vehicles—that confer high social status, thereby working with human nature instead of against it (\"Why We Struggle\")."
+        }
+      ]
+    },
+    "sum-600w-movies": {
+      "star": true,
+      "structureFormula": "①研究背景与主旨（Odeon影院与心理学家Dawson指出选座反映性格）→ ②分类依据（观众倾向心理舒适区，分四类人群）→ ③中间派（自信果断善交际）→ ④前排派（大胆外向追刺激）→ ⑤后排与过道派（后排谨慎观察保距离；过道重自由独立但体谅他人）→ ⑥总结+引用（日常选座折射社交与刺激管理方式 + (\"At the Movies\").）",
+      "sentencePairs": [
+        {
+          "role": "第 1 句 · 点明研究主旨",
+          "zh": "英国 Odeon 连锁影院委托心理学家 Donna Dawson 开展的一项研究表明，观影者的座位偏好揭示了他们截然不同的性格特征。",
+          "en": "A study commissioned by the British cinema chain Odeon and conducted by psychologist Donna Dawson suggests that moviegoers’ seating preferences reveal distinct aspects of their personalities."
+        },
+        {
+          "role": "第 2 句 · 过渡引出四类人群",
+          "zh": "观众并非纯靠偶然选座，而是倾向于符合自身心理舒适区的位置，据此 Dawson 将观众划分为四类主要性格。",
+          "en": "Rather than choosing seats purely by chance, audiences gravitate toward locations that match their psychological comfort zones, allowing Dawson to classify viewers into four main personality types."
+        },
+        {
+          "role": "第 3 句 · 第一类：正中间型",
+          "zh": "首先，坐在影厅正中的人往往自信、果断且善于交际，能自如地适应他人。",
+          "en": "First, people who sit in the middle of the theater tend to be confident, decisive, and sociable individuals who adapt comfortably to others."
+        },
+        {
+          "role": "第 4 句 · 第二类：前排型",
+          "zh": "其次，前排观众是大胆外向的追刺激者，渴望完全沉浸于银幕画面之中。",
+          "en": "Second, front-row viewers are bold, outgoing thrill-seekers eager to immerse themselves fully in the action on screen."
+        },
+        {
+          "role": "第 5 句 · 第三类：后排型",
+          "zh": "相比之下，选择后排的人是谨慎内敛的观察者，偏好保持情感距离并在投入前纵览全局。",
+          "en": "In contrast, those selecting the back row are cautious, reserved observers who prefer emotional distance and a broad view of their surroundings before engaging."
+        },
+        {
+          "role": "第 6–7 句 · 第四类过道型 + 总结与引用",
+          "zh": "最后，坐过道者重视个人自由与方便离场，虽常显独立疏离但仍体谅他人空间；总体而言，日常选座习惯折射出个体管理社交与刺激的方式（\"At the Movies\"）。",
+          "en": "Finally, aisle sitters value personal freedom and an easy exit; although often detached or solitary, they remain considerate of others’ space. Overall, the findings indicate that an everyday habit like picking a cinema seat reflects how individuals manage social interaction and stimulation (\"At the Movies\")."
+        }
+      ]
+    },
+    "sum-textbook-empire": {
+      "star": false,
+      "structureFormula": "①总起悖论（2001《经济学人》探讨英语全球主导与难以精通的悖论）→ ②普及规模（通行商政科娱网，预测2050覆盖全球近半人口）→ ③转折难点（拼写发音难测、语法不规则、方言变体多、词义微妙）→ ④结论+无作者引用（虽是通用语但精通仍艰巨 + (\"World Empire\").）",
+      "sentencePairs": [
+        {
+          "role": "第 1 句 · 点明核心悖论",
+          "zh": "这篇 2001 年发表于《经济学人》的文章探讨了英语全球主导地位与难以精通之间的悖论。",
+          "en": "Published in The Economist in 2001, the article examines the paradox between the global dominance of English and the difficulty of mastering it."
+        },
+        {
+          "role": "第 2 句 · 概括全球普及广度",
+          "zh": "英语已作为国际商业、外交、科学、娱乐和网络交流的主要媒介传遍各大洲，拥有数亿使用者，当时预测到 2050 年全球近半人口都会说一些英语。",
+          "en": "English has spread across every continent as a leading medium for international business, diplomacy, science, popular entertainment, and online communication, with hundreds of millions of native and second-language speakers and projections made at the time suggesting that nearly half of the global population would speak some English by 2050."
+        },
+        {
+          "role": "第 3–4 句 · 转折剖析学习难点",
+          "zh": "然而尽管影响深远，学好英语绝非易事：学习者乃至母语者都面临难以预测的拼写发音、不规则语法、繁多地区变体及随语境微妙变化的庞大词汇。",
+          "en": "Despite this remarkable reach, however, the language is far from simple to learn well. Learners and even native speakers face persistent obstacles, including unpredictable spelling and pronunciation, irregular grammatical forms, diverse regional varieties, and vast vocabularies whose meanings shift subtly across contexts."
+        },
+        {
+          "role": "第 5 句 · 总结 + 无作者短标题引用",
+          "zh": "因此，英语虽能充当易用的全球通用语，但真正精通其精微之处依然是一项艰巨任务（\"World Empire\"）。",
+          "en": "Thus, while English functions effectively as an accessible global lingua franca, achieving true mastery of its nuances remains an arduous task (\"World Empire\")."
+        }
+      ]
+    },
+    "sum-textbook-schmid": {
+      "star": false,
+      "structureFormula": "①主旨结论（Schmid报道Graddol研究：英语虽重要但难垄断多语世界）→ ②削弱垄断因素（人口变迁、非英语网站激增、对英语霸权抵触）→ ③二语定位与亚洲趋势（与西阿印汉等区域大语种并存，亚洲经济推高普通话需求）→ ④总结+有作者引用（未来依赖多语共存，英语母语者需适应 + (Schmid).）",
+      "sentencePairs": [
+        {
+          "role": "第 1 句 · 引出作者与核心判断",
+          "zh": "在 2004 年关于 David Graddol 研究的美联社报道中，Randolph E. Schmid 指出：英语虽在国际上仍至关重要，但在日益多语化的世界中不太可能垄断全球交流。",
+          "en": "In a 2004 Associated Press report on research by David Graddol, Randolph E. Schmid explains that although English would remain vital internationally, it was unlikely to monopolize global communication in an increasingly multilingual world."
+        },
+        {
+          "role": "第 2 句 · 三大支撑趋势",
+          "zh": "人口结构变迁、互联网非英语内容迅速扩张以及对英语主导地位的文化抵触，都在降低单一世界通用语的可能性。",
+          "en": "Demographic shifts, rapid expansion of non-English content on the Internet, and cultural resistance to perceived English dominance were all reducing the likelihood of a single universal tongue."
+        },
+        {
+          "role": "第 3–4 句 · 区域大语种并存与普通话崛起",
+          "zh": "英语并未取代其他大语种，而是转向与西、阿、印地-乌尔都和汉语并存的第二语言角色；尤其亚洲经济增长预计将提升中国以外雇主对普通话人才的需求。",
+          "en": "Rather than displacing other major languages, English was shifting primarily toward a second-language role alongside regional powerhouses such as Spanish, Arabic, Hindi-Urdu, and Chinese. In particular, growing economic activity in Asia was expected to raise employers’ demand for Mandarin speakers beyond China."
+        },
+        {
+          "role": "第 5 句 · 总结 + 有作者姓氏引用",
+          "zh": "总体而言，研究认为未来全球社会将依托多语共存，英语母语者必须学会适应，而非假定所有人都会只说英语（Schmid）。",
+          "en": "Overall, the study concluded that future global society would rely on multilingualism, requiring native English speakers to adapt rather than assume everyone else would speak only English (Schmid)."
+        }
+      ]
+    }
+  }
+}

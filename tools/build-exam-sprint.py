@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build dist/data/exam-sprint.json from verified textbook data and past exam papers."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -870,38 +871,89 @@ def build_part5(missions):
     }
 
 
+def strip_zh_spoilers(text):
+    return re.sub(r"（(?:注：|残缺|缺主|缺系|只有名词)[^）]*）\s*$", "", text).strip()
+
+
 def apply_translations(sprint):
     zh_path = ROOT / "tools" / "exam-sprint-zh.json"
     zh = json.loads(zh_path.read_text(encoding="utf-8"))
     detail_path = ROOT / "tools" / "exam-sprint-detail.json"
     det = json.loads(detail_path.read_text(encoding="utf-8"))
+    recite_path = ROOT / "tools" / "exam-sprint-recite.json"
+    rec = json.loads(recite_path.read_text(encoding="utf-8"))
+
+    sprint["reciteOverview"] = rec["overviewTips"]
+    sprint["reciteGuides"] = rec["partGuides"]
 
     for it in sprint["parts"][0]["items"]:
         it["translation"] = zh["part1"][it["id"]]
+        it["cleanZh"] = strip_zh_spoilers(it["translation"])
         d = det["part1"][it["id"]]
         it["explanation"] = d["detail"]
         it["vocab"] = d["vocab"]
+        r = rec["part1"][it["id"]]
+        it["anchor"] = r["anchor"]
+        it["cue"] = r["cue"]
+        it["star"] = bool(r.get("star"))
+
     for it in sprint["parts"][1]["items"]:
         it["translation"] = zh["part2"][it["id"]]
+        it["cleanZh"] = strip_zh_spoilers(it["translation"])
         d = det["part2"][it["id"]]
         it["explanation"] = d["detail"]
         it["vocab"] = d["vocab"]
+        r = rec["part2"][it["id"]]
+        it["group"] = r["group"]
+        it["anchor"] = r["anchor"]
+        it["cue"] = r["cue"]
+        it["star"] = bool(r.get("star"))
+
     for p in sprint["parts"][2]["passages"]:
         p["translation"] = zh["part3"][p["id"]]
+        p["cleanZh"] = re.sub(r"（[A-Za-z][A-Za-z ]*）", "", p["translation"])
         p["vocab"] = det["part3"][p["id"]]["vocab"]
+        r = rec["part3"][p["id"]]
+        p["storyChain"] = r["storyChain"]
+        p["caseRule"] = r["caseRule"]
+        p["star"] = bool(r.get("star"))
+
     for para in sprint["parts"][3]["paragraphs"]:
         para["translation"] = zh["part4"][para["id"]]
+        para["cleanZh"] = para["translation"]
         para["vocab"] = det["part4"][para["id"]]["vocab"]
+        r = rec["part4"][para["id"]]
+        para["mnemonic"] = r["mnemonic"]
+        para["hookTip"] = r["hookTip"]
+        para["thesisTip"] = r["thesisTip"]
+        para["chainTip"] = r["chainTip"]
+        para["star"] = bool(r.get("star"))
+        for s in para["sentences"]:
+            sr = r["sentences"][str(s["num"])]
+            s["zh"] = sr["zh"]
+            s["anchor"] = sr["anchor"]
+
     for s in sprint["parts"][4]["paraphraseSets"]:
         s["originalZh"] = zh["part5a_originals"][s["id"]]
         for q in s["questions"]:
             q["translation"] = zh["part5a"][q["id"]]
+            q["cleanZh"] = strip_zh_spoilers(q["translation"])
             d = det["part5a"][q["id"]]
             q["explanation"] = d["detail"]
             q["vocab"] = d["vocab"]
+            r = rec["part5a"][q["id"]]
+            q["anchor"] = r["anchor"]
+            q["cue"] = r["cue"]
+            q["star"] = bool(r.get("star"))
+
     for t in sprint["parts"][4]["summaryTasks"]:
         t["modelSummaryZh"] = zh["part5b_model_zh"][t["id"]]
         t["vocab"] = det["part5b_vocab"][t["id"]]
+        r = rec["part5b"][t["id"]]
+        t["star"] = bool(r.get("star"))
+        t["structureFormula"] = r["structureFormula"]
+        t["sentencePairs"] = r["sentencePairs"]
+
 
 
 def main():
